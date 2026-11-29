@@ -1,0 +1,47 @@
+{
+  "id": "2026-11-29-0237-leopopexiv-vatican-news-2f22",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-11/holy-see-delegation-un-telecommunications-itu-pp26.html",
+    "titulo": "Holy See stresses equity and human dignity at UN telecommunications conference",
+    "publicado": "2026-11-28T08:50:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Holy See urges AI serve human dignity at UN talks",
+  "bajada": "Vatican delegation in Doha calls for equity and human-centered technology",
+  "caption": "At the ITU Plenipotentiary Conference (PP-26) in Doha, a Holy See delegation led by Sr. Raffaella Petrini and Montserrat Alvarado called for artificial intelligence to serve the human person, stressing equity and human dignity in global telecommunications policy. Source: Vatican News, Nov 28, 2026.",
+  "hashtags": [
+    "#VaticanNews",
+    "#HolySee",
+    "#ArtificialIntelligence",
+    "#HumanDignity",
+    "#ITU",
+    "#Doha"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-11-29-0237-leopopexiv-vatican-news-2f22.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-29-0237-leopopexiv-vatican-news-2f22.jpg",
+    "hash": "0b07beacdd27d85a",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-11-29T07:38:00.288Z"
+  },
+  "ilustracion": {
+    "descripcion": "A conference hall with the ITU and UN flags visible in the background, delegates seated at a long table; a Vatican delegate stands speaking, positioned in the upper right third, left and center clear.",
+    "usar": true,
+    "ruta": "public/ilus/2026-11-29-0237-leopopexiv-vatican-news-2f22.jpg",
+    "hashDescripcion": "4b7e87c0fac6b7a2",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-11-29T07:37:43.017Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-29T07:37:43.017Z",
+  "actualizado": "2026-11-29T07:37:43.017Z"
+}
