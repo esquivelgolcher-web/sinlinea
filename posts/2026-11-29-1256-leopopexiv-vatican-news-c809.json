@@ -1,0 +1,44 @@
+{
+  "id": "2026-11-29-1256-leopopexiv-vatican-news-c809",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "to be there for one another, to keep our promises, to be reconciled after disagreements, to visit the sick",
+    "autor": "Pope Leo XIV",
+    "fuente": "Homilía en la parroquia de San Carlos de Sezze, Roma",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-rome-parish-visit-saint-charles-sezze.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-rome-parish-visit-saint-charles-sezze.html",
+    "titulo": "Pope Leo invites Rome parish to keep watch by caring for one another - Vatican News",
+    "publicado": "2026-11-29T17:53:20.765+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Homilía en la parroquia de San Carlos de Sezze, Roma · 2026",
+  "caption": "“to be there for one another, to keep our promises, to be reconciled after disagreements, to visit the sick”\n\n— Pope Leo XIV, Homilía en la parroquia de San Carlos de Sezze, Roma (2026)\n\nVia Vatican News, 29 November 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-11-29-1256-leopopexiv-vatican-news-c809.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-29-1256-leopopexiv-vatican-news-c809.jpg",
+    "hash": "b29defd913141d0f",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-11-29T17:56:58.885Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-29T17:56:41.252Z",
+  "actualizado": "2026-11-29T17:56:41.252Z"
+}

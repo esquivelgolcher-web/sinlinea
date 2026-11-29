@@ -1,0 +1,46 @@
+{
+  "id": "2026-11-29-1256-leopopexiv-vatican-news-39fc",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-angelus-first-sunday-advent.html",
+    "titulo": "Pope at Angelus: Advent invites us to listen to God’s voice in silence",
+    "publicado": "2026-11-29T11:09:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope Leo XIV: Advent calls us to hear God in silence",
+  "bajada": "At Sunday Angelus, pope links contemplative listening to calls for peace in war zones",
+  "caption": "At the Angelus prayer on the First Sunday of Advent, Pope Leo XIV reflected on this season of preparation, inviting the faithful to train themselves to listen for God's voice amid the noise of daily life. He also asked Christians to welcome God's presence and to become instruments of peace in regions suffering from conflict. Source: Vatican News, Nov. 29, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Advent",
+    "#Angelus",
+    "#Vatican",
+    "#Peace"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-11-29-1256-leopopexiv-vatican-news-39fc.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-29-1256-leopopexiv-vatican-news-39fc.jpg",
+    "hash": "159033a872d75a8a",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-11-29T17:56:55.244Z"
+  },
+  "ilustracion": {
+    "descripcion": "St. Peter's Square at dusk during Advent, a single lit candle on a windowsill in the foreground, the pope's silhouette appearing at a distant balcony window in the upper right third, left and center open sky",
+    "usar": true,
+    "ruta": "public/ilus/2026-11-29-1256-leopopexiv-vatican-news-39fc.jpg",
+    "hashDescripcion": "b4912256059572d4",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-11-29T17:56:41.252Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-29T17:56:41.252Z",
+  "actualizado": "2026-11-29T17:56:41.252Z"
+}
