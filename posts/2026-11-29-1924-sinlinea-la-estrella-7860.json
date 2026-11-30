@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-29-1924-sinlinea-la-estrella-7860",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/rey-carlos-iii-y-el-presidente-de-panama-un-encuentro-historico-en-londres-PC27706898",
+    "titulo": "Rey Carlos III y el presidente de Panamá: un encuentro histórico en Londres",
+    "publicado": "2026-11-29T17:58:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Mulino viaja a Londres para audiencia con el rey Carlos III",
+  "bajada": "El presidente inicia una visita oficial de tres días al Reino Unido, con encuentro el jueves con el monarca",
+  "caption": "Por primera vez un presidente panameño será recibido por un monarca británico en el Reino Unido. El viaje busca impulsar la cooperación en comercio, seguridad, educación y proyectos vinculados al Canal. También se espera apoyo británico para reconstruir escuelas dañadas por el terremoto de octubre. ¿Qué esperas de esta visita oficial?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Mulino",
+    "#ReinoUnido",
+    "#Diplomacia",
+    "#Internacional"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-11-29-1924-sinlinea-la-estrella-7860.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-29-1924-sinlinea-la-estrella-7860.jpg",
+    "hash": "74fdb0e050dfc402",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-11-30T00:25:11.803Z"
+  },
+  "ilustracion": {
+    "descripcion": "El presidente panameño desciende de un avión oficial frente a un edificio londinense con banderas, él aparece en el tercio superior derecho, zona izquierda y central despejada, ilustración editorial sin parecido facial",
+    "usar": true,
+    "ruta": "public/ilus/2026-11-29-1924-sinlinea-la-estrella-7860.jpg",
+    "hashDescripcion": "c73ca41b7ef6afd9",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-11-30T00:24:38.453Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-30T00:24:38.453Z",
+  "actualizado": "2026-11-30T00:24:38.453Z",
+  "plantilla": "foto"
+}
