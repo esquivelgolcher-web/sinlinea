@@ -1,0 +1,52 @@
+{
+  "id": "2026-11-30-0853-sinlinea-la-estrella-e52c",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/onu-advierte-que-crisis-en-cuatro-rutas-incluido-el-canal-de-panama-estanca-el-comercio-global-NC27704339",
+    "titulo": "ONU advierte que crisis en cuatro rutas, incluido el canal de Panamá, estanca el comercio global",
+    "publicado": "2026-11-30T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "ONU alerta estancamiento del comercio por crisis en el canal",
+  "bajada": "Combustible naviero sube hasta 80% y golpea más a países vulnerables, dice informe de la Unctad.",
+  "caption": "El canal de Panamá es una de las cuatro rutas clave afectadas por una crisis que detiene el crecimiento del comercio marítimo mundial este año. El alza en el combustible naviero se traduce en precios más altos para los consumidores, y los países más pobres sentirán el doble de impacto. El informe de la Unctad proyecta un repunte recién en 2027. ¿Cómo crees que esto afecta el costo de vida en Panamá?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CanalDePanamá",
+    "#Economía",
+    "#ComercioGlobal",
+    "#ONU"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-11-30-0853-sinlinea-la-estrella-e52c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-30-0853-sinlinea-la-estrella-e52c.jpg",
+    "hash": "7625fd67535eba59",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-11-30T13:54:19.187Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista del canal de Panamá con un buque de carga navegando hacia una esclusa, el barco ubicado en el tercio superior derecho y la zona izquierda y central despejadas, estilo ilustración editorial.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-30T13:53:35.926Z",
+  "actualizado": "2026-11-30T13:53:35.926Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "80%",
+    "frase": "puede subir el combustible naviero según el informe de la Unctad"
+  }
+}

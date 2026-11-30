@@ -1,0 +1,44 @@
+{
+  "id": "2026-11-30-0853-leopopexiv-vatican-news-4c86",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "I would like everyone who visits St. Peter’s to always feel that there is a place for them in the Church",
+    "autor": "Pope Leo XIV",
+    "fuente": "Audience with the Vatican Chapter, Vicariate of Vatican City, and Staff of the Fabric of St. Peter",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-st-peters-basilica-vatican-chapter-fabric-vicariate.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-st-peters-basilica-vatican-chapter-fabric-vicariate.html",
+    "titulo": "Pope: Every visitor to St. Peter’s Basilica should feel like they belong - Vatican News",
+    "publicado": "2026-11-30T12:19:56.164+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Audience with the Vatican Chapter, Vicariate of Vatican City, and Staff of the Fabric of St. Peter · 2026",
+  "caption": "“I would like everyone who visits St. Peter’s to always feel that there is a place for them in the Church”\n\n— Pope Leo XIV, Audience with the Vatican Chapter, Vicariate of Vatican City, and Staff of the Fabric of St. Peter (2026)\n\nVia Vatican News, 30 November 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-11-30-0853-leopopexiv-vatican-news-4c86.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-30-0853-leopopexiv-vatican-news-4c86.jpg",
+    "hash": "f5cc4534d92d0a06",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-11-30T13:54:41.763Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-30T13:53:35.926Z",
+  "actualizado": "2026-11-30T13:53:35.926Z"
+}

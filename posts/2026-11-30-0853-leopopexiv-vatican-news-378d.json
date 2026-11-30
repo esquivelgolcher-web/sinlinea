@@ -1,0 +1,46 @@
+{
+  "id": "2026-11-30-0853-leopopexiv-vatican-news-378d",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-11/cameroon-poland-priest-missionary-murder.html",
+    "titulo": "Cameroon: Polish missionary priest suspected killed in Douala",
+    "publicado": "2026-11-30T09:48:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Polish missionary priest found dead in Cameroon",
+  "bajada": "Fr. Przemysław Szewczyk, 49, served Douala community through aid work",
+  "caption": "Cameroonian authorities report that Fr. Przemysław Marek Szewczyk, a 49-year-old Polish missionary priest, died tragically at his residence in Douala, where he was known for his humanitarian outreach. Source: Vatican News, Nov. 30, 2026.",
+  "hashtags": [
+    "#Cameroon",
+    "#CatholicChurch",
+    "#Missionary",
+    "#VaticanNews",
+    "#RIP"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-11-30-0853-leopopexiv-vatican-news-378d.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-30-0853-leopopexiv-vatican-news-378d.jpg",
+    "hash": "5a7cec4ed7ee0674",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-11-30T13:54:38.589Z"
+  },
+  "ilustracion": {
+    "descripcion": "A modest mission house facade in Douala, Cameroon at dusk, a small cross visible near the upper right corner of the frame, left and center areas left open and empty",
+    "usar": true,
+    "ruta": "public/ilus/2026-11-30-0853-leopopexiv-vatican-news-378d.jpg",
+    "hashDescripcion": "85683e967114797c",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-11-30T13:53:35.926Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-30T13:53:35.926Z",
+  "actualizado": "2026-11-30T13:53:35.926Z"
+}

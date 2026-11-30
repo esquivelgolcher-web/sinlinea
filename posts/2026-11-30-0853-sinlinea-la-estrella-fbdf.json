@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-30-0853-sinlinea-la-estrella-fbdf",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/aprehenden-a-siete-personas-en-chiriqui-por-presunta-estafa-en-la-operacion-fardol-ND27719985",
+    "titulo": "Aprehenden a siete personas en Chiriquí por presunta estafa en la operación Fardol",
+    "publicado": "2026-11-30T11:27:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Fiscalía captura a siete por estafa en Chiriquí",
+  "bajada": "Policía y Fiscalía allanaron David y Boquerón por depósitos fraudulentos entre 2024 y 2025.",
+  "caption": "Siete personas cayeron en la operación Fardol, tras denuncias de víctimas que depositaron dinero bajo esquemas fraudulentos. Los allanamientos en David y Boquerón permitieron incautar pruebas que ahora serán peritadas. Los detenidos serán presentados ante un juez de garantías en las próximas horas. ¿Conoces a alguien que haya caído en este tipo de estafa?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Chiriquí",
+    "#Estafa",
+    "#Fiscalía",
+    "#Seguridad"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-11-30-0853-sinlinea-la-estrella-fbdf.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-11-30-0853-sinlinea-la-estrella-fbdf.jpg",
+    "hash": "23305fd99baa02e3",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-11-30T13:54:18.844Z"
+  },
+  "ilustracion": {
+    "descripcion": "Patrulla policial estacionada frente a una vivienda residencial en una calle de Chiriquí durante un operativo, con la unidad policial en el tercio superior derecho y la zona izquierda y central despejadas, estilo ilustración editorial.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-11-30T13:53:35.926Z",
+  "actualizado": "2026-11-30T13:53:35.926Z",
+  "plantilla": "titular"
+}
