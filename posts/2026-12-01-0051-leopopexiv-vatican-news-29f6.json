@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-01-0051-leopopexiv-vatican-news-29f6",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-11/cardinal-krajewski-peace-pope-poland.html",
+    "titulo": "Cardinal Krajewski invites youth to Taizé to make voices heard for peace",
+    "publicado": "2026-11-30T13:15:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Cardinal invites youth to Taizé peace gathering",
+  "bajada": "Krajewski urges young people to join Łódź meeting ahead of European encounter",
+  "caption": "Cardinal Konrad Krajewski has invited young people to join the Taizé European Youth Meeting in Łódź, Poland, calling on them to make their voices heard in a shared cry for peace. Source: Vatican News, Nov 30, 2026.",
+  "hashtags": [
+    "#Taize",
+    "#YouthForPeace",
+    "#CardinalKrajewski",
+    "#CatholicChurch",
+    "#VaticanNews"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-01-0051-leopopexiv-vatican-news-29f6.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-01-0051-leopopexiv-vatican-news-29f6.jpg",
+    "hash": "48928a26c3c23300",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-01T05:52:01.135Z"
+  },
+  "ilustracion": {
+    "descripcion": "A quiet European square at dusk with a simple wooden cross and rows of empty chairs for a youth gathering; a cardinal in simple cassock stands at a podium in the upper right third, left and center open and empty.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-01-0051-leopopexiv-vatican-news-29f6.jpg",
+    "hashDescripcion": "086383a6297b7778",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-01T05:51:13.326Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-01T05:51:13.326Z",
+  "actualizado": "2026-12-01T05:51:13.326Z"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-01-0051-sinlinea-la-estrella-db7f",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/hasta-donde-hay-que-ir-por-una-medicina-la-angustia-de-los-pacientes-de-la-css-AG27741414",
+    "titulo": "¿Hasta dónde hay que ir por una medicina?, la angustia de los pacientes de la CSS",
+    "publicado": "2026-12-01T03:00:00.000Z"
+  },
+  "categoria": "SALUD",
+  "titular": "Pacientes de la CSS narran la angustia de buscar medicinas",
+  "bajada": "En Calidonia, asegurados describen recetas incompletas y la búsqueda de fármacos en otras policlínicas.",
+  "caption": "Milagros Luna revisa cada bolsa de medicamentos porque sabe que puede faltar la mitad de lo recetado. La CSS dice que el abastecimiento supera el 90%, pero para quienes hacen fila esa cifra no siempre alcanza. Son historias de personas que necesitan sus tratamientos todos los meses. ¿Has vivido algo parecido al surtir una receta en la Caja?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Salud",
+    "#CSS",
+    "#Medicamentos",
+    "#Calidonia"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-01-0051-sinlinea-la-estrella-db7f.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-01-0051-sinlinea-la-estrella-db7f.jpg",
+    "hash": "e22f1e0bb4fed0b9",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-01T05:51:45.160Z"
+  },
+  "ilustracion": {
+    "descripcion": "Pasillo de una farmacia de policlínica pública panameña con estantes parcialmente vacíos y una ventanilla de despacho en el tercio superior derecho; zona izquierda y central despejadas, sin personas reconocibles.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-01T05:51:13.326Z",
+  "actualizado": "2026-12-01T05:51:13.326Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "90%",
+    "frase": "es el nivel de abastecimiento que la CSS asegura mantener en sus farmacias"
+  }
+}

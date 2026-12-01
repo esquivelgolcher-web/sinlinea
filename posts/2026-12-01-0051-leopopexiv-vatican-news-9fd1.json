@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-01-0051-leopopexiv-vatican-news-9fd1",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "I felt with certainty that the Lord loved me with predilection. It was a long time during which the Lord showed me the love he has for me, his faithfulness.",
+    "autor": "Pope Francis",
+    "fuente": "The Private Diary of Pope Francis (diary entry, May 1, 2019)",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-11/editorial-tornielli-five-hidden-gems-pope-francis-diary.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-11/editorial-tornielli-five-hidden-gems-pope-francis-diary.html",
+    "titulo": "Five hidden gems in Pope Francis’ private diary - Vatican News",
+    "publicado": "2026-11-30T14:07:40.013+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Francis",
+  "bajada": "The Private Diary of Pope Francis (diary entry, May 1, 2019) · 2026",
+  "caption": "“I felt with certainty that the Lord loved me with predilection. It was a long time during which the Lord showed me the love he has for me, his faithfulness.”\n\n— Pope Francis, The Private Diary of Pope Francis (diary entry, May 1, 2019) (2026)\n\nVia Vatican News, 30 November 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-01-0051-leopopexiv-vatican-news-9fd1.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-01-0051-leopopexiv-vatican-news-9fd1.jpg",
+    "hash": "6b4afaab58212dd5",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-01T05:52:06.475Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-01T05:51:13.326Z",
+  "actualizado": "2026-12-01T05:51:13.326Z"
+}
