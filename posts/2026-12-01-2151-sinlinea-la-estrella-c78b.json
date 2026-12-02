@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-01-2151-sinlinea-la-estrella-c78b",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/presos-en-coiba-claman-por-auxilio-BE27764014",
+    "titulo": "¡Presos en Coiba claman por auxilio!",
+    "publicado": "2026-12-01T22:28:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Familias denuncian abandono médico de presos en Coiba",
+  "bajada": "Más de 36 familias piden atención médica y alimentación para reclusos en la isla.",
+  "caption": "Enfermedades sin tratar, paquetes de comida devueltos y visitas incumplidas: así describen familiares la situación de los privados de libertad en Coiba. La denuncia llegó hasta la Defensoría del Pueblo, pero las respuestas aún no llegan. ¿Qué pasa con los derechos humanos de quienes están tras las rejas?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Coiba",
+    "#DerechosHumanos",
+    "#SistemaPenitenciario",
+    "#Seguridad"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-01-2151-sinlinea-la-estrella-c78b.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-01-2151-sinlinea-la-estrella-c78b.jpg",
+    "hash": "f87cfef4d491e602",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-02T02:51:55.542Z"
+  },
+  "ilustracion": {
+    "descripcion": "Exterior de un centro penitenciario insular rodeado de mar, con una reja metálica y una bandera de Panamá ondeando en el tercio superior derecho; la zona izquierda y central del encuadre despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-02T02:51:19.209Z",
+  "actualizado": "2026-12-02T02:51:19.209Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "36 familias",
+    "frase": "protestaron ante la Defensoría del Pueblo por la salud de los reclusos en Coiba"
+  }
+}

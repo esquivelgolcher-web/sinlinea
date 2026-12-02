@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-01-2151-sinlinea-la-estrella-6a3e",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/empresa-privada-pagara-26823-millones-en-decimo-tercer-mes-KE27761803",
+    "titulo": "Empresa privada pagará $268.23 millones en décimo tercer mes",
+    "publicado": "2026-12-01T20:52:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Sector privado pagará $268.23 millones de décimo tercer mes",
+  "bajada": "Empresas deben cumplir antes del 15 de diciembre; empleados públicos cobran el viernes 4.",
+  "caption": "Con la última partida del décimo tercer mes, miles de familias panameñas recibirán un ingreso extra justo antes de las fiestas de fin de año. El dinero promete dinamizar el comercio y los servicios en diciembre. ¿En qué planeas usar tu aguinaldo este año?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#DécimoTercerMes",
+    "#Economía",
+    "#Trabajadores",
+    "#FinDeAño"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-01-2151-sinlinea-la-estrella-6a3e.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-01-2151-sinlinea-la-estrella-6a3e.jpg",
+    "hash": "1642cba80849f856",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-02T02:51:55.189Z"
+  },
+  "ilustracion": {
+    "descripcion": "Oficina con billetes de dólar ordenados sobre un escritorio de madera, en el tercio superior derecho; la zona izquierda y central del encuadre despejada y sin personas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-02T02:51:19.209Z",
+  "actualizado": "2026-12-02T02:51:19.209Z",
+  "plantilla": "titular"
+}
