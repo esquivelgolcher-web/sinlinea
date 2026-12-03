@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-02-2131-leopopexiv-vatican-news-0d72",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "for Christians and all Palestinians to be recognized and guaranteed religious freedom, as well as the right to live in peace and with dignity in their own land",
+    "autor": "Pope Leo XIV",
+    "fuente": "General Audience",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/holy-land-west-bank-attacks-palestine-olive-oil-settlers-israeli.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/holy-land-west-bank-attacks-palestine-olive-oil-settlers-israeli.html",
+    "titulo": "Olive oil produced by Palestinian Christians presented to the Pope - Vatican News",
+    "publicado": "2026-12-02T15:12:53.006+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "General Audience · 2026",
+  "caption": "“for Christians and all Palestinians to be recognized and guaranteed religious freedom, as well as the right to live in peace and with dignity in their own land”\n\n— Pope Leo XIV, General Audience (2026)\n\nVia Vatican News, 2 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-02-2131-leopopexiv-vatican-news-0d72.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-02-2131-leopopexiv-vatican-news-0d72.jpg",
+    "hash": "29d5fd69d89712d3",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-03T02:32:46.111Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-03T02:31:46.011Z",
+  "actualizado": "2026-12-03T02:31:46.011Z"
+}

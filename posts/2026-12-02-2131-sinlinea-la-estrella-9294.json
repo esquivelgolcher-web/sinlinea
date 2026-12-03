@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-02-2131-sinlinea-la-estrella-9294",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/ley-64-de-1961-que-pasa-con-tus-prestamos-y-tarjetas-en-diciembre-ME27764932",
+    "titulo": "Ley 64 de 1961: qué pasa con tus préstamos y tarjetas en diciembre",
+    "publicado": "2026-12-02T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Ley 64 suspende descuento de préstamos en diciembre",
+  "bajada": "La SBP aclara que tarjetas de crédito y pagos por ventanilla no quedan exentos de cobro este mes.",
+  "caption": "Con el pago del décimo tercer mes a servidores públicos este 4 de diciembre, muchas familias se preguntan qué pasa con sus cuotas bancarias. La Superintendencia de Bancos explicó a este medio que la norma de 1961 solo aplaza ciertos descuentos salariales, no todas las obligaciones. Conocer esta regla puede evitarle sorpresas en su presupuesto navideño. ¿Sabía usted que esta ley existe desde hace más de 60 años?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#SBP",
+    "#DécimoTercerMes",
+    "#Préstamos"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-02-2131-sinlinea-la-estrella-9294.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-02-2131-sinlinea-la-estrella-9294.jpg",
+    "hash": "32a7530f84027271",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-03T02:32:22.653Z"
+  },
+  "ilustracion": {
+    "descripcion": "Ventanilla de un banco panameño con un cajero atendiendo a un cliente, el letrero del banco en el tercio superior derecho y la zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-03T02:31:46.011Z",
+  "actualizado": "2026-12-03T02:31:46.011Z",
+  "plantilla": "titular"
+}

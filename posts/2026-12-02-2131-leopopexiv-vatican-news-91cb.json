@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-02-2131-leopopexiv-vatican-news-91cb",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-appeals-for-religious-freedom-and-dignity-for-palestinians.html",
+    "titulo": "Pope: Attacks on West Bank churches stem from racism and anti-Christian sentiment",
+    "publicado": "2026-12-02T10:20:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope decries attacks on West Bank churches as racism",
+  "bajada": "Leo XIV voices solidarity with Palestinian Christians after church desecrations",
+  "caption": "Pope Leo XIV expressed his closeness to Palestinian Christian communities after a series of attacks and desecrations targeting churches in the West Bank, describing the assaults as rooted in racism and anti-Christian sentiment. Source: Vatican News, Dec 2, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#WestBank",
+    "#HolyLand",
+    "#Peace"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-02-2131-leopopexiv-vatican-news-91cb.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-02-2131-leopopexiv-vatican-news-91cb.jpg",
+    "hash": "60e8eaab92bdc2a9",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-03T02:32:42.029Z"
+  },
+  "ilustracion": {
+    "descripcion": "A quiet stone church courtyard in the West Bank at dusk, damaged door visible, with a robed Catholic bishop figure standing in the upper right third, left and center empty",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-02-2131-leopopexiv-vatican-news-91cb.jpg",
+    "hashDescripcion": "750f66bf9be82e55",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-03T02:31:46.011Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-03T02:31:46.011Z",
+  "actualizado": "2026-12-03T02:31:46.011Z"
+}
