@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-04-1733-leopopexiv-vatican-news-3b25",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/world/news/2026-12/a-concert-with-the-poor-music-that-comes-from-the-heart.html",
+    "titulo": "A Concert with the Poor: Music that comes from the heart and restores dignity",
+    "publicado": "2026-12-04T16:43:00.000Z"
+  },
+  "categoria": "CULTURA",
+  "titular": "Vatican to host 7th Concert with the Poor Dec 5",
+  "bajada": "Jennifer Hudson headlines event in Paul VI Hall with Pope Leo XIV attending",
+  "caption": "The seventh edition of the Concert with the Poor takes place Saturday, December 5, at 5:30 PM in the Vatican's Paul VI Hall, with Pope Leo XIV in attendance. Papal Almoner Archbishop Luis Marín de San Martín said, \"It is moving to know that so many look forward to this event year after year.\" Singer Jennifer Hudson, this year's featured artist, said, \"What comes from the heart reaches the heart.\" Source: Vatican News, Dec 4, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#ConcertWithThePoor",
+    "#JenniferHudson",
+    "#VaticanNews"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-04-1733-leopopexiv-vatican-news-3b25.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-04-1733-leopopexiv-vatican-news-3b25.jpg",
+    "hash": "c89a0327ea4bb8cd",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-04T22:33:52.372Z"
+  },
+  "ilustracion": {
+    "descripcion": "Paul VI Hall interior, stage with microphone and simple chairs set for an audience, warm lighting, the papal chair visible in the upper right third, left and center areas open and uncluttered",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-04-1733-leopopexiv-vatican-news-3b25.jpg",
+    "hashDescripcion": "ffd189499af83c83",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-04T22:33:37.045Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T22:33:37.045Z",
+  "actualizado": "2026-12-04T22:33:37.045Z"
+}
