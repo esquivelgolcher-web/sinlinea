@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-03-2328-sinlinea-la-estrella-c9a6",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/procurador-pide-reunion-extraordinaria-del-consejo-de-politica-penitenciaria-GN27804057",
+    "titulo": "Procurador pide reunión extraordinaria del Consejo de Política Penitenciaria",
+    "publicado": "2026-12-03T19:41:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Procurador pide sesión urgente por crisis en las cárceles",
+  "bajada": "Gómez pidió a la ministra Montalvo convocar al Consejo tras seis meses de la fuga de La Joyita",
+  "caption": "La crisis carcelaria vuelve a la mesa interinstitucional. El procurador general pidió formalmente revisar la calidad de la comida para los privados de libertad, las medidas contra fugas y las muertes registradas en los penales. La solicitud llega a seis meses de la fuga masiva de La Joyita, con dos prófugos aún sin capturar. ¿Cree que esta vez habrá respuestas concretas?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Seguridad",
+    "#SistemaPenitenciario",
+    "#LaJoyita",
+    "#Procuraduría"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-03-2328-sinlinea-la-estrella-c9a6.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-03-2328-sinlinea-la-estrella-c9a6.jpg",
+    "hash": "47a1363a22028970",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-04T04:28:47.012Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un edificio de gobierno con rejas metálicas al fondo, evocando un centro penitenciario panameño, bajo luz de tarde; la estructura queda en el tercio superior derecho, zona izquierda y central despejadas",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T04:28:11.696Z",
+  "actualizado": "2026-12-04T04:28:11.696Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "195",
+    "frase": "privados de libertad escaparon durante la fuga masiva de La Joyita el 1 de junio"
+  }
+}

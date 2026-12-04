@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-03-2328-leopopexiv-vatican-news-9138",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "Let us meet, let us talk, let us negotiate!",
+    "autor": "Pope Leo XIV",
+    "fuente": "Appeal to political leaders, May 14, 2025",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/archbishop-gallagher-osce-address-dialogue-peace.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/archbishop-gallagher-osce-address-dialogue-peace.html",
+    "titulo": "Archbishop Gallagher urges nations to rediscover courage to negotiate - Vatican News",
+    "publicado": "2026-12-03T16:10:38.056+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Appeal to political leaders, May 14, 2025 · 2026",
+  "caption": "“Let us meet, let us talk, let us negotiate!”\n\n— Pope Leo XIV, Appeal to political leaders, May 14, 2025 (2026)\n\nVia Vatican News, 3 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-03-2328-leopopexiv-vatican-news-9138.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-03-2328-leopopexiv-vatican-news-9138.jpg",
+    "hash": "557811973b9a77ad",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-04T04:29:09.992Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T04:28:11.696Z",
+  "actualizado": "2026-12-04T04:28:11.696Z"
+}

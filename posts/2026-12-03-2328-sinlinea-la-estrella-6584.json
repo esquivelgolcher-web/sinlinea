@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-03-2328-sinlinea-la-estrella-6584",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/sin-agua-en-pleno-corazon-de-la-ciudad-la-rutina-que-enfrenta-el-cangrejo-JM27810810",
+    "titulo": "Sin agua en pleno corazón de la ciudad: la rutina que enfrenta El Cangrejo",
+    "publicado": "2026-12-03T22:52:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "El Cangrejo enfrenta cortes diarios de agua potable",
+  "bajada": "Vecinos dependen de tanques de reserva mientras el Idaan reconoce fallas en la distribución.",
+  "caption": "En pleno corazón de la ciudad, llenar un balde de agua se volvió parte de la rutina diaria. Vecinos de El Cangrejo cuentan que el servicio se corta cada mañana y no vuelve hasta la noche, obligándolos a reorganizar hasta las tareas más simples del hogar. El Idaan admite que hay dificultades en la producción y distribución, y anuncia nuevas estaciones de bombeo. ¿A ti también se te ha cortado el agua en tu sector?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ElCangrejo",
+    "#Idaan",
+    "#AguaPotable",
+    "#CiudadDePanamá"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-03-2328-sinlinea-la-estrella-6584.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-03-2328-sinlinea-la-estrella-6584.jpg",
+    "hash": "00d0d58cb38fdbc2",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-04T04:28:45.041Z"
+  },
+  "ilustracion": {
+    "descripcion": "Una llave de agua cerrada sobre un lavamanos sencillo en un apartamento capitalino, con un balde azul debajo; la llave queda en el tercio superior derecho, zona izquierda y central despejadas",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T04:28:11.696Z",
+  "actualizado": "2026-12-04T04:28:11.696Z",
+  "plantilla": "titular"
+}

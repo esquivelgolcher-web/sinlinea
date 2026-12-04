@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-03-2328-leopopexiv-vatican-news-da32",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/commission-protection-minors-third-church-safeguarding-report.html",
+    "titulo": "Protection of Minors: Third Safeguarding Report urges justice in truth",
+    "publicado": "2026-12-03T11:02:22.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Vatican safeguarding report urges truth and justice",
+  "bajada": "New report proposes path to remove bishops in cases of serious negligence",
+  "caption": "The Pontifical Commission for the Protection of Minors has released its Third Annual Report on the Church's safeguarding policies. The report offers new recommendations for the Roman Curia, incorporates the voices of abuse survivors, and proposes a path toward the possible removal of bishops and religious superiors found seriously negligent in protecting minors. Source: Vatican News, Dec 3, 2026.",
+  "hashtags": [
+    "#VaticanNews",
+    "#Safeguarding",
+    "#ProtectionOfMinors",
+    "#CatholicChurch",
+    "#Accountability"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-03-2328-leopopexiv-vatican-news-da32.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-03-2328-leopopexiv-vatican-news-da32.jpg",
+    "hash": "8de82fe85f34dd4e",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-04T04:29:06.019Z"
+  },
+  "ilustracion": {
+    "descripcion": "Exterior of the Palazzo San Carlo at the Vatican press office, with a stack of official documents and a podium in the upper right third, left and center space open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-03-2328-leopopexiv-vatican-news-da32.jpg",
+    "hashDescripcion": "66cb6615b3d8e6bb",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-04T04:28:11.696Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T04:28:11.696Z",
+  "actualizado": "2026-12-04T04:28:11.696Z"
+}
