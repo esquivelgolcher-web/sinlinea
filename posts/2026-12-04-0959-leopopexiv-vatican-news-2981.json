@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-04-0959-leopopexiv-vatican-news-2981",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-affirms-removal-patriarchs-antioch-armenians.html",
+    "titulo": "Synods remove Patriarchs of Antioch of Syrians and of Cilicia of Armenians",
+    "publicado": "2026-12-04T11:02:32.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Pope Leo XIV removes two Eastern patriarchs",
+  "bajada": "Synods of Antioch and Cilicia acted under rule meant to heal divided communities",
+  "caption": "Pope Leo XIV has granted his assent to decisions by the Synods of Bishops of the Syrian and Armenian Catholic Churches to remove the Patriarchs of Antioch of the Syrians and of Cilicia of the Armenians. The move follows procedures set out in the motu proprio 'Mutua Concordia,' a Vatican norm designed to address internal disputes and restore unity within Eastern Catholic Churches. Source: Vatican News, Dec. 4, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#EasternCatholicChurches",
+    "#VaticanNews",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-04-0959-leopopexiv-vatican-news-2981.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-04-0959-leopopexiv-vatican-news-2981.jpg",
+    "hash": "8cd91c2b65b56d1d",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-04T14:59:51.631Z"
+  },
+  "ilustracion": {
+    "descripcion": "Exterior of an Eastern-rite cathedral at dusk, ornate dome visible in upper right third, empty courtyard in foreground, left and center open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-04-0959-leopopexiv-vatican-news-2981.jpg",
+    "hashDescripcion": "5f1ee561b7a2673b",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-04T14:59:04.108Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T14:59:04.108Z",
+  "actualizado": "2026-12-04T14:59:04.108Z"
+}

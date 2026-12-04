@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-04-0959-sinlinea-la-estrella-bea7",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/carlos-iii-recibe-a-mulino-en-una-jornada-marcada-por-el-canal-y-los-planes-para-panama-pacifico-DN27808913",
+    "titulo": "Carlos III recibe a Mulino en una jornada marcada por el Canal y los planes para Panamá Pacífico",
+    "publicado": "2026-12-04T03:00:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "REY CARLOS III RECIBE A MULINO EN PALACIO DE BUCKINGHAM",
+  "bajada": "Mulino defendió la neutralidad del Canal ante empresarios británicos en su visita a Londres",
+  "caption": "Fue la primera vez que un monarca británico recibe a un jefe de Estado panameño en el Reino Unido. La audiencia cerró una gira de tres días centrada en atraer inversión británica a infraestructura, logística y turismo, además de cooperación para escuelas afectadas por el terremoto. ¿Qué espera Panamá de esta relación con el Reino Unido?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Mulino",
+    "#Canal",
+    "#ReinoUnido",
+    "#Diplomacia"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-04-0959-sinlinea-la-estrella-bea7.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-04-0959-sinlinea-la-estrella-bea7.jpg",
+    "hash": "5383a7def8ec9a50",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-04T14:59:37.075Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio de Buckingham en Londres con banderas, una figura con traje formal que representa al mandatario panameño de espaldas en el tercio superior derecho, zona izquierda y central despejada",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-04T14:59:04.108Z",
+  "actualizado": "2026-12-04T14:59:04.108Z",
+  "plantilla": "titular"
+}
