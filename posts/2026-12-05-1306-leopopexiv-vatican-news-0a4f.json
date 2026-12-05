@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-05-1306-leopopexiv-vatican-news-0a4f",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "In the poverty of the stable in Bethlehem, we contemplate a mystery of humility and love.",
+    "autor": "Pope Leo XIV",
+    "fuente": "Mensaje recogido por el Dicasterio para la Evangelización con motivo de la exposición de Belenes",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/100-nativity-scenes-exhibit-opens-opens-on-december-8th.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/vatican-city/news/2026-12/100-nativity-scenes-exhibit-opens-opens-on-december-8th.html",
+    "titulo": "‘100 Nativity Scenes’ exhibit to be inaugurated on feast of Immaculate Conception - Vatican News",
+    "publicado": "2026-12-05T17:12:28.456+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Mensaje recogido por el Dicasterio para la Evangelización con motivo de la exposición de Belenes · 2026",
+  "caption": "“In the poverty of the stable in Bethlehem, we contemplate a mystery of humility and love.”\n\n— Pope Leo XIV, Mensaje recogido por el Dicasterio para la Evangelización con motivo de la exposición de Belenes (2026)\n\nVia Vatican News, 5 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-05-1306-leopopexiv-vatican-news-0a4f.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-05-1306-leopopexiv-vatican-news-0a4f.jpg",
+    "hash": "6ba46c0c10fb68ee",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-05T18:06:47.934Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-05T18:06:25.261Z",
+  "actualizado": "2026-12-05T18:06:25.261Z"
+}

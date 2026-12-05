@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-05-1306-leopopexiv-vatican-news-aadc",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-pectoral-cross-st-philip-neri-relic-music-charity-rome.html",
+    "titulo": "Church of Rome gives Pope Leo XIV a cross with relic of St. Philip Neri",
+    "publicado": "2026-12-05T13:36:00.000Z"
+  },
+  "categoria": "CULTURA",
+  "titular": "Rome diocese gives Pope Leo XIV relic of St. Philip Neri",
+  "bajada": "Cardinal Vicar Reina presented a cross holding a fragment of the saint's heart",
+  "caption": "The Diocese of Rome, where Pope Leo XIV serves as bishop, marked the occasion with a special gift: a pectoral cross containing a relic of St. Philip Neri, presented by Cardinal Vicar Baldo Reina. St. Philip Neri, known as the 'Apostle of Rome,' founded the Oratory and is closely linked to the city's spiritual history. Source: Vatican News, Dec. 5, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#DioceseOfRome",
+    "#StPhilipNeri",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-05-1306-leopopexiv-vatican-news-aadc.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-05-1306-leopopexiv-vatican-news-aadc.jpg",
+    "hash": "997f02d019e328d6",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-05T18:06:42.545Z"
+  },
+  "ilustracion": {
+    "descripcion": "A simple gold pectoral cross resting on red velvet inside St. Peter's Basilica, placed in the upper right third, with soft candlelight and the left and center areas left open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-05-1306-leopopexiv-vatican-news-aadc.jpg",
+    "hashDescripcion": "c75d5cdac024d588",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-05T18:06:25.261Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-05T18:06:25.261Z",
+  "actualizado": "2026-12-05T18:06:25.261Z"
+}
