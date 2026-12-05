@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-05-0258-sinlinea-la-estrella-3204",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/fitch-ratings-mantiene-calificacion-de-panama-en-bb-con-perspectiva-estable-sin-grado-de-inversion-PP27820843",
+    "titulo": "Fitch Ratings mantiene calificación de Panamá en ‘BB+’ con perspectiva estable, sin grado de inversión",
+    "publicado": "2026-12-04T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "FITCH MANTIENE A PANAMÁ EN BB+ SIN GRADO DE INVERSIÓN",
+  "bajada": "La calificadora proyecta que el país cumplirá su meta de déficit de 3.5% este año.",
+  "caption": "Fitch Ratings confirmó que Panamá se mantiene en BB+, por debajo del grado de inversión, pero con perspectiva estable gracias al Canal y el sector logístico. La agencia advierte que la consolidación fiscal dependerá de reformas pendientes y no cuenta con la reapertura de Cobre Panamá en sus cálculos. ¿Crees que el país logrará recuperar el grado de inversión?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#Fitch",
+    "#Deuda",
+    "#Finanzas"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-05-0258-sinlinea-la-estrella-3204.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-05-0258-sinlinea-la-estrella-3204.jpg",
+    "hash": "a4f1d230d1c1af92",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-05T07:58:43.170Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Ministerio de Economía y Finanzas de Panamá con un gráfico financiero abstracto proyectado detrás; el edificio ubicado en el tercio superior derecho, con la zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-05T07:58:03.834Z",
+  "actualizado": "2026-12-05T07:58:03.834Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "3.5%",
+    "frase": "es la meta de déficit fiscal que Panamá proyecta cumplir este año"
+  }
+}

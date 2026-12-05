@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-05-0258-sinlinea-la-estrella-8ffd",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/mulino-prepara-una-reforma-constitucional-y-medidas-ante-china-IO27831009",
+    "titulo": "Mulino prepara una reforma constitucional y medidas ante China",
+    "publicado": "2026-12-05T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "MULINO ANUNCIA CONSTITUYENTE Y MANO DURA CON CHINA",
+  "bajada": "El presidente iniciará en enero una propuesta constituyente y una postura más firme frente a China.",
+  "caption": "Desde Londres, Mulino adelantó que en enero comenzará a trabajar en una Asamblea Constituyente para reformar el Estado, inspirada en el proceso de 1946. También anunció una política más dura frente a China por las detenciones de buques panameños. Son dos anuncios que pueden cambiar el rumbo político y comercial del país. ¿Qué esperas tú de una nueva Constitución?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Constituyente",
+    "#Mulino",
+    "#China",
+    "#Política"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-05-0258-sinlinea-la-estrella-8ffd.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-05-0258-sinlinea-la-estrella-8ffd.jpg",
+    "hash": "f307e4eb842708cd",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-05T07:58:42.888Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio de las Garzas al atardecer con la bandera de Panamá ondeando; una figura presidencial de perfil, en traje formal, ubicada en el tercio superior derecho, con la zona izquierda y central despejadas.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-05-0258-sinlinea-la-estrella-8ffd.jpg",
+    "hashDescripcion": "4f17e8ef0fbae519",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-05T07:58:03.834Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-05T07:58:03.834Z",
+  "actualizado": "2026-12-05T07:58:03.834Z",
+  "plantilla": "foto"
+}
