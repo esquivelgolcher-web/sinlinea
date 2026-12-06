@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-06-1257-sinlinea-la-estrella-b309",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/tribunal-confirma-la-detencion-del-taxista-involucrado-en-atentado-contra-periodista-LO27831956",
+    "titulo": "Tribunal confirma la detención del taxista involucrado en atentado contra periodista",
+    "publicado": "2026-12-04T22:26:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Confirman detención de taxista por ataque a periodista",
+  "bajada": "Tribunal ratifica arresto de Luis Valiente, ligado al atentado contra Rolando Rodríguez",
+  "caption": "El Tribunal de Apelaciones mantuvo la detención del taxista señalado de trasladar al atacante que lanzó un artefacto contra la casa del periodista Rolando Rodríguez en Brisas del Golf. La explosión provocó un incendio mientras la esposa del comunicador estaba dentro con sus mascotas. El caso sigue bajo investigación de la Fiscalía de San Miguelito. ¿Qué garantías existen hoy para la seguridad de los periodistas en Panamá?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Seguridad",
+    "#LibertadDePrensa",
+    "#Justicia",
+    "#SanMiguelito"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-06-1257-sinlinea-la-estrella-b309.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-06-1257-sinlinea-la-estrella-b309.jpg",
+    "hash": "5816c303302fd939",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-06T17:58:16.151Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un tribunal de justicia panameño con balanza de la justicia en el tercio superior derecho, zona izquierda y central despejadas, luz de atardecer",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-06-1257-sinlinea-la-estrella-b309.jpg",
+    "hashDescripcion": "798b73903ad040f6",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-06T17:57:39.429Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-06T17:57:39.429Z",
+  "actualizado": "2026-12-06T17:57:39.429Z",
+  "plantilla": "foto"
+}

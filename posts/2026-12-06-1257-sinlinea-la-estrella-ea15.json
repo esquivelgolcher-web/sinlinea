@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-06-1257-sinlinea-la-estrella-ea15",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-requiere-mas-de-19-mil-millones-en-infraestructura-empresarios-proponen-app-para-cerrar-brechas-OI27853962",
+    "titulo": "Panamá requiere más de $19 mil millones en infraestructura; empresarios proponen APP para cerrar brechas",
+    "publicado": "2026-12-06T15:15:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "APEDE pide $19 mil millones en infraestructura vial",
+  "bajada": "Gremio empresarial urge priorizar reparación de carreteras en Azuero tras el terremoto de octubre",
+  "caption": "La Asociación Panameña de Ejecutivos de Empresa advierte que el país necesita una inversión millonaria para reparar vías dañadas, especialmente las que usan los productores de Azuero para sacar sus cosechas. El reclamo llega después del terremoto del 9 de octubre, que dejó carreteras productivas en mal estado y complica el transporte de alimentos hacia los mercados. ¿Debería el Gobierno priorizar estas obras antes de fin de año?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#Azuero",
+    "#Infraestructura",
+    "#APEDE"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-06-1257-sinlinea-la-estrella-ea15.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-06-1257-sinlinea-la-estrella-ea15.jpg",
+    "hash": "6531ad65beaab7fb",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-06T17:58:11.631Z"
+  },
+  "ilustracion": {
+    "descripcion": "Carretera agrícola de Azuero con baches visibles en primer plano izquierdo, un camión de carga de cosechas en el tercio superior derecho, cielo despejado al mediodía",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-06T17:57:39.429Z",
+  "actualizado": "2026-12-06T17:57:39.429Z",
+  "plantilla": "titular"
+}
