@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-06-0243-sinlinea-la-estrella-4157",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/seguro-al-agro-isa-preve-cerrar-2026-con-mas-de-4-millones-en-indemnizaciones-HJ27842014",
+    "titulo": "Seguro al agro: ISA prevé cerrar 2026 con más de $4 millones en indemnizaciones",
+    "publicado": "2026-12-06T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "ISA pagará más de $4 millones a productores asegurados",
+  "bajada": "El Instituto de Seguro Agropecuario cerrará 2026 con desembolsos récord tras crédito adicional de $2 millones.",
+  "caption": "El Instituto de Seguro Agropecuario anunció que cerrará el año con más de $4 millones pagados a productores que aseguraron sus cosechas. El dinero cubre 234 expedientes pendientes y busca que la entidad quede al día con sus compromisos. Para miles de agricultores panameños, este pago representa la diferencia entre perderlo todo ante un mal clima o recuperar su inversión. ¿Crees que el seguro agropecuario debería ampliarse a más productores del país?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Agro",
+    "#ISA",
+    "#Economía",
+    "#Agricultura"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-06-0243-sinlinea-la-estrella-4157.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-06-0243-sinlinea-la-estrella-4157.jpg",
+    "hash": "c529571c3ae69da2",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-06T07:44:22.325Z"
+  },
+  "ilustracion": {
+    "descripcion": "Campo agrícola panameño con cultivos y un silo al fondo, bajo cielo despejado; en el tercio superior derecho una carpeta de pólizas de seguro agrícola sobre una mesa rústica, zona izquierda y central despejada",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-06T07:43:54.455Z",
+  "actualizado": "2026-12-06T07:43:54.455Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "$4 millones",
+    "frase": "es lo que el ISA pagará a productores asegurados al cierre de 2026"
+  }
+}

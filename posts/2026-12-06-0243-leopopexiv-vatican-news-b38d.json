@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-06-0243-leopopexiv-vatican-news-b38d",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-concert-with-the-poor-beauty-music-jennifer-hudson-rome.html",
+    "titulo": "Pope at Concert with Poor: Let us recognize God in the least and serve them",
+    "publicado": "2026-12-05T18:30:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope Leo XIV: find God in the poor, serve them",
+  "bajada": "At the Vatican's Concert with the Poor, he said beauty unites us all before God",
+  "caption": "At the Vatican's Concert with the Poor on Dec. 5, Pope Leo XIV told guests that beauty makes no distinctions and can draw us closer to God, calling on all to recognize God in those most in need and serve them. Source: Vatican News, Dec. 5, 2025.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#ConcertWithThePoor",
+    "#CatholicChurch",
+    "#FaithInAction"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-06-0243-leopopexiv-vatican-news-b38d.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-06-0243-leopopexiv-vatican-news-b38d.jpg",
+    "hash": "a5cd8180ff6d7c52",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-06T07:44:39.064Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vatican concert hall interior, warm stage lighting, simple wooden chairs for an audience; a robed papal figure stands at a podium in the upper right third, left and center open",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-06-0243-leopopexiv-vatican-news-b38d.jpg",
+    "hashDescripcion": "00465e3a0919a2cc",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-06T07:43:54.455Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-06T07:43:54.455Z",
+  "actualizado": "2026-12-06T07:43:54.455Z"
+}

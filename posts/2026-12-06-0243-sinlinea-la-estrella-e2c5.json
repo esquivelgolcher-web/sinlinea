@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-06-0243-sinlinea-la-estrella-e2c5",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-smv-activa-pagos-electronicos-para-agilizar-tramites-financieros-BJ27842883",
+    "titulo": "Panamá: SMV activa pagos electrónicos para agilizar trámites financieros",
+    "publicado": "2026-12-06T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "SMV habilita pagos en línea para trámites financieros",
+  "bajada": "Desde el 1 de diciembre los usuarios pueden cancelar gestiones con tarjeta de crédito sin ir a las oficinas.",
+  "caption": "La Superintendencia del Mercado de Valores activó un sistema de pagos electrónicos que permite a inversionistas y regulados cancelar trámites desde su página web. La medida busca reducir filas y desplazamientos presenciales, facilitando certificaciones y procesos de supervisión. Es un paso hacia la modernización de los servicios públicos que muchos panameños han pedido. ¿Qué otras entidades del Estado deberían digitalizar sus trámites?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#SMV",
+    "#Economía",
+    "#TrámitesDigitales",
+    "#Finanzas"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-06-0243-sinlinea-la-estrella-e2c5.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-06-0243-sinlinea-la-estrella-e2c5.jpg",
+    "hash": "264827f329572df9",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-06T07:44:26.701Z"
+  },
+  "ilustracion": {
+    "descripcion": "Oficina moderna con una computadora mostrando un formulario de pago en línea sobre un escritorio; en el tercio superior derecho una tarjeta de crédito junto al teclado, zona izquierda y central despejada",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-06-0243-sinlinea-la-estrella-e2c5.jpg",
+    "hashDescripcion": "5334cc2cf3091212",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-06T07:43:54.455Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-06T07:43:54.455Z",
+  "actualizado": "2026-12-06T07:43:54.455Z",
+  "plantilla": "foto"
+}
