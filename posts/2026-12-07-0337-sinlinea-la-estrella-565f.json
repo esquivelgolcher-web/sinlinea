@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-07-0337-sinlinea-la-estrella-565f",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/merca-panama-entre-el-miedo-a-la-malaria-y-la-esperanza-de-recuperar-sus-ventas-AL27864747",
+    "titulo": "Merca Panamá, entre el miedo a la malaria y la esperanza de recuperar sus ventas",
+    "publicado": "2026-12-07T03:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Alerta por malaria golpea ventas en Merca Panamá",
+  "bajada": "Comerciantes reportan caída de hasta 50% en ventas pese a baja de contagios en el mercado",
+  "caption": "En Merca Panamá los contagios de malaria casi desaparecieron, pero el miedo se quedó. Vendedores como Elvia Martínez aseguran que la clientela se alejó y las ventas se desplomaron hasta la mitad. Más de 2,500 personas dependen de este mercado para vivir. ¿Has dejado de comprar en algún lugar por miedo a un brote?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#MercaPanamá",
+    "#Malaria",
+    "#Comerciantes",
+    "#Economía"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-07-0337-sinlinea-la-estrella-565f.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-07-0337-sinlinea-la-estrella-565f.jpg",
+    "hash": "51c9423e91046ee8",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-07T08:38:02.423Z"
+  },
+  "ilustracion": {
+    "descripcion": "Interior de un mercado mayorista panameño con puestos de frutas y verduras, pasillos poco transitados; un vendedor en su puesto queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-07T08:37:35.225Z",
+  "actualizado": "2026-12-07T08:37:35.225Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "50%",
+    "frase": "han caído las ventas de los comerciantes del mercado"
+  }
+}

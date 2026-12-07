@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-07-0337-sinlinea-la-estrella-33b9",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/aeronave-aterriza-de-emergencia-en-chame-reportan-personas-heridas-PI27858632",
+    "titulo": "Aeronave aterriza de emergencia en Chame; reportan personas heridas",
+    "publicado": "2026-12-06T16:35:00.000Z"
+  },
+  "categoria": "ÚLTIMA HORA",
+  "titular": "Avioneta aterriza de emergencia en Chame con heridos",
+  "bajada": "La aeronave cubría la ruta Penonomé-Albrook cuando declaró emergencia; hay heridos leves",
+  "caption": "Una aeronave tipo Navajo con cuatro personas a bordo tuvo que aterrizar de emergencia este domingo cerca del aeródromo de Chame. La Autoridad Aeronáutica Civil confirmó heridos leves y activó equipos de búsqueda y salvamento. Aún se desconocen las causas del incidente. ¿Qué tan seguros son los vuelos domésticos en Panamá?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Chame",
+    "#AAC",
+    "#AccidenteAéreo",
+    "#ÚltimaHora"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-07-0337-sinlinea-la-estrella-33b9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-07-0337-sinlinea-la-estrella-33b9.jpg",
+    "hash": "95c6903178e92c87",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-07T08:38:07.398Z"
+  },
+  "ilustracion": {
+    "descripcion": "Pista de un pequeño aeródromo rural panameño al atardecer, con una avioneta detenida y vehículos de emergencia cerca; la aeronave queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-07-0337-sinlinea-la-estrella-33b9.jpg",
+    "hashDescripcion": "99f34fc16e21d607",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-07T08:37:35.225Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-07T08:37:35.225Z",
+  "actualizado": "2026-12-07T08:37:35.225Z",
+  "plantilla": "foto"
+}

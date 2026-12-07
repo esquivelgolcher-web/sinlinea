@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-07-0337-leopopexiv-vatican-news-38cc",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-appeals-ukraine-war-peace-civilians-gaza-flooding.html",
+    "titulo": "Pope on war in Ukraine: No reason can justify violence against civilians",
+    "publicado": "2026-12-06T12:01:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope urges end to attacks on civilians in Ukraine",
+  "bajada": "At the Angelus, Leo XIV also calls for urgent aid to flooded Gaza Strip",
+  "caption": "At the end of Sunday's Angelus, Pope Leo XIV renewed his appeal for peace in Ukraine, saying no reason can justify violence against civilians, after recent deadly attacks. He also called for an urgent humanitarian response in Gaza, where flooding has affected many displaced Palestinians. Source: Vatican News, Dec 6, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Angelus",
+    "#Ukraine",
+    "#Gaza",
+    "#Peace",
+    "#Vatican"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-07-0337-leopopexiv-vatican-news-38cc.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-07-0337-leopopexiv-vatican-news-38cc.jpg",
+    "hash": "b9e315fa4805b6ec",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-07T08:38:24.262Z"
+  },
+  "ilustracion": {
+    "descripcion": "St. Peter's Square at midday, the Pope appears at a window overlooking the square, small figure in the upper right third, left and center open sky and square",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-07-0337-leopopexiv-vatican-news-38cc.jpg",
+    "hashDescripcion": "43cd2bbc472a74ae",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-07T08:37:35.225Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-07T08:37:35.225Z",
+  "actualizado": "2026-12-07T08:37:35.225Z"
+}
