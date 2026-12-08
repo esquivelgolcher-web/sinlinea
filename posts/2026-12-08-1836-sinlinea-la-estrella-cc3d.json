@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-08-1836-sinlinea-la-estrella-cc3d",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/panama-y-la-oea-reuniran-a-ministros-de-las-americas-para-coordinar-lucha-contra-el-crimen-organizado-EM27904088",
+    "titulo": "Panamá y la OEA reunirán a ministros de las Américas para coordinar lucha contra el crimen organizado",
+    "publicado": "2026-12-08T19:08:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Panamá será sede de cumbre de la OEA contra el crimen organizado",
+  "bajada": "Ministros de Exteriores y Seguridad de las Américas se reunirán el 11 y 12 de diciembre.",
+  "caption": "La Ciudad de Panamá reunirá a ministros de toda la región para coordinar respuestas frente a redes criminales que operan sin fronteras. El encuentro buscará agilizar la cooperación entre países y atacar los flujos financieros del crimen organizado. Es la primera reunión de este tipo convocada junto a la OEA. ¿Qué espera la gente de este tipo de cumbres?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Seguridad",
+    "#OEA",
+    "#CrimenOrganizado",
+    "#Américas"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-08-1836-sinlinea-la-estrella-cc3d.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-08-1836-sinlinea-la-estrella-cc3d.jpg",
+    "hash": "117790aa8816a5f8",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-08T23:37:29.735Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un edificio de conferencias internacionales en Ciudad de Panamá con banderas de países americanas ondeando, ubicada en el tercio superior derecho, zona izquierda y central despejadas, ilustración editorial.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-08-1836-sinlinea-la-estrella-cc3d.jpg",
+    "hashDescripcion": "8c097a3352fc33dd",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-08T23:36:58.960Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-08T23:36:58.960Z",
+  "actualizado": "2026-12-08T23:36:58.960Z",
+  "plantilla": "foto"
+}

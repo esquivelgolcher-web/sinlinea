@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-08-1836-sinlinea-la-estrella-e158",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/first-quantum-prepararia-el-terreno-para-reactivar-cobre-panama-en-el-primer-semestre-de-2027-segun-reuters-IM27907843",
+    "titulo": "First Quantum prepararía el terreno para reactivar Cobre Panamá en el primer semestre de 2027, según Reuters",
+    "publicado": "2026-12-08T20:48:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "First Quantum alista reapertura de Cobre Panamá en 2027",
+  "bajada": "La minera traslada personal y retoma contactos locales mientras negocia con el Gobierno el futuro de la mina.",
+  "caption": "Cobre Panamá lleva suspendida desde 2023, tras el fallo de la Corte Suprema que declaró inconstitucional su contrato. Ahora First Quantum mueve fichas: personal, contratistas y diálogo político apuntan a un posible reinicio en el primer semestre de 2027. El Gobierno además proyecta una consulta ciudadana para principios de ese año. ¿Debería reabrirse la mina bajo nuevas condiciones?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CobrePanamá",
+    "#FirstQuantum",
+    "#Minería",
+    "#Economía"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-08-1836-sinlinea-la-estrella-e158.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-08-1836-sinlinea-la-estrella-e158.jpg",
+    "hash": "9dfba437b4323135",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-08T23:37:21.847Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista general de instalaciones industriales mineras entre montañas verdes de Donoso, con maquinaria pesada a media distancia en el tercio superior derecho, zona izquierda y central despejadas, ilustración editorial.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-08T23:36:58.960Z",
+  "actualizado": "2026-12-08T23:36:58.960Z",
+  "plantilla": "titular"
+}
