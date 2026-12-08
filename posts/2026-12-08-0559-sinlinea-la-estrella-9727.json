@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-08-0559-sinlinea-la-estrella-9727",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/panama-reafirma-soberania-absoluta-sobre-el-canal-y-descarta-cualquier-control-extranjero-GF27885672",
+    "titulo": "Panamá reafirma soberanía absoluta sobre el Canal y descarta cualquier control extranjero",
+    "publicado": "2026-12-07T20:40:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Panamá reafirma soberanía total sobre el Canal",
+  "bajada": "El Gobierno responde a Hegseth y descarta cualquier control extranjero de la vía interoceánica",
+  "caption": "Panamá salió al paso de declaraciones del secretario de Guerra de EE.UU., Pete Hegseth, que aseguró que Washington recuperó el control del Canal. El Estado panameño insiste en que la administración y soberanía de la vía son exclusivamente nacionales, respaldado por el Tratado de Neutralidad Permanente. ¿Cree que estas declaraciones ponen en riesgo la soberanía del país?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Canal",
+    "#Soberanía",
+    "#EEUU",
+    "#Política"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-08-0559-sinlinea-la-estrella-9727.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-08-0559-sinlinea-la-estrella-9727.jpg",
+    "hash": "593a5e916737636f",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-08T11:00:22.727Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista de las esclusas del Canal de Panamá al amanecer, con la bandera panameña ondeando en el tercio superior derecho; la zona izquierda y central del encuadre permanece despejada, sin personas ni texto.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-08-0559-sinlinea-la-estrella-9727.jpg",
+    "hashDescripcion": "8ed57376d3799fe4",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-08T10:59:37.548Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-08T10:59:37.548Z",
+  "actualizado": "2026-12-08T10:59:37.548Z",
+  "plantilla": "foto"
+}

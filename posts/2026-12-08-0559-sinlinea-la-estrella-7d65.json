@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-08-0559-sinlinea-la-estrella-7d65",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/alertan-supuesta-filtracion-de-24-millones-de-datos-del-minsa-NK27874810",
+    "titulo": "Alertan supuesta filtración de 2.4 millones de datos del Minsa",
+    "publicado": "2026-12-07T14:45:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Alertan filtración de 2.4 millones de datos del Minsa",
+  "bajada": "Un usuario asegura haber extraído registros de pacientes; el Minsa niega vulneración y investiga",
+  "caption": "Una alerta de ciberseguridad advierte sobre la posible extracción de información personal de pacientes del Ministerio de Salud, incluyendo cédulas, nombres y datos de contacto. El Minsa afirma que no detectó hackeo, pero mantiene la investigación abierta. Si se confirma, miles de panameños podrían ver expuesta su información médica y personal. ¿Confía en que las instituciones protegen sus datos?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Minsa",
+    "#Ciberseguridad",
+    "#DatosPersonales",
+    "#Salud"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-08-0559-sinlinea-la-estrella-7d65.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-08-0559-sinlinea-la-estrella-7d65.jpg",
+    "hash": "ec0c8e918b72cb5b",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-08T11:00:22.988Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Ministerio de Salud de Panamá con pantallas digitales borrosas en primer plano que sugieren flujo de datos, ubicadas en el tercio superior derecho; izquierda y centro despejados, sin texto ni personas reconocibles.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-08T10:59:37.548Z",
+  "actualizado": "2026-12-08T10:59:37.548Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "2.4 millones",
+    "frase": "registros de pacientes habrían sido expuestos en un foro clandestino en línea"
+  }
+}
