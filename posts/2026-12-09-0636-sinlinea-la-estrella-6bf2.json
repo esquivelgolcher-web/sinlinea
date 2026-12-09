@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-09-0636-sinlinea-la-estrella-6bf2",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/la-nueva-cartografia-de-panama-costara-145-millones-AM27905511",
+    "titulo": "La nueva cartografía de Panamá costará $14.5 millones",
+    "publicado": "2026-12-09T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "ANATI licitará nueva cartografía nacional por $14.5 millones",
+  "bajada": "El proyecto usará cámaras aéreas y sensores láser para mapear todo el territorio en tres años.",
+  "caption": "Panamá busca actualizar su mapa oficial con tecnología de punta, un proceso que interesó a 20 empresas. La nueva cartografía servirá de base para modernizar el Catastro Nacional, clave para trámites de tierras y propiedades. La recepción de propuestas está prevista para el 15 de diciembre. ¿Cree que esta inversión mejorará los servicios de tierras en el país?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ANATI",
+    "#Catastro",
+    "#Infraestructura",
+    "#Tecnología"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-09-0636-sinlinea-la-estrella-6bf2.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-09-0636-sinlinea-la-estrella-6bf2.jpg",
+    "hash": "37b820aeb29447c8",
+    "version": 11,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-09T11:36:50.223Z"
+  },
+  "ilustracion": {
+    "descripcion": "Avión pequeño con cámaras aéreas sobrevolando un paisaje panameño de montañas y ciudad al fondo, ubicado en el tercio superior derecho; izquierda y centro despejados",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-09-0636-sinlinea-la-estrella-6bf2.jpg",
+    "hashDescripcion": "59dbe93b798b3129",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-09T11:36:22.071Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-09T11:36:22.071Z",
+  "actualizado": "2026-12-09T11:36:22.071Z",
+  "plantilla": "foto",
+  "dato": {
+    "cifra": "$14.5 millones",
+    "frase": "costará la nueva cartografía nacional de Panamá"
+  }
+}

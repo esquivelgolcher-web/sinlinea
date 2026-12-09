@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-09-0636-sinlinea-la-estrella-0b84",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/femicidios-en-panama-aumentan-50-21-casos-registrados-en-2026-KM27907148",
+    "titulo": "Femicidios en Panamá aumentan 50%: 21 casos registrados en 2026",
+    "publicado": "2026-12-09T03:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Femicidios suben 50% en Panamá durante 2026",
+  "bajada": "El Ministerio Público registró 21 femicidios entre enero y octubre, siete más que en 2025.",
+  "caption": "Las cifras del Ministerio Público confirman que la violencia contra las mujeres no cede en Panamá. A los femicidios se suman más tentativas y miles de denuncias por violencia doméstica en lo que va del año. Detrás de cada número hay una historia, como la de la educadora Belén Bonilla en Veraguas. ¿Qué más debe hacer el Estado para proteger a las mujeres?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Femicidios",
+    "#ViolenciaDeGénero",
+    "#Veraguas",
+    "#MinisterioPúblico"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-09-0636-sinlinea-la-estrella-0b84.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-09-0636-sinlinea-la-estrella-0b84.jpg",
+    "hash": "9deb70c12aea7c7f",
+    "version": 2,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-09T11:36:44.704Z"
+  },
+  "ilustracion": {
+    "descripcion": "Una vela encendida sobre una mesa sencilla en una sala panameña en penumbra, con una silueta femenina difuminada en el tercio superior derecho; izquierda y centro despejados",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-09T11:36:22.071Z",
+  "actualizado": "2026-12-09T11:36:22.071Z",
+  "plantilla": "dato",
+  "dato": {
+    "cifra": "50%",
+    "frase": "aumentaron los femicidios registrados en Panamá entre enero y octubre de 2026"
+  }
+}

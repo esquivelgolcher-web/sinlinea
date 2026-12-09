@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-09-0636-leopopexiv-vatican-news-a8be",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/gaza-fr-romanelli-appeals-help-gaza-flood-emergency.html",
+    "titulo": "Gaza: Fr. Romanelli appeals for help in face of Gaza flood emergency",
+    "publicado": "2026-12-08T14:49:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Gaza floods worsen as rains overwhelm shelters",
+  "bajada": "Parish priest echoes Pope Leo's call for urgent aid as sewage and rain flood refugee tents",
+  "caption": "Heavy rains are deepening Gaza's humanitarian crisis. Fr. Gabriel Romanelli, parish priest of Holy Family Church, says sewage overflow and flooding are overwhelming tents sheltering displaced families this winter. He echoes Pope Leo XIV's recent appeal for an urgent humanitarian response to the crisis. Source: Vatican News, Dec 8, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Gaza",
+    "#HumanitarianCrisis",
+    "#Vatican",
+    "#PrayForPeace"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-09-0636-leopopexiv-vatican-news-a8be.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-09-0636-leopopexiv-vatican-news-a8be.jpg",
+    "hash": "39bab5e617597898",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-09T11:37:09.863Z"
+  },
+  "ilustracion": {
+    "descripcion": "A flooded refugee camp with water-logged tents under heavy grey rain clouds, puddles reflecting dim light, a church silhouette visible in the upper right third, left and center areas open and empty.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-09-0636-leopopexiv-vatican-news-a8be.jpg",
+    "hashDescripcion": "fc70eb51cc2e572b",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-09T11:36:22.071Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-09T11:36:22.071Z",
+  "actualizado": "2026-12-09T11:36:22.071Z"
+}
