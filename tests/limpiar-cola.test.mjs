@@ -60,3 +60,37 @@ test("sin aplicar solo lista: ningún archivo cambia", async () => {
   assert.equal(r.descartados.length, 4);
   assert.deepEqual(contenidos(dir), antes);
 });
+
+const destino = (estado, extra = {}) => ({ texto: null, aprobado: null, estado, publicacion: null, error: null, intento: null, omitido: null, ...extra });
+
+test("un programado con destinos queda descartado sin ningún destino pendiente", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "limpiar-"));
+  escribirPost(dir, post("2026-09-07-1010-sinlinea-a-0010", "programado", "sinlinea", { destinos: { instagram: destino("pendiente") } }));
+  escribirPost(dir, post("2026-09-07-1011-sinlinea-a-0011", "programado", "sinlinea", {
+    destinos: { instagram: destino("pendiente"), facebook: destino("omitido", { omitido: { fecha: "2026-09-07T20:00:00.000Z", por: "operador" } }) },
+  }));
+  const r = await limpiarCola({ dir, cuenta: "sinlinea", ahora: AHORA, aplicar: true, log });
+  assert.equal(r.descartados.length, 2);
+  for (const p of leerPosts(dir, { log })) {
+    assert.equal(p.estado, "descartado");
+    assert.equal(p.programado, null);
+    assert.ok(!Object.values(p.destinos || {}).some((d) => d.estado === "pendiente"), `${p.id}: ningún destino pendiente`);
+  }
+});
+
+test("un programado con un destino ya publicado conserva la entrega publicada y pierde lo pendiente", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "limpiar-"));
+  const publicado = destino("publicado", { publicacion: { id: "9", idPublicacion: null, permalink: "https://f.test/9", fecha: "2026-09-07T20:00:00.000Z" } });
+  escribirPost(dir, post("2026-09-07-1012-sinlinea-a-0012", "programado", "sinlinea", { destinos: { instagram: destino("pendiente"), facebook: publicado } }));
+  escribirPost(dir, post("2026-09-07-1013-sinlinea-a-0013", "programado", "sinlinea", { destinos: { instagram: destino("incierto", { intento: { n: 1, fase: "enviando", inicio: "2026-09-07T20:00:00.000Z", contenedorId: "c1" } }) } }));
+  const r = await limpiarCola({ dir, cuenta: "sinlinea", ahora: AHORA, aplicar: true, log });
+  assert.deepEqual(r.descartados, []);
+  assert.deepEqual(r.quitados, ["2026-09-07-1012-sinlinea-a-0012"]);
+  assert.deepEqual(r.saltados, ["2026-09-07-1013-sinlinea-a-0013"]);
+  const por = Object.fromEntries(leerPosts(dir, { log }).map((p) => [p.id, p]));
+  const p = por["2026-09-07-1012-sinlinea-a-0012"];
+  assert.equal(p.estado, "publicado");
+  assert.deepEqual(Object.keys(p.destinos), ["facebook"]);
+  assert.equal(p.destinos.facebook.estado, "publicado");
+  assert.equal(por["2026-09-07-1013-sinlinea-a-0013"].estado, "programado", "lo incierto no se toca: se decide a mano");
+});
