@@ -100,3 +100,60 @@ test("(plantillas) una cuenta sin plantillas declaradas sigue exactamente igual:
   assert.equal(ilustrador.llamadas, 2);
   assert.doesNotMatch(client.peticiones[0].system[0].text, /"cifra"/);
 });
+
+// ---- Plantilla «escrita»: foto real de la nota, con crédito, nunca de IA ----
+const fotoFalsa = { ruta: "fotos/x.jpg", origen: "https://a/f.jpg", medio: "La Prensa" };
+function logConAvisos() { const avisos = []; return { avisos, info: () => {}, warn: (m) => avisos.push(m), error: () => {} }; }
+
+test("(escrita) con foto: plantilla escrita, foto y crédito en el caption, sin llamar a Gemini", async () => {
+  const { raiz, config } = raizCon({ plantillas: ["escrita"] });
+  const llamadas = [];
+  const obtenerFoto = async (args) => { llamadas.push(args); return { foto: fotoFalsa, descartes: [] }; };
+  const ilustrador = ilustradorContador();
+  const r = await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0)]), render, log, ilustrador, guardar: async () => {}, obtenerFoto });
+  const p = r.creados[0];
+  assert.equal(p.plantilla, "escrita");
+  assert.equal(p.foto.medio, "La Prensa");
+  assert.match(p.caption, /Foto: La Prensa/);
+  assert.equal(ilustrador.llamadas, 0);
+  assert.equal(llamadas.length, 1);
+  assert.equal(llamadas[0].id, p.id);
+  assert.equal(llamadas[0].url, "https://www.prensa.com/sociedad/encuesta-hogares/");
+  assert.ok(llamadas[0].fotosUsadas instanceof Set);
+  assert.equal(leerPosts(path.join(raiz, "posts"))[0].foto.origen, "https://a/f.jpg");
+});
+
+test("(escrita) sin foto: el post se crea igual, con foto null y renderizado", async () => {
+  const { raiz, config } = raizCon({ plantillas: ["escrita"] });
+  const r = await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0)]), render, log, obtenerFoto: async () => ({ foto: null, descartes: [] }) });
+  const p = r.creados[0];
+  assert.equal(p.plantilla, "escrita");
+  assert.equal(p.foto, null);
+  assert.ok(p.imagen?.hash);
+  assert.doesNotMatch(p.caption, /Foto:/);
+});
+
+test("(escrita) si obtener la foto lanza, el post sale sin foto y queda un aviso", async () => {
+  const { raiz, config } = raizCon({ plantillas: ["escrita"] });
+  const lg = logConAvisos();
+  const r = await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0), redaccion(1)]), render, log: lg, obtenerFoto: async () => { throw new Error("red caída"); } });
+  assert.equal(r.creados.length, 2);
+  assert.ok(r.creados.every((p) => p.foto === null && p.imagen?.hash));
+  assert.ok(lg.avisos.some((m) => /red caída/.test(m)));
+});
+
+test("(escrita) las fotos ya usadas por la cuenta y las de la misma corrida llegan en fotosUsadas", async () => {
+  const { raiz, config } = raizCon({ plantillas: ["escrita"] });
+  const vistos = [];
+  const obtenerFoto = async (a) => { vistos.push([...a.fotosUsadas]); return { foto: { ...fotoFalsa, origen: `https://a/${vistos.length}.jpg` }, descartes: [] }; };
+  await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0), redaccion(1)]), render, log, obtenerFoto });
+  assert.deepEqual(vistos[0], []);
+  assert.deepEqual(vistos[1], ["https://a/1.jpg"]);
+});
+
+test("(escrita) una cuenta con foto/dato/titular nunca pide foto", async () => {
+  const { raiz, config } = raizCon({ plantillas: ["foto", "dato", "titular"] });
+  let n = 0;
+  await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0), redaccion(1)]), render, log, obtenerFoto: async () => { n++; return { foto: fotoFalsa, descartes: [] }; } });
+  assert.equal(n, 0);
+});

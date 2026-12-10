@@ -22,9 +22,10 @@ import { recortarCaption } from "./lib/caption.mjs";
 import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
+import { obtenerFotoDeNota, conCreditoFoto } from "./lib/fotos.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
 
-export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = new Date(), fetchText, client, render, renderCarrusel = null, log = console, dryRun = false, ilustrador = null, guardar = guardarIlustracion, acortar = null }) {
+export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = new Date(), fetchText, client, render, renderCarrusel = null, log = console, dryRun = false, ilustrador = null, guardar = guardarIlustracion, acortar = null, obtenerFoto = null }) {
   if (/CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
   const zona = config.zonaHoraria;
   const cuenta = config.cuenta || CUENTA_LEGADO;
@@ -113,7 +114,7 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
     // Plantillas (marca.plantillas): la cifra de Claude solo vale si está en el texto de la noticia; la plantilla no
     // repite la del post anterior. Una cuenta sin plantillas declaradas no recibe ningún campo nuevo.
     const permitidas = plantillasDeCuenta(config);
-    if (permitidas.length > 1) {
+    if (permitidas.length > 1 || permitidas[0] === "escrita") {
       let dato = null;
       if (s.dato && permitidas.includes("dato")) {
         const errores = erroresDeDato(s.dato);
@@ -123,6 +124,20 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
         else dato = { cifra: s.dato.cifra.trim(), frase: s.dato.frase.trim() };
       }
       post = { ...post, plantilla: elegirPlantilla({ permitidas, dato, anteriores: existentes }), ...(dato ? { dato } : {}) };
+    }
+    // «escrita»: la foto real de la nota (nunca de IA), con su crédito. Si no hay foto o falla, el post sale igual sin ella.
+    if (plantillaDe(post) === "escrita") {
+      let foto = null;
+      if (obtenerFoto) {
+        try {
+          const usadas = new Set(existentes.map((p) => p.foto?.origen).filter(Boolean));
+          const r = await obtenerFoto({ id: post.id, url: s.candidato.url, imagenRss: s.candidato.imagen ?? null, medio: s.candidato.medio, fotosUsadas: usadas });
+          foto = r?.foto ?? null;
+        } catch (err) {
+          log.warn(`Foto falló para ${post.id}: ${err.message}`);
+        }
+      }
+      post = { ...post, foto, ...(foto ? { caption: conCreditoFoto(post.caption, foto) } : {}) };
     }
     // Dato y titular no llevan ilustración: la escena se guarda por si se cambia a foto, pero no se pide a Gemini.
     if (ilustrador && post.ilustracion && plantillaDe(post) === "foto") {
@@ -331,7 +346,7 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
 // (estilo de ilustración, idioma); si no se pasan, se usan `ilustrador` y `acortar` tal cual.
 // `soloCuenta`: procesa una sola cuenta. `forzar` (solo con `soloCuenta`): una generación única aunque su
 // `automatico.generar` esté apagado; la configuración no cambia y las demás cuentas no se tocan.
-export async function generarCuentas({ configuracion, raiz = process.cwd(), ahora = new Date(), fetchText, client, render, renderCarrusel = null, log = console, dryRun = false, ilustrador = null, guardar = guardarIlustracion, acortar = null, ilustradorDe = null, acortarDe = null, soloCuenta = null, forzar = false, renderFrase = null, leerArticulo = null, extraerFrase = null, extraerFraseDe = null, renderGlosa = null, escribirGlosaDe = null, glosaSobre = null }) {
+export async function generarCuentas({ configuracion, raiz = process.cwd(), ahora = new Date(), fetchText, client, render, renderCarrusel = null, log = console, dryRun = false, ilustrador = null, guardar = guardarIlustracion, acortar = null, ilustradorDe = null, acortarDe = null, obtenerFotoDe = null, soloCuenta = null, forzar = false, renderFrase = null, leerArticulo = null, extraerFrase = null, extraerFraseDe = null, renderGlosa = null, escribirGlosaDe = null, glosaSobre = null }) {
   if (forzar && !soloCuenta) throw new Error("--forzar exige --cuenta <id>: la generación forzada es siempre de una sola cuenta");
   if (glosaSobre && !soloCuenta) throw new Error("--glosa exige --cuenta <id>: la glosa a petición es siempre de una sola cuenta");
   const resultados = {};
@@ -364,6 +379,7 @@ export async function generarCuentas({ configuracion, raiz = process.cwd(), ahor
         config, raiz, ahora, fetchText, client, render, renderCarrusel, log, dryRun, guardar,
         ilustrador: config.ilustraciones?.activo === false ? null : (ilustradorDe ? ilustradorDe(config) : ilustrador),
         acortar: acortarDe ? acortarDe(config) : acortar,
+        obtenerFoto: obtenerFotoDe ? obtenerFotoDe(config) : null,
       });
       // Frases célebres (si la cuenta las tiene activas): un paso aparte, con su propio cupo, tras las noticias.
       if (renderFrase && config.frases?.activo) {
@@ -407,6 +423,7 @@ async function main() {
       renderFrase: (post, o) => renderizarFrase(post, { ...o, navegador }),
       renderGlosa: (post, o) => renderizarGlosa(post, { ...o, navegador }),
       escribirGlosaDe: (config) => (a) => escribirGlosa({ client, config, ...a }),
+      obtenerFotoDe: () => (args) => obtenerFotoDeNota({ ...args, fetchText: fetchTextReal, fetchImpl: fetch, raiz: process.cwd(), ...(dryRun ? { dirFotos: "temp/dry-run/fotos" } : {}), log: (m) => console.info(m) }),
       ilustradorDe: (config) => (conGemini ? crearIlustrador({ apiKey: process.env.GEMINI_API_KEY, config }) : null),
       acortarDe: (config) => (a) => acortarTextos({ client, config, ...a }),
       extraerFraseDe: (config) => (a) => extraerFrase({ client, config, ...a }),

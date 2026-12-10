@@ -48,6 +48,7 @@ export function crearPostGlosa({ versos, sobre, config, ahora, zona, cuenta = nu
     formato: "glosa",
     glosa,
     fuente: { ...sobre.fuente },
+    foto: sobre.foto ?? null,
     categoria: cfg.categoria || sobre.categoria,
     titular: recortar(limpios[0], 65),
     bajada: recortar(`Sobre: ${glosa.sobre.titular}`, 110),

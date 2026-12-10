@@ -214,3 +214,14 @@ test("(glosas) generarCuentas con glosaSobre solo escribe esa glosa: sin noticia
   assert.equal(r.resultados.sinlinea, undefined);
   await assert.rejects(() => generarCuentas({ configuracion, raiz, ahora, fetchText: async () => "", client, render: renderGlosa, renderGlosa, log, glosaSobre: noticia(1).id, escribirGlosaDe: () => async () => null }), /--cuenta/);
 });
+
+test("(glosas) la glosa hereda la foto de la noticia que comenta", async () => {
+  const foto = { ruta: "fotos/n.jpg", origen: "https://a/f.jpg", medio: "La Prensa" };
+  const { raiz, config } = raizTemporal({ activo: true, porDia: 1 }, [noticia(1, { foto })]);
+  const e = escritorDe([{ versos, indice: 0 }]);
+  const r = await ejecutarGenerarGlosas({ config, raiz, ahora, escribirGlosa: e.escribir, renderGlosa, log });
+  assert.deepEqual(r.creadas[0].foto, foto);
+  const sin = raizTemporal({ activo: true, porDia: 1 }, [noticia(2)]);
+  const r2 = await ejecutarGenerarGlosas({ config: sin.config, raiz: sin.raiz, ahora, escribirGlosa: escritorDe([{ versos, indice: 0 }]).escribir, renderGlosa, log });
+  assert.equal(r2.creadas[0].foto, null);
+});
