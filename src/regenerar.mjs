@@ -2,10 +2,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { cargarConfiguracion } from "./lib/config.mjs";
+import { cargarConfiguracion, disenoGlosa } from "./lib/config.mjs";
 import { leerPosts, escribirPost, urlImagen, rutaIlustracion, CUENTA_LEGADO } from "./lib/posts.mjs";
 import { imagenDesactualizada, renderOk, marcarError, necesitaIlustracion, necesitaEscena, hashTexto } from "./lib/estados.mjs";
-import { versionPlantilla, RUTA_PLANTILLA, RUTA_PLANTILLA_FRASE, RUTA_PLANTILLA_TARJETA, RUTA_PLANTILLA_GARZA, RUTA_LOGO, abrirNavegador, renderizarPieza, estiloVisual, estiloGlosa, urlPersonaje, huellaPersonaje } from "./lib/render.mjs";
+import { versionPlantilla, RUTA_PLANTILLA, RUTA_PLANTILLA_FRASE, RUTA_PLANTILLA_TARJETA, RUTA_PLANTILLA_GARZA, RUTA_PLANTILLA_ESCRITA, RUTA_LOGO, abrirNavegador, renderizarPieza, estiloVisual, estiloGlosa, urlPersonaje, huellaPersonaje } from "./lib/render.mjs";
 import { plantillaDe } from "./lib/plantillas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
 import { acortarTextos, escribirEscena } from "./lib/redactor.mjs";
@@ -27,7 +27,11 @@ export async function ejecutarRegenerar({ config, raiz = process.cwd(), ahora = 
   // La glosa de La Garza tiene su plantilla (templates/garza.html) y su versión.
   const rutaGarza = path.join(raiz, RUTA_PLANTILLA_GARZA);
   const versionGarza = fs.existsSync(rutaGarza) ? versionPlantilla(fs.readFileSync(rutaGarza, "utf8")) : actual;
-  const versionDe = (p) => (p.formato === "frase" ? versionFrase : p.formato === "glosa" ? versionGarza : plantillaDe(p) !== "foto" ? versionTarjeta : actual);
+  // La plantilla escrita (templates/escrita.html) dibuja las noticias «escrita» y, con glosas.diseno = "escrita", la glosa.
+  const rutaEscrita = path.join(raiz, RUTA_PLANTILLA_ESCRITA);
+  const versionEscrita = fs.existsSync(rutaEscrita) ? versionPlantilla(fs.readFileSync(rutaEscrita, "utf8")) : actual;
+  const versionDeGlosa = disenoGlosa(config) === "escrita" ? versionEscrita : versionGarza;
+  const versionDe = (p) => (p.formato === "frase" ? versionFrase : p.formato === "glosa" ? versionDeGlosa : plantillaDe(p) === "escrita" ? versionEscrita : plantillaDe(p) !== "foto" ? versionTarjeta : actual);
   const rutaLogo = config.rutas?.logo || RUTA_LOGO;
   const logoUrl = fs.existsSync(path.join(raiz, rutaLogo)) ? rutaLogo : null;
   const estilo = estiloActual ?? estiloVisual(config, logoUrl);

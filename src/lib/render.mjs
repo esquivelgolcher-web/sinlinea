@@ -9,6 +9,7 @@ import { hashImagen, hashTexto } from "./estados.mjs";
 import { rutaImagen, urlImagen, rutaDiapositiva, urlDiapositiva } from "./posts.mjs";
 import { fechaCorta } from "./fechas.mjs";
 import { plantillaDe } from "./plantillas.mjs";
+import { disenoGlosa } from "./config.mjs";
 
 export const RUTA_PLANTILLA = "templates/post.html";
 export const RUTA_LOGO = "assets/logo.png";
@@ -130,6 +131,8 @@ export async function abrirNavegador() {
 }
 
 export async function renderizarPost(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
+  // Plantilla escrita: la publicación escrita con la foto real de la noticia (templates/escrita.html).
+  if (plantillaDe(post) === "escrita") return renderizarEscrita(post, { config, navegador, raiz, destino });
   // Plantillas dato y titular: otra composición, sin ilustración (templates/tarjeta.html).
   if (plantillaDe(post) !== "foto") return renderizarTarjeta(post, { config, navegador, raiz, destino });
   const plantilla = fs.readFileSync(path.join(raiz, RUTA_PLANTILLA), "utf8");
@@ -322,6 +325,8 @@ export function construirHtmlGlosa(post, config, { plantilla, baseHref, logoUrl,
 }
 
 export async function renderizarGlosa(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
+  // glosas.diseno = "escrita": los versos van en la publicación escrita (G1), no en el globo de la garza.
+  if (disenoGlosa(config) === "escrita") return renderizarEscrita(post, { config, navegador, raiz, destino });
   const plantilla = fs.readFileSync(path.join(raiz, RUTA_PLANTILLA_GARZA), "utf8");
   const version = versionPlantilla(plantilla);
   const rutaLogo = config.rutas?.logo || RUTA_LOGO;
@@ -352,9 +357,10 @@ export async function renderizarGlosa(post, { config, navegador, raiz = process.
 }
 
 // Sello de estilo de la glosa: colores y logo de la marca más el personaje (dibujo, nombre y cargo). Si cambia
-// cualquiera, REGENERAR vuelve a dibujar las glosas activas.
+// cualquiera, REGENERAR vuelve a dibujar las glosas activas. El diseño solo entra cuando es "escrita": las cuentas con
+// la garza conservan el sello que ya tenían, y pasar de un diseño a otro redibuja las glosas.
 export function estiloGlosa(config, { logoUrl = null, personajeUrl = null, personajeHuella = null } = {}) {
-  return hashTexto(JSON.stringify([estiloVisual(config, logoUrl, { formato: "frase" }), personajeUrl, config.glosas?.personaje?.nombre || "", config.glosas?.personaje?.cargo || "", ...(personajeHuella ? [personajeHuella] : [])]));
+  return hashTexto(JSON.stringify([estiloVisual(config, logoUrl, { formato: "frase" }), personajeUrl, config.glosas?.personaje?.nombre || "", config.glosas?.personaje?.cargo || "", ...(personajeHuella ? [personajeHuella] : []), ...(disenoGlosa(config) === "escrita" ? [{ diseno: "escrita" }] : [])]));
 }
 
 // Ruta pública del dibujo del personaje de la cuenta (cuentas/<id>/garza.png), o null si no existe.
@@ -368,6 +374,77 @@ export function huellaPersonaje(config, raiz = process.cwd()) {
   const ruta = config.rutas?.personaje || null;
   const archivo = ruta ? path.join(raiz, ruta) : null;
   return archivo && fs.existsSync(archivo) ? hashTexto(fs.readFileSync(archivo).toString("base64")) : null;
+}
+
+// --- Escrita: la publicación escrita (noticia o glosa) con la foto real, 1080x1350 con templates/escrita.html ---------
+export const RUTA_PLANTILLA_ESCRITA = "templates/escrita.html";
+
+export const MENSAJES_NO_CABE_ESCRITA = {
+  titular: "El titular no cabe en la publicación escrita ni a 44 px: acórtalo (máximo 65 caracteres)",
+  glosa: "Algún verso de la glosa no cabe en una línea ni a 38 px: acórtalo (máximo 40 caracteres por verso)",
+};
+
+// Datos de la plantilla: modo noticia (titular) o glosa (versos y firma del personaje). La foto es la ruta relativa a la
+// raíz (fotos/<id>.jpg), resuelta por <base href>; el pie lleva su crédito, «Foto: <medio>».
+export function datosDeEscrita(post, config, { logoUrl }) {
+  const glosa = post.formato === "glosa";
+  const foto = post.foto?.ruta ? post.foto : null;
+  const credito = foto?.medio ? `Foto: ${foto.medio}` : "";
+  const p = config.glosas?.personaje || {};
+  const sobre = post.glosa?.sobre?.titular ? `Sobre: ${post.glosa.sobre.titular}` : "";
+  return {
+    modo: glosa ? "glosa" : "noticia",
+    nombre: config.marca?.nombre || "",
+    usuario: config.marca?.usuario || "",
+    ...marcaDeLogo(config, logoUrl),
+    titular: glosa ? "" : post.titular,
+    versos: glosa ? (post.glosa?.versos || []).map((v) => String(v).trim()) : [],
+    firma: glosa ? `— ${[p.nombre || "La Garza", p.cargo].filter(Boolean).join(", ")}` : "",
+    fotoUrl: foto ? String(foto.ruta).replace(/\\/g, "/") : null,
+    pie: glosa ? [sobre, credito].filter(Boolean).join(" · ") : credito,
+  };
+}
+
+export function construirHtmlEscrita(post, config, { plantilla, baseHref, logoUrl }) {
+  const json = JSON.stringify(datosDeEscrita(post, config, { logoUrl })).replace(/<\//g, "<\\/");
+  return plantilla
+    .replace("__BASE__", () => baseHref)
+    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+}
+
+// Mismo resultado que renderizarTarjeta. El sello de estilo es el que REGENERAR espera: el de la glosa para una glosa y
+// el de la cuenta para una noticia.
+export async function renderizarEscrita(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
+  const plantilla = fs.readFileSync(path.join(raiz, RUTA_PLANTILLA_ESCRITA), "utf8");
+  const version = versionPlantilla(plantilla);
+  const rutaLogo = config.rutas?.logo || RUTA_LOGO;
+  const logoUrl = fs.existsSync(path.join(raiz, rutaLogo)) ? rutaLogo.split(path.sep).join("/") : null;
+  // Una foto declarada que falta en disco no se dibuja en silencio sin ella: la huella del post cuenta con la foto.
+  if (post.foto?.ruta && !fs.existsSync(path.join(raiz, post.foto.ruta))) throw new Error(`Falta la foto ${post.foto.ruta} de ${post.id}`);
+  const baseHref = pathToFileURL(path.resolve(raiz) + path.sep).href;
+  const html = construirHtmlEscrita(post, config, { plantilla, baseHref, logoUrl });
+  const estilo = post.formato === "glosa"
+    ? estiloGlosa(config, { logoUrl, personajeUrl: urlPersonaje(config, raiz), personajeHuella: huellaPersonaje(config, raiz) })
+    : estiloVisual(config, logoUrl);
+  const dirTemp = path.join(raiz, "temp", "render");
+  fs.mkdirSync(dirTemp, { recursive: true });
+  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
+  fs.writeFileSync(rutaHtml, html);
+  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  try {
+    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
+    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
+    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
+    if (noCabe) throw errorTextoNoCabe(noCabe, MENSAJES_NO_CABE_ESCRITA[noCabe]);
+    const png = await page.screenshot({ type: "png", fullPage: false });
+    const rutaSalida = path.join(raiz, destino);
+    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
+    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
+  } finally {
+    await page.close();
+    fs.rmSync(rutaHtml, { force: true });
+  }
+  return { ruta: destino, url: urlImagen(config.pages.baseUrl, post.id), hash: hashImagen(post, version), version, estilo, renderizada: new Date().toISOString() };
 }
 
 // --- Carrusel (perfil editorial): una imagen 1080x1350 por diapositiva con templates/carrusel.html --------------------

@@ -67,6 +67,13 @@ function validarFrases(f, archivo) {
 
 // Glosas: la cuarteta de un personaje (La Garza) sobre una noticia de la cuenta. Cupo propio y ventana de noticias.
 export const GLOSAS_POR_DEFECTO = Object.freeze({ activo: false, porDia: 1, horasVentana: 48, hashtags: [], personaje: Object.freeze({ nombre: "La Garza", cargo: "" }) });
+// Diseño de la imagen de la glosa: "garza" (el personaje con el globo, templates/garza.html) o "escrita" (la publicación
+// escrita con los versos, la firma y la foto de la noticia, templates/escrita.html). No va en GLOSAS_POR_DEFECTO para que
+// la configuración efectiva de las cuentas que no lo declaran no cambie: sin el campo, es "garza".
+export const DISENOS_GLOSA = Object.freeze(["garza", "escrita"]);
+export function disenoGlosa(config) {
+  return config?.glosas?.diseno === "escrita" ? "escrita" : "garza";
+}
 function validarGlosas(g, archivo) {
   if (g === undefined) return;
   exigir(g && typeof g === "object" && !Array.isArray(g), "glosas debe ser un objeto", archivo);
@@ -75,6 +82,7 @@ function validarGlosas(g, archivo) {
   if (g.horasVentana !== undefined) exigir(Number.isInteger(g.horasVentana) && g.horasVentana >= 1 && g.horasVentana <= 168, "glosas.horasVentana debe ser un entero entre 1 y 168", archivo);
   if (g.hashtags !== undefined) exigir(Array.isArray(g.hashtags) && g.hashtags.every((h) => typeof h === "string"), "glosas.hashtags debe ser una lista de textos", archivo);
   if (g.categoria !== undefined) exigir(CATEGORIAS.includes(g.categoria), `glosas.categoria debe ser una de ${CATEGORIAS.join(", ")}`, archivo);
+  if (g.diseno !== undefined) exigir(DISENOS_GLOSA.includes(g.diseno), `glosas.diseno debe ser ${DISENOS_GLOSA.join(" o ")}`, archivo);
   if (g.personaje !== undefined) {
     exigir(g.personaje && typeof g.personaje === "object" && !Array.isArray(g.personaje), "glosas.personaje debe ser un objeto con nombre y cargo", archivo);
     if (g.personaje.nombre !== undefined) exigir(typeof g.personaje.nombre === "string" && g.personaje.nombre.trim() && g.personaje.nombre.trim().length <= 40, "glosas.personaje.nombre debe ser un texto de hasta 40 caracteres", archivo);

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { cargarConfig, validarConfig, cargarGlobal, cargarCuenta, configDeCuenta, cargarConfiguracion, validarCuenta, resumenParaPanel } from "../src/lib/config.mjs";
+import { cargarConfig, validarConfig, cargarGlobal, cargarCuenta, configDeCuenta, cargarConfiguracion, validarCuenta, resumenParaPanel, disenoGlosa } from "../src/lib/config.mjs";
 import { destinosEncendidos } from "../src/lib/conexiones.mjs";
 import { raizConCuentas } from "./ayuda/cuentas.mjs";
 
@@ -262,4 +262,16 @@ test("(marca) marca.mostrarFecha es opcional y debe ser booleano", () => {
   const base = JSON.parse(fs.readFileSync("tests/fixtures/cuentas/prueba/config.json", "utf8"));
   assert.doesNotThrow(() => validarCuenta({ ...base, marca: { ...base.marca, mostrarFecha: false } }, "prueba"));
   assert.throws(() => validarCuenta({ ...base, marca: { ...base.marca, mostrarFecha: "no" } }, "prueba"), /marca\.mostrarFecha/);
+});
+
+test("(escrita) glosas.diseno es opcional (garza por defecto), admite garza o escrita y rechaza otros valores", () => {
+  const base = JSON.parse(fs.readFileSync("tests/fixtures/cuentas/prueba/config.json", "utf8"));
+  for (const diseno of ["garza", "escrita"]) assert.doesNotThrow(() => validarCuenta({ ...base, glosas: { activo: true, diseno } }, "prueba"), diseno);
+  assert.throws(() => validarCuenta({ ...base, glosas: { activo: true, diseno: "globo" } }, "prueba"), /glosas\.diseno/);
+  assert.throws(() => validarCuenta({ ...base, glosas: { activo: true, diseno: 1 } }, "prueba"), /glosas\.diseno/);
+  assert.equal(disenoGlosa({ glosas: { activo: true } }), "garza", "sin el campo, la glosa sigue con la garza");
+  assert.equal(disenoGlosa({}), "garza");
+  assert.equal(disenoGlosa({ glosas: { diseno: "escrita" } }), "escrita");
+  const efectiva = configDeCuenta(cargarGlobal("config.json"), { ...cargarCuenta(".", "sinlinea"), glosas: { activo: true, diseno: "escrita" } }, "sinlinea");
+  assert.equal(efectiva.glosas.diseno, "escrita");
 });

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es" data-version="1">
+<head>
+<meta charset="utf-8">
+<base href="__BASE__">
+<title>Publicación escrita · noticia y glosa</title>
+<style>
+  /* Publicación escrita 1080x1350: como un post de texto con su foto debajo. Fondo blanco, la cabecera del perfil
+     (avatar, nombre y usuario), el titular en Instrument Sans, la foto real de la noticia con las esquinas redondeadas
+     y el crédito pequeño. Nada más: ni franjas, ni etiquetas, ni degradados.
+     - noticia: el titular y la foto (760 px de alto);
+     - glosa: los cuatro versos, la firma del personaje en cursiva y la foto (560 px), con «Sobre: …» en el pie.
+     Sin foto, el bloque se centra en la hoja y el titular empieza más grande. */
+  @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/InstrumentSans-Variable.ttf") format("truetype"); font-weight: 400 700; font-stretch: 75% 100%; font-display: block; }
+  html, body { margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: #0f1419;
+         font-family: "Instrument Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .hoja { position: absolute; inset: 0; box-sizing: border-box; padding: 86px 70px 0; display: flex; flex-direction: column; }
+  .hoja[data-modo="glosa"] { padding-top: 80px; }
+  .hoja.sin-foto { justify-content: center; padding-top: 70px; padding-bottom: 70px; }
+
+  .perfil { display: flex; align-items: center; gap: 22px; flex: none; }
+  .avatar, .avatar-iniciales { width: 92px; height: 92px; border-radius: 50%; flex: none; display: block; }
+  .avatar { object-fit: cover; }
+  .avatar-iniciales { box-sizing: border-box; background: #FFD400; color: #0f1419; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 34px; }
+  .nombre { font-weight: 700; font-size: 36px; }
+  .usuario { font-weight: 400; font-size: 30px; color: #6b7280; margin-top: 2px; }
+
+  .titular, .versos { margin: 0; overflow-wrap: normal; word-break: normal; hyphens: none; flex: none; }
+  .titular { margin-top: 40px; font-weight: 500; font-size: 64px; line-height: 1.2; letter-spacing: -0.012em; }
+  .versos { margin-top: 38px; font-weight: 500; font-size: 54px; line-height: 1.28; letter-spacing: -0.01em; white-space: pre-line; }
+  /* Cursiva sintética del navegador: la letra no trae archivo italic y no hace falta. */
+  .firma { margin: 16px 0 0; font-style: italic; font-weight: 500; font-size: 32px; color: #6b7280; flex: none; }
+
+  .foto { display: block; width: 940px; height: 760px; margin-top: 48px; border-radius: 28px; object-fit: cover; object-position: center; flex: none; }
+  .hoja[data-modo="glosa"] .foto { height: 560px; margin-top: 34px; }
+  .pie { margin: 14px 4px 0; font-weight: 400; font-size: 22px; line-height: 1.3; color: #8b8f96; flex: none;
+         display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+  .hoja.sin-foto .pie { margin-top: 26px; }
+  .titular:empty, .versos:empty, .firma:empty, .pie:empty { display: none; }
+  .hoja[data-modo="glosa"] .titular, .hoja[data-modo="noticia"] .versos, .hoja[data-modo="noticia"] .firma { display: none; }
+</style>
+</head>
+<body>
+<div class="hoja" id="hoja" data-modo="noticia">
+  <header class="perfil">
+    <div id="avatar"></div>
+    <div class="quien">
+      <div class="nombre" id="nombre"></div>
+      <div class="usuario" id="usuario"></div>
+    </div>
+  </header>
+  <h1 class="titular" id="titular"></h1>
+  <p class="versos" id="versos"></p>
+  <p class="firma" id="firma"></p>
+  <div id="foto"></div>
+  <p class="pie" id="pie"></p>
+</div>
+<script id="datos" type="application/json">{}</script>
+<script>
+(async function () {
+  const d = JSON.parse(document.getElementById("datos").textContent || "{}");
+  const $ = (id) => document.getElementById(id);
+  const hoja = $("hoja");
+  const glosa = d.modo === "glosa";
+  hoja.dataset.modo = glosa ? "glosa" : "noticia";
+  $("nombre").textContent = d.nombre || "";
+  $("usuario").textContent = d.usuario || "";
+  $("titular").textContent = glosa ? "" : (d.titular || "");
+  $("versos").textContent = glosa ? (d.versos || []).join("\n") : "";
+  $("firma").textContent = glosa ? (d.firma || "") : "";
+  $("pie").textContent = d.pie || "";
+  const esperas = [];
+  if (d.logoUrl) {
+    const img = new Image();
+    img.className = "avatar"; img.alt = ""; img.src = d.logoUrl;
+    $("avatar").replaceWith(img);
+    esperas.push(img.decode().catch(() => {}));
+  } else if (d.iniciales) {
+    $("avatar").className = "avatar-iniciales";
+    $("avatar").textContent = d.iniciales;
+  } else {
+    $("avatar").remove();
+  }
+  if (d.fotoUrl) {
+    const img = new Image();
+    img.className = "foto"; img.alt = ""; img.src = d.fotoUrl;
+    $("foto").replaceWith(img);
+    esperas.push(img.decode().catch(() => {}));
+  } else {
+    $("foto").remove();
+    hoja.classList.add("sin-foto");
+  }
+  await Promise.all(esperas);
+  await document.fonts.ready;
+
+  // Baja la letra de a poco hasta que el texto cabe en sus líneas, sin partir palabras (el mismo esquema que tarjeta.html).
+  function ajustar(el, { max, min, paso, interlineado, lineas }) {
+    let t = max;
+    const cabe = () => Math.round(el.scrollHeight / (t * interlineado)) <= lineas && el.scrollWidth <= el.clientWidth + 1;
+    el.style.fontSize = t + "px";
+    while (!cabe() && t > min) { t -= paso; el.style.fontSize = t + "px"; }
+    return cabe();
+  }
+  // Todo el bloque tiene que caber en la hoja con aire abajo: se mide hasta el último elemento visible.
+  const MARGEN_INFERIOR = 60;
+  const cabeBloque = () => {
+    const visibles = [...hoja.children].filter((el) => getComputedStyle(el).display !== "none");
+    const caja = (el) => el.getBoundingClientRect();
+    return caja(visibles[0]).top >= 0 && caja(visibles[visibles.length - 1]).bottom <= 1350 - MARGEN_INFERIOR;
+  };
+  // Si el texto cabe en sus líneas pero el bloque no cabe en la hoja, se sigue achicando hasta el mínimo.
+  function encajar(el, { min, paso, cabeLineas }) {
+    let t = parseFloat(el.style.fontSize);
+    while ((!cabeBloque() || !cabeLineas()) && t > min) { t -= paso; el.style.fontSize = t + "px"; }
+    return cabeBloque() && cabeLineas();
+  }
+  const conFoto = Boolean(d.fotoUrl);
+  let error = "";
+  if (glosa) {
+    // Un verso por línea: cuatro versos, cuatro líneas.
+    const v = $("versos");
+    const opciones = { max: 54, min: 38, paso: 2, interlineado: 1.28, lineas: Math.max((d.versos || []).length, 1) };
+    const lineas = () => Math.round(v.scrollHeight / (parseFloat(v.style.fontSize) * opciones.interlineado)) <= opciones.lineas && v.scrollWidth <= v.clientWidth + 1;
+    if (!ajustar(v, opciones) || !encajar(v, { min: opciones.min, paso: opciones.paso, cabeLineas: lineas })) error = "glosa";
+  } else {
+    const t = $("titular");
+    const opciones = { max: conFoto ? 64 : 80, min: 44, paso: 2, interlineado: 1.2, lineas: conFoto ? 4 : 6 };
+    const lineas = () => Math.round(t.scrollHeight / (parseFloat(t.style.fontSize) * opciones.interlineado)) <= opciones.lineas && t.scrollWidth <= t.clientWidth + 1;
+    if (!ajustar(t, opciones) || !encajar(t, { min: opciones.min, paso: opciones.paso, cabeLineas: lineas })) error = "titular";
+  }
+  if (error) document.body.dataset.error = error;
+  document.body.dataset.listo = "1";
+})();
+</script>
+</body>
+</html>

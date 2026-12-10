@@ -351,3 +351,28 @@ test("(glosas) REGENERAR: cambiar el dibujo de la garza conservando el nombre de
   assert.deepEqual(cambiado.renderizados, [id], "nuevo dibujo: la glosa se redibuja");
   assert.equal(JSON.parse(fs.readFileSync(path.join(raiz, "posts", `${id}.json`), "utf8")).imagen.estilo, sello());
 });
+
+test("(escrita) REGENERAR: la plantilla «escrita» y la glosa con diseño «escrita» se comparan con la versión de escrita.html", async () => {
+  const leerVersion = (ruta) => Number(fs.readFileSync(ruta, "utf8").match(/data-version="(\d+)"/)[1]);
+  const vPost = leerVersion("templates/post.html");
+  const vGarza = leerVersion("templates/garza.html");
+  const vEscrita = 41; // distinta de todas las demás para que la prueba distinga de qué plantilla sale cada versión
+  const id = (n) => base.id.slice(0, -4) + String(n).padStart(4, "0");
+  const noticia = { ...base, id: id(21), plantilla: "escrita", ilustracion: null, foto: { ruta: `fotos/${id(21)}.jpg`, origen: "https://www.prensa.com/x", medio: "La Prensa" } };
+  const glosa = { ...base, id: id(22), formato: "glosa", ilustracion: null, glosa: { versos: ["Trece ministerios andan", "en camioneta alquilada;", "el pueblo a pie, sin más nada,", "pagando lo que ellos mandan."], esquema: "ABBA", sobre: { id: id(21), titular: "Ministerios gastan" } } };
+  const foto = { ...base, id: id(23) };
+  const preparar = (posts) => {
+    const raiz = dirCon(posts);
+    fs.mkdirSync(path.join(raiz, "templates"), { recursive: true });
+    for (const t of ["templates/post.html", "templates/tarjeta.html", "templates/garza.html"]) fs.copyFileSync(t, path.join(raiz, t));
+    fs.writeFileSync(path.join(raiz, "templates/escrita.html"), fs.readFileSync("templates/escrita.html", "utf8").replace(/data-version="\d+"/, `data-version="${vEscrita}"`));
+    return raiz;
+  };
+  const cfgEscrita = { ...cfg, glosas: { ...cfg.glosas, diseno: "escrita" } };
+  const alDia = [{ ...noticia, imagen: imagenDe(noticia, vEscrita) }, { ...glosa, imagen: imagenDe(glosa, vEscrita) }, { ...foto, imagen: imagenDe(foto, vPost) }];
+  const r = await ejecutarRegenerar({ config: cfgEscrita, raiz: preparar(alDia), ahora, render: async (p) => imagenDe(p, vEscrita), log });
+  assert.deepEqual(r.renderizados, [], "cada una lleva la versión de su plantilla");
+  // Con la glosa en garza (o sin el campo), su versión es la de garza.html: la dibujada con escrita.html está desfasada.
+  const r2 = await ejecutarRegenerar({ config: cfg, raiz: preparar(alDia), ahora, render: async (p) => imagenDe(p, p.formato === "glosa" ? vGarza : vEscrita), log });
+  assert.deepEqual(r2.renderizados, [id(22)]);
+});

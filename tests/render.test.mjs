@@ -185,3 +185,23 @@ test("(marca) marca.mostrarLogo=false quita el logo y las iniciales de reserva d
   assert.notEqual(estiloVisual(sinLogo, null, { formato: "frase" }), estiloVisual(cfg, null, { formato: "frase" }), "también en frases y glosas, que llevan logo");
   assert.equal(estiloVisual(cfg, logoUrl), estiloVisual({ ...cfg, marca: { ...cfg.marca, mostrarLogo: true } }, logoUrl), "declararla en true no cambia nada de lo ya dibujado");
 });
+
+test("(escrita) datosDeEscrita: noticia con foto y sin foto, y glosa con la firma del personaje y «Sobre: …»", async () => {
+  const { datosDeEscrita } = await import("../src/lib/render.mjs");
+  const config = { marca: { nombre: "Sin Línea", usuario: "@sinlinea.pa" }, glosas: { diseno: "escrita", personaje: { nombre: "La Garza María", cargo: "comentarista del Palacio" } } };
+  const foto = { ruta: "fotos/x.jpg", origen: "https://www.laestrella.com.pa/x", medio: "La Estrella de Panamá" };
+  const noticia = { ...post, plantilla: "escrita", foto };
+  const d = datosDeEscrita(noticia, config, { logoUrl: "cuentas/sinlinea/logo.png" });
+  assert.deepEqual(d, { modo: "noticia", nombre: "Sin Línea", usuario: "@sinlinea.pa", logoUrl: "cuentas/sinlinea/logo.png", iniciales: "SL", titular: post.titular, versos: [], firma: "", fotoUrl: "fotos/x.jpg", pie: "Foto: La Estrella de Panamá" });
+  const s = datosDeEscrita({ ...noticia, foto: null }, config, { logoUrl: null });
+  assert.equal(s.fotoUrl, null);
+  assert.equal(s.pie, "");
+  const glosa = { ...post, formato: "glosa", foto, glosa: { versos: ["a", "b", "c", "d"], sobre: { id: "x", titular: "Cobre Panamá reabre" } } };
+  const g = datosDeEscrita(glosa, config, { logoUrl: null });
+  assert.equal(g.modo, "glosa");
+  assert.deepEqual(g.versos, ["a", "b", "c", "d"]);
+  assert.equal(g.firma, "— La Garza María, comentarista del Palacio");
+  assert.equal(g.pie, "Sobre: Cobre Panamá reabre · Foto: La Estrella de Panamá");
+  assert.equal(datosDeEscrita({ ...glosa, foto: null }, config, { logoUrl: null }).pie, "Sobre: Cobre Panamá reabre");
+  assert.equal(datosDeEscrita(noticia, { ...config, marca: { ...config.marca, mostrarLogo: false } }, { logoUrl: "cuentas/sinlinea/logo.png" }).logoUrl, null, "mostrarLogo=false: sin avatar");
+});

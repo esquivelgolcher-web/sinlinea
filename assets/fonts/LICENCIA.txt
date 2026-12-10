@@ -1,2 +1,6 @@
 Anton (Vernon Adams) e Inter (Rasmus Andersson) se distribuyen bajo la
 SIL Open Font License 1.1. Descargadas de https://github.com/google/fonts (carpeta ofl/).
+
+Instrument Sans (Copyright 2022 The Instrument Sans Project Authors, https://github.com/Instrument/instrument-sans)
+se distribuye bajo la SIL Open Font License 1.1 (https://scripts.sil.org/OFL). Descargada de
+https://github.com/google/fonts (carpeta ofl/instrumentsans). Archivo: InstrumentSans-Variable.ttf (ejes wdth 75-100, wght 400-700).
