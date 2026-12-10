@@ -15,7 +15,7 @@ import { hashImagen } from "../src/lib/estados.mjs";
 
 const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
 const cuenta = cargarConfiguracion(".").cuentas.find((c) => c.cuenta === "sinlinea");
-const cfg = { ...cuenta, pages: { baseUrl: "https://prueba.github.io/sinlinea" }, glosas: { ...cuenta.glosas, activo: true, hashtags: ["#Glosa"], personaje: { nombre: "La Garza María", cargo: "Comentarista del Palacio" } } };
+const cfg = { ...cuenta, pages: { baseUrl: "https://prueba.github.io/sinlinea" }, glosas: { ...cuenta.glosas, diseno: "garza", activo: true, hashtags: ["#Glosa"], personaje: { nombre: "La Garza María", cargo: "Comentarista del Palacio" } } };
 let navegador;
 before(async () => { navegador = await abrirNavegador(); });
 after(async () => { await navegador?.close(); });

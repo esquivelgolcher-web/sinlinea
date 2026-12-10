@@ -32,6 +32,12 @@ export function raizConCuentas({ cuentas = [CUENTA_PRINCIPAL], global = {}, pref
       const rutaCfg = path.join(raiz, "cuentas", id, "config.json");
       const cfg = JSON.parse(fs.readFileSync(rutaCfg, "utf8"));
       cfg.automatico = { generar: true, publicar: true };
+      // Y con el comportamiento clásico de las demás cuentas (fotos y gráficos de IA, glosa de la garza, aprobación manual):
+      // la plantilla «escrita» de Sin Línea tiene sus propias pruebas con la configuración real.
+      cfg.marca = { ...cfg.marca, plantillas: ["foto", "dato", "titular"] };
+      cfg.generar = { ...cfg.generar, maxBorradoresPorDia: 12 };
+      delete cfg.ilustraciones.activo;
+      if (cfg.glosas) { delete cfg.glosas.diseno; cfg.glosas = { ...cfg.glosas, activo: false, porDia: 1, personaje: { nombre: "La Garza María", cargo: "Comentarista del Palacio" } }; }
       fs.writeFileSync(rutaCfg, JSON.stringify(cfg, null, 2) + "\n");
     }
     // Las cuentas reales pueden migrar a modo Environment; las pruebas ejercitan el modo repositorio (nombres declarados)

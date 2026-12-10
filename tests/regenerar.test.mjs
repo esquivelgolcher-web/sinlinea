@@ -11,7 +11,9 @@ import { leerPosts, escribirPost, urlImagen } from "../src/lib/posts.mjs";
 import { hashImagen, marcarError, aprobar, hashTexto } from "../src/lib/estados.mjs";
 import { estiloGlosa, urlPersonaje, huellaPersonaje } from "../src/lib/render.mjs";
 
-const cfg = cargarConfig("config.json");
+// Estas pruebas ejercitan los diseños clásicos: la glosa de Sin Línea (diseno «escrita») tiene sus propias pruebas.
+const cfgReal = cargarConfig("config.json");
+const cfg = { ...cfgReal, glosas: { ...cfgReal.glosas, diseno: "garza" } };
 const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
 const ahora = new Date("2026-09-07T21:00:00Z");
 const imagenDe = (p, version = 1) => ({ ruta: `public/img/${p.id}.jpg`, url: urlImagen(cfg.pages.baseUrl, p.id), hash: hashImagen(p, version), version, renderizada: ahora.toISOString() });
