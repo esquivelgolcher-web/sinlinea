@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
-  "actualizado": "2026-12-10T15:02:56.963Z",
+  "actualizado": "2026-12-10T15:06:02.376Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-10-0907-sinlinea-la-estrella-4d78.jpg",
@@ -51,5 +51,23 @@
     "medio": "La Estrella de Panamá",
     "ancho": 1200,
     "alto": 800
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "reservado",
+        "inicio": "2026-12-10T15:06:02.376Z",
+        "actualizado": "2026-12-10T15:06:02.376Z",
+        "contenedorId": null
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
