@@ -61,7 +61,14 @@ export function elegirPlantilla({ permitidas = ["foto"], dato = null, anteriores
   if (!permitidas.some((p) => p !== "foto")) return "foto";
   const preferida = dato && puede("dato") ? "dato" : "foto";
   const ultima = masReciente(anteriores);
-  if (!ultima || plantillaDe(ultima) !== preferida) return preferida;
-  const alternativas = { dato: ["foto", "titular"], foto: ["titular", "dato"], titular: ["foto"] }[preferida];
-  return alternativas.find((p) => puede(p) && (p !== "dato" || dato)) || preferida;
+  let elegida = preferida;
+  if (ultima && plantillaDe(ultima) === preferida) {
+    const alternativas = { dato: ["foto", "titular"], foto: ["titular", "dato"], titular: ["foto"] }[preferida];
+    elegida = alternativas.find((p) => puede(p) && (p !== "dato" || dato)) || preferida;
+  }
+  if (puede(elegida)) return elegida;
+  // Nunca una plantilla que la cuenta no permite (p. ej. marca.plantillas = ["titular"] o ["dato"], sin «foto»):
+  // la primera permitida que se pueda dibujar; «dato» solo si hay dato. Sin ninguna posible (["dato"] sin dato),
+  // la primera permitida: el post saldrá inválido y se verá, en vez de colarse una plantilla ajena.
+  return permitidas.find((p) => p !== "dato" || dato) || permitidas[0];
 }

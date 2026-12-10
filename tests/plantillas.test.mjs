@@ -121,3 +121,14 @@ test("(escrita) validarPost: el campo foto", () => {
   assert.throws(() => validarPost({ ...base, foto: { ruta: 5 } }), /foto/);
   assert.throws(() => validarPost({ ...base, foto: { ruta: "fotos/x.jpg", origen: "ftp://x", medio: "M" } }), /foto/);
 });
+
+test("(escrita) elegirPlantilla nunca devuelve una plantilla fuera de permitidas", () => {
+  const dato = { cifra: "47%", frase: "de los casos" };
+  assert.equal(elegirPlantilla({ permitidas: ["titular"], anteriores: [] }), "titular");
+  assert.equal(elegirPlantilla({ permitidas: ["titular"], dato, anteriores: [{ plantilla: "titular", creado: "2026-12-10T12:00:00Z" }] }), "titular");
+  assert.equal(elegirPlantilla({ permitidas: ["dato"], dato, anteriores: [] }), "dato");
+  assert.equal(elegirPlantilla({ permitidas: ["dato"], dato, anteriores: [{ plantilla: "dato", creado: "2026-12-10T12:00:00Z" }] }), "dato");
+  assert.equal(elegirPlantilla({ permitidas: ["dato", "titular"], dato: null, anteriores: [] }), "titular");
+  // ["dato"] sin dato: no hay nada dibujable; se devuelve la permitida (nunca «foto»).
+  assert.equal(elegirPlantilla({ permitidas: ["dato"], dato: null, anteriores: [] }), "dato");
+});
