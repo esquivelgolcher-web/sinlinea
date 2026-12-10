@@ -52,5 +52,23 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
-  "actualizado": "2026-12-10T15:09:31.074Z"
+  "actualizado": "2026-12-10T23:24:36.309Z",
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "reservado",
+        "inicio": "2026-12-10T23:24:36.309Z",
+        "actualizado": "2026-12-10T23:24:36.309Z",
+        "contenedorId": null
+      },
+      "omitido": null,
+      "espera": null
+    }
+  }
 }
