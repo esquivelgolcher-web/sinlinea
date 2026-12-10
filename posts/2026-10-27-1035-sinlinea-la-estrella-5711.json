@@ -1,7 +1,7 @@
 {
   "id": "2026-10-27-1035-sinlinea-la-estrella-5711",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/quejas-en-acodeco-superan-los-266-millones-a-septiembre-de-2026-OP26839043",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-27T15:35:45.400Z",
-  "actualizado": "2026-10-27T15:35:45.400Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$26.6 millones",
     "frase": "es el monto total de las quejas de consumidores entre enero y septiembre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

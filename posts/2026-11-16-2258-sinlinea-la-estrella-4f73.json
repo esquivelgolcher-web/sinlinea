@@ -1,7 +1,7 @@
 {
   "id": "2026-11-16-2258-sinlinea-la-estrella-4f73",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/presidente-mulino-anuncia-conversaciones-con-cobre-panama-para-un-cierre-ordenado-de-la-mina-EB27404536",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-17T03:58:11.657Z",
-  "actualizado": "2026-11-17T03:58:11.657Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-28-1237-sinlinea-la-estrella-e9eb",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/caso-conusi-aprehenden-siete-fincas-y-un-vehiculo-valorados-en-500-mil-FE27679837",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-28T17:37:17.861Z",
-  "actualizado": "2026-11-28T17:37:17.861Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$500 mil",
     "frase": "es el valor de las fincas y el vehículo aprehendidos por la Fiscalía"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-14-0536-sinlinea-la-estrella-e47e",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/vida-y-cultura/salud/el-42-de-los-hombres-en-riesgo-nunca-se-ha-examinado-por-cancer-de-prostata-segun-un-estudio-JF27338054",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-14T10:36:13.709Z",
-  "actualizado": "2026-11-14T10:36:13.709Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "42%",
     "frase": "de los hombres en riesgo nunca se ha realizado un examen de próstata"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

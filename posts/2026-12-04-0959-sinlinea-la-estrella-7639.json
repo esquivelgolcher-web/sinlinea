@@ -1,7 +1,7 @@
 {
   "id": "2026-12-04-0959-sinlinea-la-estrella-7639",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/red-sismica-de-panama-opera-con-49-de-65-estaciones-por-falta-de-fondos-AM27814105",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-04T14:59:04.108Z",
-  "actualizado": "2026-12-04T14:59:04.108Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "49 de 65",
     "frase": "estaciones sísmicas permanecen operativas tras el terremoto de octubre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

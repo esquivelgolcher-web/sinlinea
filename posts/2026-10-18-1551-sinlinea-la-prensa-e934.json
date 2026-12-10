@@ -1,7 +1,7 @@
 {
   "id": "2026-10-18-1551-sinlinea-la-prensa-e934",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/judiciales/63-de-472-demandas-de-indemnizacion-han-sido-resueltas-a-favor-de-panamenos-intoxicados-con-dietilenglicol/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-18T20:51:09.707Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "63 de 472",
     "frase": "demandas de indemnización han sido resueltas a favor de los afectados"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

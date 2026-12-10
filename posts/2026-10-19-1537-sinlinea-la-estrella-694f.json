@@ -1,7 +1,7 @@
 {
   "id": "2026-10-19-1537-sinlinea-la-estrella-694f",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/diplomas-falsos-suben-a-23-los-aprehendidos-en-la-operacion-credenciales-OA26627988",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-19T20:37:26.300Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "23",
     "frase": "personas han sido aprehendidas en la Operación Credenciales 2.0 por diplomas falsos"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

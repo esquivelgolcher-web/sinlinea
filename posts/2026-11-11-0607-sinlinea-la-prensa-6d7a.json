@@ -1,7 +1,7 @@
 {
   "id": "2026-11-11-0607-sinlinea-la-prensa-6d7a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/en-panama-la-iglesia-genera-mas-confianza-que-el-gobierno-y-los-partidos-politicos/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-11T11:07:15.572Z",
-  "actualizado": "2026-11-11T11:07:15.572Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "72%",
     "frase": "de los panameños dice tener mucha o algo de confianza en la Iglesia"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-22-0635-sinlinea-la-estrella-6d03",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/anati-acelera-la-titulacion-de-tierras-para-damnificados-en-zonas-con-derechos-posesorios-KB27519425",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-22T11:35:29.964Z",
-  "actualizado": "2026-11-22T11:35:29.964Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

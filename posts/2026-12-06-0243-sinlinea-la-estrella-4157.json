@@ -1,7 +1,7 @@
 {
   "id": "2026-12-06-0243-sinlinea-la-estrella-4157",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/seguro-al-agro-isa-preve-cerrar-2026-con-mas-de-4-millones-en-indemnizaciones-HJ27842014",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-06T07:43:54.455Z",
-  "actualizado": "2026-12-06T07:43:54.455Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$4 millones",
     "frase": "es lo que el ISA pagará a productores asegurados al cierre de 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

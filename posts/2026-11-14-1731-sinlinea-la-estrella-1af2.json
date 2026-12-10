@@ -1,7 +1,7 @@
 {
   "id": "2026-11-14-1731-sinlinea-la-estrella-1af2",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/esto-atenta-contra-el-pais-y-la-democracia-rolando-rodriguez-habla-tras-el-ataque-a-su-domicilio-MD27351159",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-14T22:31:18.232Z",
-  "actualizado": "2026-11-14T22:31:18.232Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

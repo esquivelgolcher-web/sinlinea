@@ -1,7 +1,7 @@
 {
   "id": "2026-11-27-1830-sinlinea-la-estrella-f3bc",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/minsa-pagara-en-diciembre-turnos-extras-adeudados-al-personal-de-salud-CF27661506",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-27T23:30:23.440Z",
-  "actualizado": "2026-11-27T23:30:23.440Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$23 millones",
     "frase": "se gestionaron para pagar los turnos extras atrasados del personal de salud"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

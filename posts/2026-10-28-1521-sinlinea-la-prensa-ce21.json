@@ -1,7 +1,7 @@
 {
   "id": "2026-10-28-1521-sinlinea-la-prensa-ce21",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/mundo/al-menos-68-fallecidos-y-mas-de-60-heridos-en-un-choque-de-dos-trenes-en-espana/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-28T20:21:16.428Z",
-  "actualizado": "2026-10-28T20:21:16.428Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "68",
     "frase": "personas murieron en el choque de trenes en España"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

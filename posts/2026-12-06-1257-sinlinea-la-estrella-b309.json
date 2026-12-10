@@ -1,7 +1,7 @@
 {
   "id": "2026-12-06-1257-sinlinea-la-estrella-b309",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/tribunal-confirma-la-detencion-del-taxista-involucrado-en-atentado-contra-periodista-LO27831956",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-06T17:57:39.429Z",
-  "actualizado": "2026-12-06T17:57:39.429Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

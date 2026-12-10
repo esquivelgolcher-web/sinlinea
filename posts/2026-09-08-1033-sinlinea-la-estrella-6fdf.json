@@ -1,7 +1,7 @@
 {
   "id": "2026-09-08-1033-sinlinea-la-estrella-6fdf",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/colaborador-de-empresa-de-seguridad-resulto-herido-durante-intento-de-asalto-a-carro-blindado-en-marbella-AD25514884",
@@ -39,9 +39,13 @@
     "generada": "2026-09-08T15:33:38.643Z",
     "error": null
   },
-  "programado": "2026-09-08T17:00:00-05:00",
+  "programado": null,
   "publicacion": null,
   "error": null,
   "creado": "2026-09-08T15:33:38.643Z",
-  "actualizado": "2026-10-24T14:53:56.998Z"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

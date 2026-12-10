@@ -1,7 +1,7 @@
 {
   "id": "2026-11-06-0156-sinlinea-la-prensa-82dd",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/judiciales/dietilenglicol-sala-tercera-de-la-csj-emite-12-nuevas-condenas-contra-la-css/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-06T06:56:08.898Z",
-  "actualizado": "2026-11-06T06:56:08.898Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$150 mil",
     "frase": "es la indemnización más alta entre los 12 nuevos fallos por el caso del dietilenglicol"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-12-08-1836-sinlinea-la-estrella-cc3d",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/panama-y-la-oea-reuniran-a-ministros-de-las-americas-para-coordinar-lucha-contra-el-crimen-organizado-EM27904088",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-08T23:36:58.960Z",
-  "actualizado": "2026-12-08T23:36:58.960Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

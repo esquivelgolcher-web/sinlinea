@@ -1,7 +1,7 @@
 {
   "id": "2026-10-21-2357-sinlinea-la-estrella-3af6",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/descuento-en-medicinas-subiria-al-25-que-dicen-las-farmacias-FD26704809",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-22T04:57:35.992Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "25%",
     "frase": "sería el nuevo descuento en medicinas para jubilados y pensionados"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-12-07-0337-sinlinea-la-estrella-565f",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/merca-panama-entre-el-miedo-a-la-malaria-y-la-esperanza-de-recuperar-sus-ventas-AL27864747",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-07T08:37:35.225Z",
-  "actualizado": "2026-12-07T08:37:35.225Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "50%",
     "frase": "han caído las ventas de los comerciantes del mercado"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

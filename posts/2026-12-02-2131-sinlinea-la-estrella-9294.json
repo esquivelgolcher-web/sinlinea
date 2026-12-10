@@ -1,7 +1,7 @@
 {
   "id": "2026-12-02-2131-sinlinea-la-estrella-9294",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/ley-64-de-1961-que-pasa-con-tus-prestamos-y-tarjetas-en-diciembre-ME27764932",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-03T02:31:46.011Z",
-  "actualizado": "2026-12-03T02:31:46.011Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

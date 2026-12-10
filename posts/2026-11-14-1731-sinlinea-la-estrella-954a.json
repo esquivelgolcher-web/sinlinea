@@ -1,7 +1,7 @@
 {
   "id": "2026-11-14-1731-sinlinea-la-estrella-954a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/ingresos-del-canal-suben-166-a-6600-millones-sp-mantiene-bbb-JC27346834",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-14T22:31:18.232Z",
-  "actualizado": "2026-11-14T22:31:18.232Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "16.6%",
     "frase": "fue el aumento interanual de los ingresos de la ACP en el año fiscal 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

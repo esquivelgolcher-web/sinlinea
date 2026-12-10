@@ -1,7 +1,7 @@
 {
   "id": "2026-11-09-0145-sinlinea-la-prensa-12d1",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/el-avion-presidencial-vuela-en-secreto/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-09T06:45:59.497Z",
-  "actualizado": "2026-11-09T06:45:59.497Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

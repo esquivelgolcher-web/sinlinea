@@ -1,7 +1,7 @@
 {
   "id": "2026-11-17-2000-sinlinea-la-estrella-be12",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/apagon-afecta-a-mas-de-307-mil-clientes-de-ensa-y-naturgy-en-panama-FA27418739",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-18T01:00:59.275Z",
-  "actualizado": "2026-11-18T01:00:59.275Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "307 mil",
     "frase": "clientes de Ensa y Naturgy quedaron sin electricidad durante la madrugada"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

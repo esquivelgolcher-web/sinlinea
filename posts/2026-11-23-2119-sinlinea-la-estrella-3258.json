@@ -1,7 +1,7 @@
 {
   "id": "2026-11-23-2119-sinlinea-la-estrella-3258",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/es-seguro-comprar-en-merca-panama-confirma-el-minsa-tras-disminucion-de-casos-de-malaria-IG27569302",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-24T02:19:41.195Z",
-  "actualizado": "2026-11-24T02:19:41.195Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "217 casos",
     "frase": "de malaria se han identificado en zonas cercanas a Merca Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

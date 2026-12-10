@@ -1,7 +1,7 @@
 {
   "id": "2026-12-01-2151-sinlinea-la-estrella-c78b",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/presos-en-coiba-claman-por-auxilio-BE27764014",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-02T02:51:19.209Z",
-  "actualizado": "2026-12-02T02:51:19.209Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "36 familias",
     "frase": "protestaron ante la Defensoría del Pueblo por la salud de los reclusos en Coiba"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

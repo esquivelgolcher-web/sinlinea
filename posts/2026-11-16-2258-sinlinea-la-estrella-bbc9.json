@@ -1,7 +1,7 @@
 {
   "id": "2026-11-16-2258-sinlinea-la-estrella-bbc9",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/brote-de-malaria-obliga-al-minsa-a-decretar-alerta-sanitaria-en-todo-panama-LB27401758",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-17T03:58:11.657Z",
-  "actualizado": "2026-11-17T03:58:11.657Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "6,727",
     "frase": "casos acumulados de malaria se han confirmado en el país"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

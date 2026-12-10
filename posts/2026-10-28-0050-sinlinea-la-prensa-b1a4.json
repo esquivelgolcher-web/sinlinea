@@ -1,7 +1,7 @@
 {
   "id": "2026-10-28-0050-sinlinea-la-prensa-b1a4",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/descuentos-para-jubilados-asamblea-aprueba-en-segundo-debate-el-proyecto-746/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-28T05:50:56.061Z",
-  "actualizado": "2026-10-28T05:50:56.061Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "20%",
     "frase": "es el nuevo descuento en medicinas con receta para jubilados, antes era 10%"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

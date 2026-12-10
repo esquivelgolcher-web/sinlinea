@@ -1,7 +1,7 @@
 {
   "id": "2026-10-15-1207-sinlinea-la-estrella-77ae",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/presidente-mulino-anuncia-ayuda-economica-para-damnificados-por-el-terremoto-ED26520325",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-15T17:07:04.683Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$10,000",
     "frase": "recibirá cada representante de corregimiento para ayudar a los damnificados"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

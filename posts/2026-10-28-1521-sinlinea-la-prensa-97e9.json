@@ -1,7 +1,7 @@
 {
   "id": "2026-10-28-1521-sinlinea-la-prensa-97e9",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/el-gabinete-avala-el-pago-de-241-millones-a-hombres-de-blanco-pese-a-tener-el-contrato-vencido/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-28T20:21:16.428Z",
-  "actualizado": "2026-10-28T20:21:16.428Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$24.1 millones",
     "frase": "pagará el Estado a Hombres de Blanco por limpieza hospitalaria"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-12-1501-sinlinea-la-estrella-65b2",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/receta-electronica-en-panama-como-usar-surem-para-retirar-medicamentos-en-farmacias-afiliadas-EG27301522",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-12T20:01:30.196Z",
-  "actualizado": "2026-11-12T20:01:30.196Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

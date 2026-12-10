@@ -1,7 +1,7 @@
 {
   "id": "2026-11-18-1538-sinlinea-la-estrella-4638",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/seguro-social-advierte-sanciones-a-proveedores-y-espera-normalizar-el-suministro-en-diciembre-PE27450285",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-18T20:38:35.758Z",
-  "actualizado": "2026-11-18T20:38:35.758Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

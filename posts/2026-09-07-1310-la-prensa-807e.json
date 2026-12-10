@@ -1,6 +1,6 @@
 {
   "id": "2026-09-07-1310-la-prensa-807e",
-  "estado": "programado",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/contralor-anel-flores-frena-compra-de-vehiculos-para-el-estado/",
@@ -28,11 +28,11 @@
     "estilo": "314475f960e9108f",
     "renderizada": "2026-10-24T14:54:21.237Z"
   },
-  "programado": "2026-09-08T11:00:00-05:00",
+  "programado": null,
   "publicacion": null,
   "error": null,
   "creado": "2026-09-07T18:10:04.522Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "ilustracion": {
     "ruta": "public/ilus/2026-09-07-1310-la-prensa-807e.jpg",
     "proveedor": "gemini",
@@ -43,5 +43,9 @@
     "hashDescripcion": "877bc28b87bae2a1",
     "error": null
   },
-  "cuenta": "sinlinea"
+  "cuenta": "sinlinea",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

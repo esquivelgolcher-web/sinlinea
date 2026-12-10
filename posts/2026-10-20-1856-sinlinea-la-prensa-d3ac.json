@@ -1,7 +1,7 @@
 {
   "id": "2026-10-20-1856-sinlinea-la-prensa-d3ac",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/terremoto-deja-a-3000-estudiantes-sin-aula-esta-es-la-propuesta-para-volver-a-clases/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-20T23:56:40.085Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "3,000",
     "frase": "estudiantes se quedaron sin aula tras el terremoto del 9 de octubre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

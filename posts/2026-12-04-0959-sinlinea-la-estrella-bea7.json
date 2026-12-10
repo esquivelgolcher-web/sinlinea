@@ -1,7 +1,7 @@
 {
   "id": "2026-12-04-0959-sinlinea-la-estrella-bea7",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/carlos-iii-recibe-a-mulino-en-una-jornada-marcada-por-el-canal-y-los-planes-para-panama-pacifico-DN27808913",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-04T14:59:04.108Z",
-  "actualizado": "2026-12-04T14:59:04.108Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

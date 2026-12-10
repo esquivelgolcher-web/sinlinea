@@ -1,7 +1,7 @@
 {
   "id": "2026-11-24-0852-sinlinea-la-estrella-f334",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/la-corrupcion-se-afianza-como-el-principal-problema-de-panama-HG27564883",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-24T13:52:36.558Z",
-  "actualizado": "2026-11-24T13:52:36.558Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "41,4%",
     "frase": "de los consultados señaló la corrupción como el principal problema de Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

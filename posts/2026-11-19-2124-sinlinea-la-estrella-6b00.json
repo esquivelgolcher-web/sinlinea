@@ -1,7 +1,7 @@
 {
   "id": "2026-11-19-2124-sinlinea-la-estrella-6b00",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/planilla-de-la-asamblea-registra-8866-personas-y-supera-los-14-millones-FG27478962",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-20T02:24:24.272Z",
-  "actualizado": "2026-11-20T02:24:24.272Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$14,131,202",
     "frase": "es el monto total que registra la planilla de la Asamblea Nacional"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

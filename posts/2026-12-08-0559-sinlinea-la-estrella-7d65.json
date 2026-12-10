@@ -1,7 +1,7 @@
 {
   "id": "2026-12-08-0559-sinlinea-la-estrella-7d65",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/alertan-supuesta-filtracion-de-24-millones-de-datos-del-minsa-NK27874810",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-08T10:59:37.548Z",
-  "actualizado": "2026-12-08T10:59:37.548Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "2.4 millones",
     "frase": "registros de pacientes habrían sido expuestos en un foro clandestino en línea"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

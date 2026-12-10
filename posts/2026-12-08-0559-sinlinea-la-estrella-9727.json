@@ -1,7 +1,7 @@
 {
   "id": "2026-12-08-0559-sinlinea-la-estrella-9727",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/panama-reafirma-soberania-absoluta-sobre-el-canal-y-descarta-cualquier-control-extranjero-GF27885672",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-08T10:59:37.548Z",
-  "actualizado": "2026-12-08T10:59:37.548Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

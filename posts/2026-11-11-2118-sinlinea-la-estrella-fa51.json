@@ -1,7 +1,7 @@
 {
   "id": "2026-11-11-2118-sinlinea-la-estrella-fa51",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/operacion-escudo-deja-20-personas-capturadas-en-san-miguelito-por-presunto-microtrafico-PP27285569",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-12T02:18:03.747Z",
-  "actualizado": "2026-11-12T02:18:03.747Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "20 personas",
     "frase": "fueron capturadas en los nueve corregimientos de San Miguelito"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

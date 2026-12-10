@@ -1,7 +1,7 @@
 {
   "id": "2026-11-04-0135-sinlinea-la-estrella-cdbf",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/geociencias-el-reclamo-por-un-sistema-de-alerta-sismica-y-de-profesionales-KA27059311",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-04T06:35:54.783Z",
-  "actualizado": "2026-11-04T06:35:54.783Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$3 millones",
     "frase": "costaría establecer un sistema nacional de alerta sísmica temprana"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-14-0536-sinlinea-la-estrella-6dca",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/hipotecas-de-interes-preferencial-en-panama-caen-61-a-septiembre-de-2026-DF27334016",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-14T10:36:13.709Z",
-  "actualizado": "2026-11-14T10:36:13.709Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "61%",
     "frase": "cayeron los desembolsos de hipotecas con interés preferencial entre 2023 y 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

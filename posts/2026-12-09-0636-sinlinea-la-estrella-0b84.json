@@ -1,7 +1,7 @@
 {
   "id": "2026-12-09-0636-sinlinea-la-estrella-0b84",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/femicidios-en-panama-aumentan-50-21-casos-registrados-en-2026-KM27907148",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-09T11:36:22.071Z",
-  "actualizado": "2026-12-09T11:36:22.071Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "50%",
     "frase": "aumentaron los femicidios registrados en Panamá entre enero y octubre de 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

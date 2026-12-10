@@ -1,7 +1,7 @@
 {
   "id": "2026-11-23-2119-sinlinea-la-estrella-1f72",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/nina-de-8-anos-muere-por-meningitis-bacteriana-en-san-miguelito-minsa-investiga-el-caso-EG27561665",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-24T02:19:41.195Z",
-  "actualizado": "2026-11-24T02:19:41.195Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

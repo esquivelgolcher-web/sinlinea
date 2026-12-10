@@ -1,7 +1,7 @@
 {
   "id": "2026-10-27-1035-sinlinea-la-estrella-c201",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/sismo-de-magnitud-57-se-registra-al-noreste-de-coiba-reporta-geociencias-NI26841286",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-27T15:35:45.400Z",
-  "actualizado": "2026-10-27T15:35:45.400Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "5.7",
     "frase": "fue la magnitud del sismo registrado al noreste de Coiba"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

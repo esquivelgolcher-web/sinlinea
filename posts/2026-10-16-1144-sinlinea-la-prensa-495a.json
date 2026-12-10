@@ -1,7 +1,7 @@
 {
   "id": "2026-10-16-1144-sinlinea-la-prensa-495a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/diputados-piden-1991-millones-mas-para-el-presupuesto-de-2027-23-millones-irian-a-la-asamblea/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-16T16:44:20.693Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

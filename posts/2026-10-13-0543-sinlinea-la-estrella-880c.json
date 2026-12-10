@@ -1,7 +1,7 @@
 {
   "id": "2026-10-13-0543-sinlinea-la-estrella-880c",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/mulino-se-dirige-al-pais-colegios-oficiales-seguiran-cerrados-NF26456380",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-13T10:43:29.976Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "6,174",
     "frase": "personas han sido afectadas según la evaluación de 1,744 viviendas tras el terremoto"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

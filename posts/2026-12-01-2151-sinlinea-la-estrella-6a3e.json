@@ -1,7 +1,7 @@
 {
   "id": "2026-12-01-2151-sinlinea-la-estrella-6a3e",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/empresa-privada-pagara-26823-millones-en-decimo-tercer-mes-KE27761803",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-02T02:51:19.209Z",
-  "actualizado": "2026-12-02T02:51:19.209Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

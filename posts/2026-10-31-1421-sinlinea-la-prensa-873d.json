@@ -1,7 +1,7 @@
 {
   "id": "2026-10-31-1421-sinlinea-la-prensa-873d",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/sismo-de-magnitud-61-sacude-panama-usuarios-reportaron-que-google-alerto-segundos-antes/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-31T19:21:23.180Z",
-  "actualizado": "2026-10-31T19:21:23.180Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "5.9",
     "frase": "fue la magnitud confirmada del sismo sentido en Panamá este sábado"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

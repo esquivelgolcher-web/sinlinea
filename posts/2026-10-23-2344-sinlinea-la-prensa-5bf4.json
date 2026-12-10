@@ -1,7 +1,7 @@
 {
   "id": "2026-10-23-2344-sinlinea-la-prensa-5bf4",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/judiciales/tras-20-anos-la-css-pide-disculpas-por-la-contaminacion-de-medicinas-con-el-toxico-dietilenglicol/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-24T04:44:23.997Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "800",
     "frase": "personas fallecieron por el tóxico dietilenglicol en medicinas de la CSS"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

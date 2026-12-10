@@ -1,7 +1,7 @@
 {
   "id": "2026-10-17-1041-sinlinea-la-estrella-c538",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/falla-en-planta-de-generacion-provoca-apagon-de-12-minutos-en-panama-y-panama-oeste-JG26577529",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-17T15:41:03.503Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "115,000",
     "frase": "clientes de Naturgy quedaron temporalmente sin electricidad"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

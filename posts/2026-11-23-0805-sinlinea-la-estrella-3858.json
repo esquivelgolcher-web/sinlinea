@@ -1,7 +1,7 @@
 {
   "id": "2026-11-23-0805-sinlinea-la-estrella-3858",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/escuelas-sin-reconstruir-y-44-mil-alumnos-con-bajo-rendimiento-el-desafio-educativo-tras-el-terremoto-JE27546384",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-23T13:05:10.430Z",
-  "actualizado": "2026-11-23T13:05:10.430Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "44,491",
     "frase": "estudiantes presentan calificaciones deficientes en el segundo trimestre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

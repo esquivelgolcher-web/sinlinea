@@ -1,7 +1,7 @@
 {
   "id": "2026-11-19-0649-sinlinea-la-estrella-0522",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/canal-de-panama-no-preve-recuperar-los-36-transitos-diarios-antes-de-mediados-de-2027-ME27455832",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-19T11:49:17.354Z",
-  "actualizado": "2026-11-19T11:49:17.354Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "32 buques",
     "frase": "diarios es el mínimo que espera mantener el Canal durante la temporada seca"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

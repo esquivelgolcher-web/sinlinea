@@ -1,7 +1,7 @@
 {
   "id": "2026-11-18-1538-sinlinea-la-estrella-b1d0",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/contraloria-denuncia-penalmente-a-panama-ports-y-exdirectivos-de-la-amp-GF27445838",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-18T20:38:35.758Z",
-  "actualizado": "2026-11-18T20:38:35.758Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "2014-2023",
     "frase": "es el período auditado por la Contraloría en el contrato con Panama Ports"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

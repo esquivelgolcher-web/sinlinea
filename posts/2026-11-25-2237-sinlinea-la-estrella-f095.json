@@ -1,7 +1,7 @@
 {
   "id": "2026-11-25-2237-sinlinea-la-estrella-f095",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/danos-del-terremoto-en-azuero-podrian-generar-costos-de-reconstruccion-de-hasta-500-millones-mef-JC27613965",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-26T03:37:24.025Z",
-  "actualizado": "2026-11-26T03:37:24.025Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$500 millones",
     "frase": "podría costar la reconstrucción de Azuero tras el terremoto de octubre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

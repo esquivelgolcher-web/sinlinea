@@ -1,7 +1,7 @@
 {
   "id": "2026-11-04-1844-sinlinea-la-prensa-78d4",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/sismo-de-magnitud-39-se-registra-al-noroeste-de-arraijan/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-04T23:44:48.442Z",
-  "actualizado": "2026-11-04T23:44:48.442Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "3.9",
     "frase": "fue la magnitud del sismo registrado cerca de Arraiján"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

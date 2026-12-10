@@ -1,7 +1,7 @@
 {
   "id": "2026-11-16-1440-sinlinea-la-estrella-7ba0",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/doble-homicidio-en-bugaba-alcalde-solicita-reforzar-las-medidas-de-seguridad-OP27396998",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-16T19:40:50.886Z",
-  "actualizado": "2026-11-16T19:40:50.886Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

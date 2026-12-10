@@ -1,7 +1,7 @@
 {
   "id": "2026-11-09-0145-sinlinea-la-prensa-4f9c",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/uno-de-cada-tres-funcionarios-de-la-asamblea-es-asistente-administrativo-i/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-09T06:45:59.497Z",
-  "actualizado": "2026-11-09T06:45:59.497Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "33.3%",
     "frase": "de los funcionarios de la Asamblea son asistentes administrativos I"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

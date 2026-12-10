@@ -1,7 +1,7 @@
 {
   "id": "2026-11-15-1125-sinlinea-la-estrella-dab8",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/policia-identifica-al-presunto-conductor-del-taxi-vinculado-al-atentado-contra-rolando-rodriguez-y-ofrece-2000-de-recompensa-HA27365604",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-15T16:25:42.773Z",
-  "actualizado": "2026-11-15T16:25:42.773Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$2,000",
     "frase": "ofrece la Policía por información que ayude a ubicar al sospechoso"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

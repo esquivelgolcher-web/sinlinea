@@ -1,7 +1,7 @@
 {
   "id": "2026-10-19-1537-sinlinea-la-prensa-20c0",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/economia/canal-de-panama-cierra-ano-fiscal-2026-con-mas-transitos-y-un-aumento-de-7-en-la-carga-transportada/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-19T20:37:26.300Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "7%",
     "frase": "aumentó el volumen de carga transportada por el Canal de Panamá en el año fiscal 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

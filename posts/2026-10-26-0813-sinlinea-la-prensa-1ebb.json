@@ -1,7 +1,7 @@
 {
   "id": "2026-10-26-0813-sinlinea-la-prensa-1ebb",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/judiciales/asi-operaba-la-red-dentro-del-meduca-que-falsifico-diplomas-para-concursos-de-docentes/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-26T13:13:07.760Z",
-  "actualizado": "2026-10-26T13:13:07.760Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "22",
     "frase": "personas fueron imputadas por el presunto esquema de falsificación de diplomas"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

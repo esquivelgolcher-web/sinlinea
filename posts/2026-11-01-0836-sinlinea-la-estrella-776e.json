@@ -1,7 +1,7 @@
 {
   "id": "2026-11-01-0836-sinlinea-la-estrella-776e",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/ingresos-del-gobierno-central-958-millones-menos-de-lo-presupuestado-BK26978595",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-01T13:36:01.450Z",
-  "actualizado": "2026-11-01T13:36:01.450Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$958 millones",
     "frase": "por debajo de lo presupuestado fue la recaudación entre enero y agosto"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

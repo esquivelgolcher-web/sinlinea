@@ -1,7 +1,7 @@
 {
   "id": "2026-11-03-1208-sinlinea-la-prensa-f426",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/economia/mas-de-20-mil-clientes-afectados-por-interrupcion-electrica-tras-falla-en-generacion/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-03T17:08:17.617Z",
-  "actualizado": "2026-11-03T17:08:17.617Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "20 mil",
     "frase": "clientes quedaron sin luz durante cinco minutos en varios sectores de la capital"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

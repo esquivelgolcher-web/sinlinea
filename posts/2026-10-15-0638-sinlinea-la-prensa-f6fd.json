@@ -1,7 +1,7 @@
 {
   "id": "2026-10-15-0638-sinlinea-la-prensa-f6fd",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/estados-unidos-inicia-despliegue-de-600-soldados-en-panama-por-campana-antidrogas-segun-new-york-times/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-15T11:38:06.035Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "120",
     "frase": "militares estadounidenses participan en el curso de entrenamiento en selva"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

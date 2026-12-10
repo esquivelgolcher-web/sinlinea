@@ -1,7 +1,7 @@
 {
   "id": "2026-11-26-1200-sinlinea-la-estrella-d076",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/asi-califican-los-panamenos-a-los-ministros-de-mulino-EA27635274",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-26T17:00:14.361Z",
-  "actualizado": "2026-11-26T17:00:14.361Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "2.9",
     "frase": "fue la calificación más baja, obtenida por el ministro de Obras Públicas"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

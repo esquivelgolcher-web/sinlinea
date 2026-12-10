@@ -1,7 +1,7 @@
 {
   "id": "2026-11-01-1949-sinlinea-la-estrella-63d2",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/mulino-espera-que-los-sismos-disminuyan-su-intensidad-en-panama-IF26989607",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-02T00:49:01.616Z",
-  "actualizado": "2026-11-02T00:49:01.616Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "6.1",
     "frase": "fue la magnitud del sismo registrado en Tonosí el 31 de octubre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

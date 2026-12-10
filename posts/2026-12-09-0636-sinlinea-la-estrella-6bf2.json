@@ -1,7 +1,7 @@
 {
   "id": "2026-12-09-0636-sinlinea-la-estrella-6bf2",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/la-nueva-cartografia-de-panama-costara-145-millones-AM27905511",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-09T11:36:22.071Z",
-  "actualizado": "2026-12-09T11:36:22.071Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$14.5 millones",
     "frase": "costará la nueva cartografía nacional de Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-09-08-0855-sinlinea-la-estrella-209f",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/operativo-en-tocumen-culmina-con-el-decomiso-de-400-paquetes-de-presunta-droga-PD25514308",
@@ -39,9 +39,13 @@
     "generada": "2026-09-08T14:12:15.072Z",
     "error": null
   },
-  "programado": "2026-09-08T11:15:00-05:00",
+  "programado": null,
   "publicacion": null,
   "error": null,
   "creado": "2026-09-08T13:55:16.978Z",
-  "actualizado": "2026-10-24T14:53:56.998Z"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

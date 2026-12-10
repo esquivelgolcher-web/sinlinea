@@ -1,7 +1,7 @@
 {
   "id": "2026-11-20-2124-sinlinea-la-estrella-368b",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/hay-que-incorporar-procesos-de-dialogo-amplios-e-incluyentes-alianza-minera-de-america-latina-sobre-las-negociaciones-de-cobre-panama-y-el-gobierno-PI27496090",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-21T02:24:26.202Z",
-  "actualizado": "2026-11-21T02:24:26.202Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

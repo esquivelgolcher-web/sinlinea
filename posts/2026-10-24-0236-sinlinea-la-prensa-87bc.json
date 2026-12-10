@@ -1,7 +1,7 @@
 {
   "id": "2026-10-24-0236-sinlinea-la-prensa-87bc",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/economia/cepal-eleva-a-45-el-crecimiento-de-panama-para-2026-mientras-america-latina-se-desacelera/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-24T07:36:22.959Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "4.5%",
     "frase": "es el nuevo pronóstico de crecimiento de Panamá para 2026 y 2027 según la Cepal"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

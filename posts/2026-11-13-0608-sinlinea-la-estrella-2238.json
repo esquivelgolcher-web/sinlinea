@@ -1,7 +1,7 @@
 {
   "id": "2026-11-13-0608-sinlinea-la-estrella-2238",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/politica/mulino-veta-parcialmente-el-proyecto-de-ley-no-700-que-redefine-los-circuitos-electorales-para-2029-BH27313367",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-13T11:08:42.849Z",
-  "actualizado": "2026-11-13T11:08:42.849Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

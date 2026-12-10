@@ -1,7 +1,7 @@
 {
   "id": "2026-11-07-0107-sinlinea-la-prensa-932f",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/gira-de-mulino-por-singapur-y-vietnam-funcionarios-recibieron-82100-en-viaticos/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-07T06:07:56.811Z",
-  "actualizado": "2026-11-07T06:07:56.811Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$82,100",
     "frase": "recibieron en conjunto 26 funcionarios en viáticos por la gira a Singapur y Vietnam"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

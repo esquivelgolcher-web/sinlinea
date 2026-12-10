@@ -1,7 +1,7 @@
 {
   "id": "2026-10-23-0008-sinlinea-la-estrella-aca1",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/fincas-de-2400-lecheros-sufren-impactos-del-terremoto-pero-garantizan-el-abastecimiento-NA26735769",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-23T05:08:00.006Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "2,400",
     "frase": "productores de leche tienen sus fincas sobre la franja de la falla tectónica afectada"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

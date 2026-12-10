@@ -1,7 +1,7 @@
 {
   "id": "2026-11-19-2124-sinlinea-la-estrella-88e6",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/condenan-a-ingeniera-a-cinco-anos-de-prision-y-ordenan-indemnizacion-de-428-millones-por-tragedia-en-ph-breeze-LJ27488131",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-20T02:24:24.272Z",
-  "actualizado": "2026-11-20T02:24:24.272Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$4.28 millones",
     "frase": "deberán pagarse en indemnizaciones a las víctimas y sus familias"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

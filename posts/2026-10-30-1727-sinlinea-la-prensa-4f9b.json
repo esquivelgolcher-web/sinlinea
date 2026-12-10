@@ -1,7 +1,7 @@
 {
   "id": "2026-10-30-1727-sinlinea-la-prensa-4f9b",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/economia/mitradel-893-trabajadores-de-serviestiba-empiezan-a-recibir-el-pago-de-sus-prestaciones-laborales/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-30T22:27:00.833Z",
-  "actualizado": "2026-10-30T22:27:00.833Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "893",
     "frase": "trabajadores de Serviestiba comenzaron a recibir el pago de sus prestaciones laborales"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

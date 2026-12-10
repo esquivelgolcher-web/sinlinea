@@ -1,7 +1,7 @@
 {
   "id": "2026-10-29-1331-sinlinea-la-estrella-b767",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/16-horas-despues-presupuesto-2027-retoma-el-debate-tras-cuestionamietos-al-ministerio-de-economia-y-finanzas-HM26910124",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-29T18:31:28.161Z",
-  "actualizado": "2026-10-29T18:31:28.161Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

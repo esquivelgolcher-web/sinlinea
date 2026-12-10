@@ -1,7 +1,7 @@
 {
   "id": "2026-11-28-1237-sinlinea-la-estrella-ca0a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/mulino-sobre-cobre-panama-no-estoy-aqui-para-tomar-las-decisiones-faciles-sino-las-decisiones-correctas-IL27687069",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-28T17:37:17.861Z",
-  "actualizado": "2026-11-28T17:37:17.861Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

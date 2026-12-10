@@ -1,7 +1,7 @@
 {
   "id": "2026-12-05-0258-sinlinea-la-estrella-3204",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/fitch-ratings-mantiene-calificacion-de-panama-en-bb-con-perspectiva-estable-sin-grado-de-inversion-PP27820843",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-05T07:58:03.834Z",
-  "actualizado": "2026-12-05T07:58:03.834Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "3.5%",
     "frase": "es la meta de déficit fiscal que Panamá proyecta cumplir este año"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-08-0530-sinlinea-la-prensa-c974",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/la-otra-grieta-del-terremoto-sinaproc-entre-muchas-emergencias-y-pocos-recursos/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-08T10:30:43.851Z",
-  "actualizado": "2026-11-08T10:30:43.851Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$5 millones",
     "frase": "es el presupuesto anual que recibe Sinaproc desde hace una década"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

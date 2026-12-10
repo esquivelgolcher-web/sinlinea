@@ -1,7 +1,7 @@
 {
   "id": "2026-11-03-1208-sinlinea-la-estrella-3288",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/ifarhu-desembolsa-mas-de-137-millones-en-2026-y-anuncia-nuevo-pago-de-40-millones-AB27045849",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-03T17:08:17.617Z",
-  "actualizado": "2026-11-03T17:08:17.617Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$137 millones",
     "frase": "desembolsó el IFARHU en becas y asistencia educativa durante 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

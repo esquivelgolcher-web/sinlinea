@@ -1,7 +1,7 @@
 {
   "id": "2026-11-12-1501-sinlinea-la-estrella-b97b",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/el-uso-de-tarjetas-de-credito-se-dispara-en-panama-y-supera-los-916-mil-en-un-ano-CG27301012",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-12T20:01:30.196Z",
-  "actualizado": "2026-11-12T20:01:30.196Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "916,621",
     "frase": "tarjetas de crédito activas había en el sistema bancario panameño a septiembre de 2026"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-22-0635-sinlinea-la-estrella-7d5d",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/se-reanuda-licitacion-de-limpieza-de-nueve-hospitales-por-80-millones-MC27526390",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-22T11:35:29.964Z",
-  "actualizado": "2026-11-22T11:35:29.964Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$80 millones",
     "frase": "es el monto de la licitación para limpieza de nueve hospitales públicos"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

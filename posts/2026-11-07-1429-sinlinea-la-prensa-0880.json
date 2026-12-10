@@ -1,7 +1,7 @@
 {
   "id": "2026-11-07-1429-sinlinea-la-prensa-0880",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/suelos-saturados-y-lluvias-elevan-el-riesgo-de-inundaciones-y-deslizamientos-en-panama/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-07T19:29:03.431Z",
-  "actualizado": "2026-11-07T19:29:03.431Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "85%",
     "frase": "de saturación alcanza el suelo en sectores de la Cordillera Central y otras provincias"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

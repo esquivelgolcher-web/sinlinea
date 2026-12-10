@@ -1,7 +1,7 @@
 {
   "id": "2026-10-30-0509-sinlinea-la-estrella-11b3",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/la-factura-del-cobre-perdidas-millonarias-de-la-mina-recaerian-sobre-los-panamenos-GP26924301",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-30T10:09:23.637Z",
-  "actualizado": "2026-10-30T10:09:23.637Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-11-11-0607-sinlinea-la-prensa-4344",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/becas-del-ifarhu-padres-de-familia-reclaman-tras-meses-de-espera-y-pagos-pendientes/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-11T11:07:15.572Z",
-  "actualizado": "2026-11-11T11:07:15.572Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

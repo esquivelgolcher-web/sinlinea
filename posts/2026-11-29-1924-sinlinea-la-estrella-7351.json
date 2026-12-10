@@ -1,7 +1,7 @@
 {
   "id": "2026-11-29-1924-sinlinea-la-estrella-7351",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/caja-de-ahorros-cerrara-seis-sucursales-y-un-autobanco-a-partir-del-1-de-diciembre-HK27691402",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-30T00:24:38.453Z",
-  "actualizado": "2026-11-30T00:24:38.453Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "56 sucursales",
     "frase": "es la red nacional de atención que mantendrá el banco tras los cierres"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

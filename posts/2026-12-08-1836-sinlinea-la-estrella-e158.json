@@ -1,7 +1,7 @@
 {
   "id": "2026-12-08-1836-sinlinea-la-estrella-e158",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/first-quantum-prepararia-el-terreno-para-reactivar-cobre-panama-en-el-primer-semestre-de-2027-segun-reuters-IM27907843",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-08T23:36:58.960Z",
-  "actualizado": "2026-12-08T23:36:58.960Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

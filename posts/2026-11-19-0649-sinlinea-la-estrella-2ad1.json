@@ -1,7 +1,7 @@
 {
   "id": "2026-11-19-0649-sinlinea-la-estrella-2ad1",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/gobierno-y-transportistas-buscan-prohibir-alquiler-de-cupos-de-taxis-MH27465081",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-19T11:49:17.354Z",
-  "actualizado": "2026-11-19T11:49:17.354Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "70%",
     "frase": "de los cupos de taxis están alquilados y no en manos de quienes los recibieron"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

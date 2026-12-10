@@ -1,7 +1,7 @@
 {
   "id": "2026-11-05-1227-sinlinea-la-estrella-40ec",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/atp-reporta-alza-de-4-en-reservas-se-recuperara-el-interior-tras-el-sismo-MM27092916",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-05T17:27:45.794Z",
-  "actualizado": "2026-11-05T17:27:45.794Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "4%",
     "frase": "fue el aumento en las reservas hoteleras registrado en la ciudad capital"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

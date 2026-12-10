@@ -1,7 +1,7 @@
 {
   "id": "2026-11-07-0107-sinlinea-la-prensa-7afc",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/minsa-confirma-99-casos-de-malaria-entre-trabajadores-de-merca-panama/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-07T06:07:56.811Z",
-  "actualizado": "2026-11-07T06:07:56.811Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "99",
     "frase": "trabajadores de Merca Panamá fueron confirmados con casos de malaria"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

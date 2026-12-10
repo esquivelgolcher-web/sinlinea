@@ -1,7 +1,7 @@
 {
   "id": "2026-11-10-1000-sinlinea-la-estrella-4465",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/persisten-las-quejas-por-descuentos-a-jubilados-restaurantes-y-franquicias-de-comida-rapida-concentran-el-40-de-los-motivos-de-denuncia-a-octubre-OE27231593",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-10T15:00:00.051Z",
-  "actualizado": "2026-11-10T15:00:00.051Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "40%",
     "frase": "de las denuncias corresponden a restaurantes y franquicias de comida rápida"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

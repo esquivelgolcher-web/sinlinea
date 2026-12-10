@@ -1,7 +1,7 @@
 {
   "id": "2026-11-08-0530-sinlinea-la-estrella-7cf3",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/seguros-contra-terremotos-en-panama-la-proteccion-que-muchos-desconocian-AA27147887",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-08T10:30:43.851Z",
-  "actualizado": "2026-11-08T10:30:43.851Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

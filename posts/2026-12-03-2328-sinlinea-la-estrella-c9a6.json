@@ -1,7 +1,7 @@
 {
   "id": "2026-12-03-2328-sinlinea-la-estrella-c9a6",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/procurador-pide-reunion-extraordinaria-del-consejo-de-politica-penitenciaria-GN27804057",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-04T04:28:11.696Z",
-  "actualizado": "2026-12-04T04:28:11.696Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "195",
     "frase": "privados de libertad escaparon durante la fuga masiva de La Joyita el 1 de junio"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

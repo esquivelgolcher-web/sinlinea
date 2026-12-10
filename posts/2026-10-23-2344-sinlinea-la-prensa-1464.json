@@ -1,7 +1,7 @@
 {
   "id": "2026-10-23-2344-sinlinea-la-prensa-1464",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/minsa-detecta-coliformes-fecales-y-totales-en-muestras-de-agua-cerca-de-mina-el-remance/",
@@ -44,6 +44,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-24T04:44:23.997Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

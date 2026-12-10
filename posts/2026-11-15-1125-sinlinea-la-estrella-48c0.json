@@ -1,7 +1,7 @@
 {
   "id": "2026-11-15-1125-sinlinea-la-estrella-48c0",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/viviendas-afectadas-por-el-terremoto-cuales-son-las-ayudas-que-ofrecera-el-gobierno-BA27367879",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-15T16:25:42.773Z",
-  "actualizado": "2026-11-15T16:25:42.773Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

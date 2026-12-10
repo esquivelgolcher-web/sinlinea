@@ -1,7 +1,7 @@
 {
   "id": "2026-10-25-0640-sinlinea-la-prensa-b939",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/el-plan-de-tres-fases-con-el-que-meduca-trata-de-sostener-el-ano-escolar-tras-el-terremoto/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-25T11:40:51.089Z",
-  "actualizado": "2026-10-25T11:40:51.089Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "227",
     "frase": "psicólogos y trabajadores sociales atienden la salud emocional de los estudiantes"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

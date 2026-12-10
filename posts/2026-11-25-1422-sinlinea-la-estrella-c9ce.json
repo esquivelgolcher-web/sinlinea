@@ -1,7 +1,7 @@
 {
   "id": "2026-11-25-1422-sinlinea-la-estrella-c9ce",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/mas-de-800-millones-circularon-por-credicorp-en-la-trama-de-sobornos-de-odebrecht-que-salpica-a-martinelli-y-varela-BC27610023",
@@ -44,10 +44,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-25T19:22:51.684Z",
-  "actualizado": "2026-11-25T19:22:51.684Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$800 millones",
     "frase": "del dinero ilícito de Odebrecht circuló por el banco Credicorp entre 2008 y 2015"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

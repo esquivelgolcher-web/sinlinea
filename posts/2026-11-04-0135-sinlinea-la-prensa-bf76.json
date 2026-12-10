@@ -1,7 +1,7 @@
 {
   "id": "2026-11-04-0135-sinlinea-la-prensa-bf76",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/entre-piezas-y-memorias-el-reina-torres-de-arauz-prepara-su-regreso-tras-completar-la-fase-estructural/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-04T06:35:54.783Z",
-  "actualizado": "2026-11-04T06:35:54.783Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "70%",
     "frase": "es el avance de los trabajos de restauración del museo"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

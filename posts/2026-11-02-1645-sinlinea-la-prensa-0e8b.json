@@ -1,7 +1,7 @@
 {
   "id": "2026-11-02-1645-sinlinea-la-prensa-0e8b",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/mulino-sanciona-ley-de-presupuesto-de-2027-por-35111-millones/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-02T21:45:00.252Z",
-  "actualizado": "2026-11-02T21:45:00.252Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$35,111.75M",
     "frase": "es el monto total del presupuesto general del Estado para 2027"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

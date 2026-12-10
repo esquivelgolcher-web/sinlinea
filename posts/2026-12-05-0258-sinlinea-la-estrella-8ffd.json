@@ -1,7 +1,7 @@
 {
   "id": "2026-12-05-0258-sinlinea-la-estrella-8ffd",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/mulino-prepara-una-reforma-constitucional-y-medidas-ante-china-IO27831009",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-05T07:58:03.834Z",
-  "actualizado": "2026-12-05T07:58:03.834Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

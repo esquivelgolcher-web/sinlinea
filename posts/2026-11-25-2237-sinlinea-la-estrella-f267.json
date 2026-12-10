@@ -1,7 +1,7 @@
 {
   "id": "2026-11-25-2237-sinlinea-la-estrella-f267",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/baja-el-combustible-en-panama-conozca-los-nuevos-precios-desde-este-viernes-27-de-noviembre-CC27613155",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-26T03:37:24.025Z",
-  "actualizado": "2026-11-26T03:37:24.025Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "B/.0.13",
     "frase": "menos pagará el diésel bajo en azufre por litro desde el viernes"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

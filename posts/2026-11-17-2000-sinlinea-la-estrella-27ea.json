@@ -1,7 +1,7 @@
 {
   "id": "2026-11-17-2000-sinlinea-la-estrella-27ea",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/moody-s-mantiene-el-grado-de-inversion-de-panama-en-baa3-mef-resalta-disciplina-fiscal-JC27430458",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-18T01:00:59.275Z",
-  "actualizado": "2026-11-18T01:00:59.275Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "Baa3",
     "frase": "es la calificación de grado de inversión que Moody's mantiene para Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

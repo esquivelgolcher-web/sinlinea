@@ -1,7 +1,7 @@
 {
   "id": "2026-09-30-1505-sinlinea-la-prensa-08c2",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/economia/que-traera-la-caja-navidena-ima-confirma-500-mil-jamones-y-nuevos-productos/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-09-30T20:05:41.361Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "500 mil",
     "frase": "cajas navideñas serán distribuidas por el IMA en diciembre"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

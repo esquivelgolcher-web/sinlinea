@@ -1,7 +1,7 @@
 {
   "id": "2026-10-28-0050-sinlinea-la-prensa-7b61",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/judiciales/declaran-culpables-a-constructora-corcione-y-a-una-ingeniera-por-tragedia-en-costa-del-este/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-28T05:50:56.061Z",
-  "actualizado": "2026-10-28T05:50:56.061Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

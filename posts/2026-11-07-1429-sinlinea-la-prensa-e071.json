@@ -1,7 +1,7 @@
 {
   "id": "2026-11-07-1429-sinlinea-la-prensa-e071",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/politica/piden-a-la-defensoria-investigar-la-muerte-de-un-recluso-en-colon-que-ingreso-al-hospital-con-desnutricion-severa/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-07T19:29:03.431Z",
-  "actualizado": "2026-11-07T19:29:03.431Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "2026-12-06-1257-sinlinea-la-estrella-ea15",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/panama-requiere-mas-de-19-mil-millones-en-infraestructura-empresarios-proponen-app-para-cerrar-brechas-OI27853962",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-06T17:57:39.429Z",
-  "actualizado": "2026-12-06T17:57:39.429Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

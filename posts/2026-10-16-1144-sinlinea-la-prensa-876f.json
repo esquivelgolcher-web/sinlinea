@@ -1,7 +1,7 @@
 {
   "id": "2026-10-16-1144-sinlinea-la-prensa-876f",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/css-cierra-parcialmente-el-segundo-piso-y-areas-superiores-de-la-policlinica-de-chitre-tras-el-terremoto/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-16T16:44:20.693Z",
-  "actualizado": "2026-10-24T14:53:56.998Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

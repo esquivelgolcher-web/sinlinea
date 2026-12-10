@@ -1,7 +1,7 @@
 {
   "id": "2026-11-25-1422-sinlinea-la-estrella-560d",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/css-identifica-19-empresas-que-incumplieron-contratos-por-casi-10-millones-de-medicamentos-PD27605138",
@@ -42,10 +42,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-25T19:22:51.684Z",
-  "actualizado": "2026-11-25T19:22:51.684Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "9,972,522",
     "frase": "unidades de medicamentos no fueron entregadas por las empresas proveedoras"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

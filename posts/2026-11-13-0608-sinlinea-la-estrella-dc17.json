@@ -1,7 +1,7 @@
 {
   "id": "2026-11-13-0608-sinlinea-la-estrella-dc17",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/revocan-medida-cautelar-y-dictan-detencion-provisional-para-dos-imputados-en-caso-alex-lee-CG27309946",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-13T11:08:42.849Z",
-  "actualizado": "2026-11-13T11:08:42.849Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$458 mil",
     "frase": "de los fondos malversados fueron transferidos a una empresa privada en siete meses"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

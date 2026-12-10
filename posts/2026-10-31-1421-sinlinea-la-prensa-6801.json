@@ -1,7 +1,7 @@
 {
   "id": "2026-10-31-1421-sinlinea-la-prensa-6801",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/comer-vender-loteria-o-escuchar-musica-sin-audifonos-lo-que-puede-costarte-una-multa-en-el-metro-de-panama/",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-31T19:21:23.180Z",
-  "actualizado": "2026-10-31T19:21:23.180Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "$3,000",
     "frase": "es la multa máxima que contempla el reglamento del Metro de Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

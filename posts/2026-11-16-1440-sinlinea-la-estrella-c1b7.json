@@ -1,7 +1,7 @@
 {
   "id": "2026-11-16-1440-sinlinea-la-estrella-c1b7",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/informacion-util/cepanim-mef-comienza-a-entregar-a-familiares-de-beneficiarios-fallecidos-BP27396610",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-16T19:40:50.886Z",
-  "actualizado": "2026-11-16T19:40:50.886Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "38,500",
     "frase": "son los registros de personas que deben recibir el certificado Cepanim"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

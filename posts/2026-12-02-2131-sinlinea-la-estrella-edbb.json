@@ -1,7 +1,7 @@
 {
   "id": "2026-12-02-2131-sinlinea-la-estrella-edbb",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/homicidios-en-panama-536-victimas-y-64-de-los-casos-esclarecidos-en-2026-FF27772676",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-03T02:31:46.011Z",
-  "actualizado": "2026-12-03T02:31:46.011Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "64%",
     "frase": "de los homicidios registrados en 2026 ya fueron esclarecidos"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

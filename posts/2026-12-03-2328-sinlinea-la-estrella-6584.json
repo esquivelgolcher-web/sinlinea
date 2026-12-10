@@ -1,7 +1,7 @@
 {
   "id": "2026-12-03-2328-sinlinea-la-estrella-6584",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/sin-agua-en-pleno-corazon-de-la-ciudad-la-rutina-que-enfrenta-el-cangrejo-JM27810810",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-04T04:28:11.696Z",
-  "actualizado": "2026-12-04T04:28:11.696Z",
-  "plantilla": "titular"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "titular",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

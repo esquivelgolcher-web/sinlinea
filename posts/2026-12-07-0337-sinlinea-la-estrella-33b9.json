@@ -1,7 +1,7 @@
 {
   "id": "2026-12-07-0337-sinlinea-la-estrella-33b9",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/aeronave-aterriza-de-emergencia-en-chame-reportan-personas-heridas-PI27858632",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-07T08:37:35.225Z",
-  "actualizado": "2026-12-07T08:37:35.225Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }

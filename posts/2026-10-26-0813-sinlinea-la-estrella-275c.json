@@ -1,7 +1,7 @@
 {
   "id": "2026-10-26-0813-sinlinea-la-estrella-275c",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/brecha-de-atencion-55-de-estudiantes-no-son-atendidos-por-gabinetes-psicoeducativos-del-meduca-KM26802329",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-26T13:13:07.760Z",
-  "actualizado": "2026-10-26T13:13:07.760Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "55%",
     "frase": "de los estudiantes de escuelas públicas no tiene acceso a atención psicológica"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

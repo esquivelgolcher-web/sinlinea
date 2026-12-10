@@ -1,7 +1,7 @@
 {
   "id": "2026-11-09-1453-sinlinea-la-estrella-7764",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/malaria-en-merca-panama-el-minsa-suma-124-personas-contagiadas-GG27211315",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-09T19:53:17.561Z",
-  "actualizado": "2026-11-09T19:53:17.561Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "foto",
   "dato": {
     "cifra": "124",
     "frase": "personas se han contagiado de malaria en Merca Panamá"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

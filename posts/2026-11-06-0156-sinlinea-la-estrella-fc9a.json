@@ -1,7 +1,7 @@
 {
   "id": "2026-11-06-0156-sinlinea-la-estrella-fc9a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/politica/prd-pretende-comprar-una-residencia-con-subsidio-poseelctoral-CM27090310",
@@ -43,10 +43,14 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-11-06T06:56:08.898Z",
-  "actualizado": "2026-11-06T06:56:08.898Z",
+  "actualizado": "2026-12-10T10:58:15.451Z",
   "plantilla": "dato",
   "dato": {
     "cifra": "$138,633.50",
     "frase": "es el valor de la vivienda que el PRD busca comprar en Boquete"
+  },
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
   }
 }

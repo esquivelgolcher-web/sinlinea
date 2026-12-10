@@ -1,7 +1,7 @@
 {
   "id": "2026-10-30-1727-sinlinea-la-prensa-605a",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "fuente": {
     "medio": "La Prensa",
     "url": "https://www.prensa.com/sociedad/tragedia-puente-colgante-se-desploma-cuando-transportaban-un-difunto-en-penonome-hay-varios-heridos/",
@@ -43,6 +43,10 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-10-30T22:27:00.833Z",
-  "actualizado": "2026-10-30T22:27:00.833Z",
-  "plantilla": "foto"
+  "actualizado": "2026-12-10T10:58:15.451Z",
+  "plantilla": "foto",
+  "descarte": {
+    "motivo": "limpieza-2026-12-10",
+    "fecha": "2026-12-10T10:58:15.451Z"
+  }
 }
