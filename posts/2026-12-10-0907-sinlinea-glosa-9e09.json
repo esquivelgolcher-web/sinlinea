@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0907-sinlinea-glosa-9e09",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "programado",
   "formato": "glosa",
   "glosa": {
     "versos": [
@@ -48,9 +48,9 @@
     "renderizada": "2026-12-10T14:09:42.143Z"
   },
   "ilustracion": null,
-  "programado": null,
+  "programado": "2026-12-10T17:00:00.000Z",
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
-  "actualizado": "2026-12-10T14:07:35.247Z"
+  "actualizado": "2026-12-10T15:09:31.074Z"
 }

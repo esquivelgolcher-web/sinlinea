@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0600-sinlinea-la-estrella-b715",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "programado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/quienes-asisten-y-quienes-faltan-a-la-asamblea-BO27928669",
@@ -39,11 +39,11 @@
     "generada": null,
     "error": null
   },
-  "programado": null,
+  "programado": "2026-12-10T22:00:00.000Z",
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T11:00:04.159Z",
-  "actualizado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T15:09:31.074Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-10-0600-sinlinea-la-estrella-b715.jpg",
