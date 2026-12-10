@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10-0907-sinlinea-la-estrella-4d78",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/minsa-confirma-acceso-no-autorizado-a-datos-de-vigilancia-epidemiologica-y-vacunacion-PP27934847",
+    "titulo": "Minsa confirma acceso no autorizado a datos de vigilancia epidemiológica y vacunación",
+    "publicado": "2026-12-10T07:56:00.000Z"
+  },
+  "categoria": "SALUD",
+  "titular": "Minsa confirma acceso no autorizado a datos de salud",
+  "bajada": "Vigilancia epidemiológica y registro de vacunación fueron comprometidos, según el ministerio.",
+  "caption": "El Ministerio de Salud reconoció que sus sistemas de vigilancia epidemiológica y vacunación sufrieron un acceso no autorizado. Se filtraron nombres, cédulas y datos de contacto de ciudadanos. La entidad aún evalúa el alcance real del incidente. ¿Confías en que tus datos de salud estén protegidos?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Minsa",
+    "#CiberseguridadPanamá",
+    "#DatosPersonales",
+    "#Salud"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0907-sinlinea-la-estrella-4d78.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0907-sinlinea-la-estrella-4d78.jpg",
+    "hash": "7e8218654f0fe027",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-10T14:07:57.563Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Ministerio de Salud de Panamá con una pantalla de computadora desenfocada en primer plano, elemento principal en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T14:07:35.247Z",
+  "actualizado": "2026-12-10T14:07:35.247Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-10-0907-sinlinea-la-estrella-4d78.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/33c0/1203d802/none/199516884/MUMC/minsa-15234294-15234294_181-15234294_20261210025958.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  }
+}

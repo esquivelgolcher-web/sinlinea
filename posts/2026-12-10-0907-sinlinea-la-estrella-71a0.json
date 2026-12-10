@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10-0907-sinlinea-la-estrella-71a0",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/azuero-vuelve-a-temblar-reportan-dos-sismos-de-magnitudes-45-y-43-LP27935853",
+    "titulo": "Azuero vuelve a temblar: reportan dos sismos de magnitudes 4.5 y 4.3",
+    "publicado": "2026-12-10T10:02:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Dos sismos de hasta 4.5 sacuden la península de Azuero",
+  "bajada": "Los movimientos telúricos se registraron con una hora de diferencia cerca de Tonosí, Los Santos.",
+  "caption": "La península de Azuero volvió a temblar este jueves con dos sismos consecutivos de magnitudes 4.5 y 4.3, según el Instituto de Geociencias. Ambos tuvieron epicentro cerca de Tonosí y una profundidad de 10 kilómetros. Las autoridades piden mantener la calma mientras se confirman los datos. ¿Sentiste el temblor?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Azuero",
+    "#Tonosí",
+    "#Sismo",
+    "#LosSantos"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0907-sinlinea-la-estrella-71a0.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0907-sinlinea-la-estrella-71a0.jpg",
+    "hash": "54f076653450cf17",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-10T14:07:57.997Z"
+  },
+  "ilustracion": {
+    "descripcion": "Paisaje rural de la península de Azuero con montañas y un pequeño pueblo al fondo, cielo despejado, elemento principal en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T14:07:35.247Z",
+  "actualizado": "2026-12-10T14:07:35.247Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-10-0907-sinlinea-la-estrella-71a0.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/0c0/0d0/none/199516884/IIXH/whatsapp-image-2026-12-10-at-7-00-20_181-15234438_20261210052316.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  }
+}

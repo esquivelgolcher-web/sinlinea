@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-10-0907-sinlinea-glosa-9e09",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "formato": "glosa",
+  "glosa": {
+    "versos": [
+      "Saqué diploma en montón,",
+      "mas no hallé ningún trabajo,",
+      "y quedé en la confusión,",
+      "y ni hallé un buen atajo."
+    ],
+    "esquema": "ABAB",
+    "sobre": {
+      "id": "2026-12-10-0600-sinlinea-la-estrella-85e5",
+      "titular": "39% dice que su educación no le sirvió para hallar empleo"
+    }
+  },
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/el-39-en-panama-dice-que-su-educacion-no-sirvio-para-hallar-empleo-BO27928009",
+    "titulo": "El 39% en Panamá dice que su educación no sirvió para hallar empleo",
+    "publicado": "2026-12-10T05:00:00.000Z"
+  },
+  "foto": {
+    "ruta": "fotos/2026-12-10-0600-sinlinea-la-estrella-85e5.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1426x802/111c0/1203d802/none/199516884/OKCU/encuesta-de-ciudadania-laboral-2026_181-15230200_20261209171903.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "categoria": "EDUCACIÓN",
+  "titular": "Saqué diploma en montón,",
+  "bajada": "Sobre: 39% dice que su educación no le sirvió para hallar empleo",
+  "caption": "Saqué diploma en montón,\nmas no hallé ningún trabajo,\ny quedé en la confusión,\ny ni hallé un buen atajo.\n\nSobre: 39% dice que su educación no le sirvió para hallar empleo · La Estrella de Panamá\n\nFoto: La Estrella de Panamá\n\n#Panamá #Glosa #LaGarzaMaría",
+  "hashtags": [
+    "#Panamá",
+    "#Glosa",
+    "#LaGarzaMaría"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0907-sinlinea-glosa-9e09.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0907-sinlinea-glosa-9e09.jpg",
+    "hash": "d25554d4d3e4c88e",
+    "version": 1,
+    "estilo": "c0f9fa47ce7812dd",
+    "renderizada": "2026-12-10T14:09:42.143Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T14:07:35.247Z",
+  "actualizado": "2026-12-10T14:07:35.247Z"
+}
