@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-10-0600-leopopexiv-vatican-news-3c9c",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-75th-anniversary-migration-organization.html",
+    "titulo": "Pope to IOM: Migration is about people, not statistics",
+    "publicado": "2026-12-09T17:18:10.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope Leo XIV: Migration Is About People, Not Statistics",
+  "bajada": "Message marks IOM's 75th anniversary, urging dignity for migrants and children",
+  "caption": "In a message marking the 75th anniversary of the International Organization for Migration (IOM), Pope Leo XIV called for the protection of migrants' dignity, especially children, and stressed the importance of genuine integration as well as every person's right to remain safely in their homeland. Source: Vatican News, Dec 9, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Migration",
+    "#IOM",
+    "#Vatican",
+    "#HumanDignity"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0600-leopopexiv-vatican-news-3c9c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0600-leopopexiv-vatican-news-3c9c.jpg",
+    "hash": "efeb4f416bbca753",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-10T11:01:17.289Z"
+  },
+  "ilustracion": {
+    "descripcion": "A worn suitcase and a pair of simple shoes rest at the edge of a quiet dirt road at dawn, horizon soft and open; a distant figure in papal white stands at the upper right, left and center clear.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-10-0600-leopopexiv-vatican-news-3c9c.jpg",
+    "hashDescripcion": "1780822b5a1fbef5",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-10T11:00:04.159Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T11:00:04.159Z"
+}

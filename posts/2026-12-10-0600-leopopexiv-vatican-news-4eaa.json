@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-10-0600-leopopexiv-vatican-news-4eaa",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "Only when both rights are honoured can migration become what it should be: a free decision followed by an encounter that enriches people, rather than a wound that divides them",
+    "autor": "Pope Leo XIV",
+    "fuente": "Message to the 117th Session of the IOM Council",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-75th-anniversary-migration-organization.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-75th-anniversary-migration-organization.html",
+    "titulo": "Pope to IOM: Migration is about people, not statistics - Vatican News",
+    "publicado": "2026-12-09T18:18:10.389+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Message to the 117th Session of the IOM Council · 2026",
+  "caption": "“Only when both rights are honoured can migration become what it should be: a free decision followed by an encounter that enriches people, rather than a wound that divides them”\n\n— Pope Leo XIV, Message to the 117th Session of the IOM Council (2026)\n\nVia Vatican News, 9 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0600-leopopexiv-vatican-news-4eaa.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0600-leopopexiv-vatican-news-4eaa.jpg",
+    "hash": "fb2dea7f5d491bf9",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-10T11:01:20.397Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T11:00:04.159Z"
+}

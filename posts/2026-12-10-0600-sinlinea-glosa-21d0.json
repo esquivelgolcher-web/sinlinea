@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-10-0600-sinlinea-glosa-21d0",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "formato": "glosa",
+  "glosa": {
+    "versos": [
+      "Once diputados faltan",
+      "al debate en sesión,",
+      "pero cobran su ración,",
+      "mientras las bancas se saltan."
+    ],
+    "esquema": "ABBA",
+    "sobre": {
+      "id": "2026-12-10-0600-sinlinea-la-estrella-b715",
+      "titular": "Once diputados reprueban en asistencia a la Asamblea"
+    }
+  },
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/quienes-asisten-y-quienes-faltan-a-la-asamblea-BO27928669",
+    "titulo": "¿Quiénes asisten y quiénes faltan a la Asamblea?",
+    "publicado": "2026-12-10T03:00:00.000Z"
+  },
+  "foto": {
+    "ruta": "fotos/2026-12-10-0600-sinlinea-la-estrella-b715.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/1203d802/none/199516884/UBBL/asamblea-diputados-jpg_181-15226139_20261209180702.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Once diputados faltan",
+  "bajada": "Sobre: Once diputados reprueban en asistencia a la Asamblea",
+  "caption": "Once diputados faltan\nal debate en sesión,\npero cobran su ración,\nmientras las bancas se saltan.\n\nSobre: Once diputados reprueban en asistencia a la Asamblea · La Estrella de Panamá\n\nFoto: La Estrella de Panamá\n\n#Panamá #Glosa #LaGarzaMaría",
+  "hashtags": [
+    "#Panamá",
+    "#Glosa",
+    "#LaGarzaMaría"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0600-sinlinea-glosa-21d0.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0600-sinlinea-glosa-21d0.jpg",
+    "hash": "55cf53425466e34c",
+    "version": 1,
+    "estilo": "c0f9fa47ce7812dd",
+    "renderizada": "2026-12-10T11:00:59.176Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T11:00:04.159Z"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10-0600-sinlinea-la-estrella-b715",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/quienes-asisten-y-quienes-faltan-a-la-asamblea-BO27928669",
+    "titulo": "¿Quiénes asisten y quiénes faltan a la Asamblea?",
+    "publicado": "2026-12-10T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Once diputados reprueban en asistencia a la Asamblea",
+  "bajada": "Registro de julio a octubre muestra a Benavides, Robinson y Vergara con los promedios más bajos del pleno.",
+  "caption": "Van cuatro meses de sesiones y ya hay un ranking que pocos quieren encabezar. Un análisis de asistencia revela que 11 diputados están por debajo del 90% y 25 por debajo del 95%, en un pleno de 71 curules. La cifra importa porque cada ausencia es una voz que no representa a quienes la eligieron. ¿Debería la Asamblea publicar reportes de asistencia de forma automática?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Asamblea",
+    "#Diputados",
+    "#Transparencia",
+    "#RendiciónDeCuentas"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0600-sinlinea-la-estrella-b715.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0600-sinlinea-la-estrella-b715.jpg",
+    "hash": "866b69cf6787ab69",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-10T11:00:28.775Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio Justo Arosemena, sede de la Asamblea Nacional de Panamá, bajo un cielo nublado, con el edificio en el tercio superior derecho y la zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T11:00:04.159Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-10-0600-sinlinea-la-estrella-b715.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/1203d802/none/199516884/UBBL/asamblea-diputados-jpg_181-15226139_20261209180702.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  }
+}

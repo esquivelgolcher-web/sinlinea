@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-10-0600-sinlinea-la-estrella-85e5",
+  "cuenta": "sinlinea",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/el-39-en-panama-dice-que-su-educacion-no-sirvio-para-hallar-empleo-BO27928009",
+    "titulo": "El 39% en Panamá dice que su educación no sirvió para hallar empleo",
+    "publicado": "2026-12-10T05:00:00.000Z"
+  },
+  "categoria": "EDUCACIÓN",
+  "titular": "39% dice que su educación no le sirvió para hallar empleo",
+  "bajada": "Encuesta del Cieps revela desconexión entre estudios y mercado laboral, y bajo uso de inteligencia artificial.",
+  "caption": "Casi cuatro de cada diez panameños sienten que estudiaron para nada cuando buscaron trabajo. La Encuesta de Ciudadanía Laboral del Cieps también halló que el 61% no usa inteligencia artificial en su empleo, señal de un rezago tecnológico que afecta sobre todo a los jóvenes. La precariedad y la informalidad siguen pesando más que el título. ¿Sientes que tu formación te preparó para el trabajo que tienes hoy?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Educación",
+    "#Empleo",
+    "#MercadoLaboral",
+    "#Cieps"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-10-0600-sinlinea-la-estrella-85e5.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-10-0600-sinlinea-la-estrella-85e5.jpg",
+    "hash": "90d0de2baf6b7b21",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-10T11:00:29.502Z"
+  },
+  "ilustracion": {
+    "descripcion": "Patio de una universidad pública panameña con estudiantes caminando de fondo, un cartel genérico de bolsa de empleo en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-10T11:00:04.159Z",
+  "actualizado": "2026-12-10T11:00:04.159Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-10-0600-sinlinea-la-estrella-85e5.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1426x802/111c0/1203d802/none/199516884/OKCU/encuesta-de-ciudadania-laboral-2026_181-15230200_20261209171903.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  }
+}
