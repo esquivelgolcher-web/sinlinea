@@ -7,10 +7,11 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion, cargarGlobal, cargarCuenta, configDeCuenta } from "./lib/config.mjs";
 import { leerPosts, escribirPost, CUENTA_LEGADO } from "./lib/posts.mjs";
-import { marcarError, imagenDesactualizada } from "./lib/estados.mjs";
+import { marcarError, imagenDesactualizada, vencerAutomatico } from "./lib/estados.mjs";
 import { crearClienteInstagram } from "./lib/instagram.mjs";
 import { crearClienteFacebook } from "./lib/facebook.mjs";
 import { crearClienteThreads } from "./lib/threads.mjs";
+import { vencidoAutomatico } from "./lib/autoaprobar.mjs";
 import { esPublicable, formatoDe } from "./lib/formatos.mjs";
 import { esCarrusel, imagenesDe, LIMITES_CARRUSEL, validarCarruselPara } from "./lib/destinos.mjs";
 
@@ -108,9 +109,11 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   const resumen = { publicados: [], errores: [], pospuestos: [], inciertos: [], destinos: {} };
   const persist = persistencia || persistenciaLocal();
   const todosClientes = { ...clientes, instagram: clientes.instagram ?? ig ?? null };
-  const listos = leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO })
+  const programados = leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO })
     .filter((p) => p.cuenta === cuenta && p.estado === "programado" && Date.parse(p.programado) <= ahora.getTime())
     .sort((a, b) => Date.parse(a.programado) - Date.parse(b.programado));
+  // Los vencidos (automáticos con más de 3 h de retraso) se descartan más abajo, tras las comprobaciones de pausa y destinos.
+  let listos = programados;
   if (pausaGeneral(config)) {
     log.info(`Cuenta ${cuenta}: pausa general (automatico.pausa); ${listos.length} programado(s) quedan en cola en todas las redes.`);
     return { ...resumen, motivo: "pausa-general", pospuestos: listos.map((p) => p.id) };
@@ -120,6 +123,14 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     log.info(`Cuenta ${cuenta}: publicación automática desactivada en todas las redes; ${listos.length} programado(s) quedan en cola.`);
     return { ...resumen, motivo: "publicar-desactivado", pospuestos: listos.map((p) => p.id) };
   }
+  // Freno de noticia vieja: un automático que no salió a su hora ya no es noticia; se descarta con motivo, no sale tarde.
+  for (const p of programados.filter((x) => vencidoAutomatico(x, ahora))) {
+    const horas = ((ahora.getTime() - Date.parse(p.programado)) / 3600000).toFixed(1);
+    log.info(`${p.id}: ${horas} h de retraso sobre su hora; se descarta (vencido-automatico).${dryRun ? " [dry-run: no se escribe]" : ""}`);
+    if (!dryRun) escribirPost(dir, vencerAutomatico(p, iso));
+    resumen.descartados = [...(resumen.descartados || []), p.id];
+  }
+  listos = programados.filter((p) => !vencidoAutomatico(p, ahora));
   if (encendidos.includes("instagram")) avisarToken(raiz, ahora, config, log);
   if (!listos.length) { log.info("Nada que publicar."); return resumen; }
 

@@ -206,3 +206,72 @@ test("(M2) antes de publicar se comprueba la identidad de la cuenta con la API: 
   const r2 = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: bien, log });
   assert.deepEqual(r2.publicados, [p.id]);
 });
+
+// Freno de noticia vieja: un automático con más de 3 h de retraso se descarta, no sale tarde.
+const automatico = (p, horasAtras) => {
+  const hora = new Date(ahora.getTime() - horasAtras * 3600000).toISOString();
+  return { ...conImagen(aprobar(p, hora, "2026-09-07T10:00:00.000Z")), aprobacion: { modo: "automatico", fecha: "2026-09-07T10:00:00.000Z" } };
+};
+const idN = (n) => base.id.slice(0, -4) + "000" + n;
+
+test("freno: publica los automáticos de 1 y 2 h y descarta los de 4, 24 y 48 h sin llamar a ig", async () => {
+  const horas = { 1: 1, 2: 2, 3: 4, 4: 24, 5: 48 };
+  const posts = Object.entries(horas).map(([n, h]) => automatico({ ...base, id: idN(n) }, h));
+  const raiz = raizCon(posts);
+  const ig = igFalso();
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig, log });
+  assert.deepEqual(r.publicados, [idN(2), idN(1)]); // 2 h antes que 1 h
+  const porId = Object.fromEntries(leerPosts(path.join(raiz, "posts")).map((p) => [p.id, p]));
+  for (const n of [3, 4, 5]) {
+    assert.equal(porId[idN(n)].estado, "descartado");
+    assert.equal(porId[idN(n)].descarte.motivo, "vencido-automatico");
+  }
+  assert.equal(ig.llamadas.filter((l) => l[0] === "publicar").length, 2);
+  assert.ok(!ig.llamadas.some((l) => /000[345]\.jpg/.test(String(l[1]))));
+});
+
+test("freno: un automático reintentado 5 h después de su hora se descarta en la siguiente corrida", async () => {
+  const { reintentar, marcarError } = await import("../src/lib/estados.mjs");
+  const p = automatico({ ...base, id: idN(1) }, 5);
+  const enError = marcarError(p, { paso: "instagram", mensaje: "x" }, "2026-09-07T18:00:00.000Z");
+  const reint = reintentar(enError, iso0());
+  assert.equal(reint.estado, "programado");
+  const raiz = raizCon([reint]);
+  const ig = igFalso();
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig, log });
+  assert.deepEqual(r.publicados, []);
+  assert.equal(leerPosts(path.join(raiz, "posts"))[0].estado, "descartado");
+  assert.equal(ig.llamadas.some((l) => l[0] === "publicar"), false);
+});
+function iso0() { return ahora.toISOString(); }
+
+test("freno: un programado a mano muy atrasado se sigue publicando", async () => {
+  const p = conImagen(aprobar({ ...base, id: idN(1) }, new Date(ahora.getTime() - 48 * 3600000).toISOString(), "2026-09-07T10:00:00.000Z"));
+  const raiz = raizCon([p]);
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: igFalso(), log });
+  assert.deepEqual(r.publicados, [p.id]);
+});
+
+test("freno: una glosa vigente se publica", async () => {
+  const p = automatico({ ...base, id: idN(1), formato: "glosa" }, 1);
+  const raiz = raizCon([p]);
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: igFalso(), log });
+  assert.deepEqual(r.publicados, [p.id]);
+});
+
+test("freno: con pausa general no se descarta nada", async () => {
+  const p = automatico({ ...base, id: idN(1) }, 48);
+  const raiz = raizCon([p]);
+  const r = await ejecutarPublicar({ config: { ...cfg, automatico: { ...cfg.automatico, pausa: true } }, raiz, ahora, ig: igFalso(), log });
+  assert.equal(r.motivo, "pausa-general");
+  assert.equal(leerPosts(path.join(raiz, "posts"))[0].estado, "programado");
+});
+
+test("freno: en dry-run no escribe el descarte pero no publica el vencido", async () => {
+  const p = automatico({ ...base, id: idN(1) }, 48);
+  const raiz = raizCon([p]);
+  const ig = igFalso();
+  await ejecutarPublicar({ config: cfg, raiz, ahora, ig, log, dryRun: true });
+  assert.equal(leerPosts(path.join(raiz, "posts"))[0].estado, "programado");
+  assert.equal(ig.llamadas.some((l) => l[0] === "publicar"), false);
+});

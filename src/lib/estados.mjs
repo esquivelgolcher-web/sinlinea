@@ -89,6 +89,12 @@ export function descartar(post, ahoraIso) {
   return con(post, { estado: "descartado", programado: null }, ahoraIso);
 }
 
+// Freno de noticia vieja (src/lib/autoaprobar.mjs): un automático que no salió a tiempo se descarta, no se publica tarde.
+export function vencerAutomatico(post, ahoraIso) {
+  if (post.estado !== "programado") throw invalida(post, "vencerAutomatico");
+  return con(post, { estado: "descartado", programado: null, descarte: { motivo: "vencido-automatico", fecha: ahoraIso } }, ahoraIso);
+}
+
 export function quitarDeCola(post, ahoraIso) {
   if (post.estado !== "programado") throw invalida(post, "quitarDeCola");
   // Acción manual: la marca de aprobación automática (src/lib/autoaprobar.mjs) se quita.

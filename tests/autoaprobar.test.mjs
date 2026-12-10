@@ -71,3 +71,25 @@ test("programable: solo un borrador con imagen y sin revisión pendiente", async
   assert.equal(programable({ ...borrador, ...img, estado: "error" }), false);
   assert.equal(programable({ ...borrador, ...img, revision: { estado: "pendiente", notas: ["Carrusel sin renderizar"] } }), false);
 });
+
+test("vencidoAutomatico: solo el automático programado con más de 3 h de retraso", async () => {
+  const { vencidoAutomatico, HORAS_FRENO_AUTOMATICO } = await import("../src/lib/autoaprobar.mjs");
+  assert.equal(HORAS_FRENO_AUTOMATICO, 3);
+  const hace = (min) => new Date(ahora.getTime() - min * 60000).toISOString();
+  const auto = (min) => ({ ...borrador, estado: "programado", programado: hace(min), aprobacion: { modo: "automatico", fecha: hace(min + 60) } });
+  assert.equal(vencidoAutomatico(auto(179), ahora), false);
+  assert.equal(vencidoAutomatico(auto(180), ahora), false); // justo 3 h: no es "más de"
+  assert.equal(vencidoAutomatico(auto(181), ahora), true);
+  assert.equal(vencidoAutomatico({ ...auto(48 * 60), aprobacion: undefined }, ahora), false); // a mano
+  assert.equal(vencidoAutomatico({ ...auto(600), estado: "error" }, ahora), false);
+});
+
+test("vencerAutomatico: solo desde programado; descarta con motivo y fecha", async () => {
+  const { vencerAutomatico } = await import("../src/lib/estados.mjs");
+  const p = { ...borrador, estado: "programado", programado: "2026-12-10T10:00:00.000Z" };
+  const v = vencerAutomatico(p, "2026-12-10T15:00:00.000Z");
+  assert.equal(v.estado, "descartado");
+  assert.equal(v.programado, null);
+  assert.deepEqual(v.descarte, { motivo: "vencido-automatico", fecha: "2026-12-10T15:00:00.000Z" });
+  assert.throws(() => vencerAutomatico(borrador, "2026-12-10T15:00:00.000Z"));
+});

@@ -27,3 +27,12 @@ export function programarAutomatico(post, { config, ocupadas = [], ahora }) {
   const hora = siguienteFranjaLibre({ franjas: config.franjas || [], ocupadas, ahora, zonaHoraria: config.zonaHoraria });
   return { ...aprobar(post, hora, ahoraIso), aprobacion: { modo: "automatico", fecha: ahoraIso } };
 }
+
+// Freno de noticia vieja: horas de retraso tras la hora programada a partir de las cuales un automático ya no se publica.
+export const HORAS_FRENO_AUTOMATICO = 3;
+
+// Solo los aprobados por la máquina y aún en cola; lo aprobado a mano conserva su comportamiento (sale tarde si hace falta).
+export function vencidoAutomatico(post, ahora, horas = HORAS_FRENO_AUTOMATICO) {
+  return post?.aprobacion?.modo === "automatico" && post.estado === "programado"
+    && ahora.getTime() - Date.parse(post.programado) > horas * 3600000;
+}
