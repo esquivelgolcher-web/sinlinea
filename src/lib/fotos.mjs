@@ -21,11 +21,20 @@ function nombreDeArchivo(url) {
 function pieDe(html, url) {
   const nombre = nombreDeArchivo(url);
   if (!nombre) return "";
+  const crudo = (() => { try { return new URL(url).pathname.split("/").pop() || ""; } catch { return ""; } })();
   const figuras = [...html.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)].map((m) => m[0]);
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
   const conNombre = (tag) => {
-    const src = tag.match(/\bsrc\s*=\s*["']([^"']*)["']/i);
-    return src && decodeEntities(src[1]).includes(nombre);
+    const valores = [];
+    for (const attr of ["src", "data-src", "data-lazy-src", "data-original", "srcset", "data-srcset"]) {
+      const m = tag.match(new RegExp(`\\b${attr}\\s*=\\s*["']([^"']*)["']`, "i"));
+      if (m) valores.push(decodeEntities(m[1]));
+    }
+    return valores.some((v) => {
+      let dec = v;
+      try { dec = decodeURIComponent(v); } catch { /* se queda el crudo */ }
+      return v.includes(nombre) || v.includes(crudo) || dec.includes(nombre) || dec.includes(crudo);
+    });
   };
   const partes = [];
   const img = imgs.find(conNombre);
@@ -127,23 +136,32 @@ export async function obtenerFotoDeNota({
 
     const rutaRel = `${dirFotos}/${id}.jpg`;
     const destino = path.join(raiz, dirFotos, `${id}.jpg`);
-    fs.mkdirSync(path.dirname(destino), { recursive: true });
-    const salida = await sharp(bytes)
-      .rotate()
-      .resize({ width: ANCHO_MAXIMO, withoutEnlargement: true })
-      .jpeg({ quality: 85 })
-      .toFile(destino);
-    return { foto: { ruta: rutaRel, origen: c.url, medio, ancho: salida.width, alto: salida.height }, descartes };
+    try {
+      fs.mkdirSync(path.dirname(destino), { recursive: true });
+      const salida = await sharp(bytes)
+        .rotate()
+        .resize({ width: ANCHO_MAXIMO, withoutEnlargement: true })
+        .jpeg({ quality: 85 })
+        .toFile(destino);
+      return { foto: { ruta: rutaRel, origen: c.url, medio, ancho: salida.width, alto: salida.height }, descartes };
+    } catch (e) {
+      try { fs.rmSync(destino, { force: true }); } catch { /* sin archivo parcial */ }
+      descartar(c.url, `no se pudo procesar: ${e.message}`);
+    }
   }
   return { foto: null, descartes };
 }
 
-// Añade «Foto: <medio>» antes de la línea de hashtags, salvo que el caption ya nombre al medio.
+// Añade «Foto: <medio>» antes de la línea de hashtags, salvo que el caption ya traiga ese crédito literal.
 export function conCreditoFoto(caption, foto) {
-  if (!foto || !foto.medio || String(caption).includes(foto.medio)) return caption;
-  const lineas = String(caption).split("\n");
+  if (!foto || !foto.medio) return caption;
+  const credito = `Foto: ${foto.medio}`;
+  const texto = String(caption);
+  if (texto.includes(credito)) return caption;
+  const lineas = texto.split("\n");
   const i = lineas.findIndex((l) => l.startsWith("#"));
-  if (i === -1) return `${caption}\n\nFoto: ${foto.medio}`;
+  if (i === -1) return `${texto}\n\n${credito}`;
   const antes = lineas.slice(0, i).join("\n").replace(/\s+$/, "");
-  return `${antes}\n\nFoto: ${foto.medio}\n\n${lineas.slice(i).join("\n")}`;
+  const despues = lineas.slice(i).join("\n");
+  return antes ? `${antes}\n\n${credito}\n\n${despues}` : `${credito}\n\n${despues}`;
 }

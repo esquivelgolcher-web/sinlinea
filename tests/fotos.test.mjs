@@ -141,7 +141,10 @@ test("obtenerFotoDeNota: foto pequeña, IA, genérica o ya usada => null", async
 
 test("conCreditoFoto", () => {
   assert.equal(conCreditoFoto("Texto\n\n#Panamá", { medio: "La Prensa" }), "Texto\n\nFoto: La Prensa\n\n#Panamá");
-  assert.equal(conCreditoFoto("Dice La Prensa\n\n#Panamá", { medio: "La Prensa" }), "Dice La Prensa\n\n#Panamá");
+  assert.equal(conCreditoFoto("Según La Prensa\n\n#Panamá", { medio: "La Prensa" }), "Según La Prensa\n\nFoto: La Prensa\n\n#Panamá");
+  assert.equal(conCreditoFoto("Texto\n\nFoto: La Prensa\n\n#Panamá", { medio: "La Prensa" }), "Texto\n\nFoto: La Prensa\n\n#Panamá");
+  assert.equal(conCreditoFoto("Ver AP", { medio: "AP" }), "Ver AP\n\nFoto: AP");
+  assert.equal(conCreditoFoto("#Panamá", { medio: "La Prensa" }), "Foto: La Prensa\n\n#Panamá");
   assert.equal(conCreditoFoto("Texto", null), "Texto");
   assert.equal(conCreditoFoto("Texto sin hashtags", { medio: "La Prensa" }), "Texto sin hashtags\n\nFoto: La Prensa");
 });
@@ -154,4 +157,27 @@ test("fuentes: el candidato lleva imagen del RSS y sobrevive a completarCandidat
   assert.equal(c.imagen, "https://www.prensa.com/resizer/foto.jpg");
   const comp = completarCandidato(c, { parrafos: [], titulo: "t" }, { ahora });
   assert.equal(comp.imagen, "https://www.prensa.com/resizer/foto.jpg");
+});
+
+test("obtenerFotoDeNota: imagen truncada se descarta y se prueba la siguiente, sin archivo parcial", async () => {
+  const { raiz, fetchText } = entorno();
+  const truncada = fotoBuena.subarray(0, 4000);
+  const r = await obtenerFotoDeNota({
+    id: "t1", url: URL_NOTA, medio: "M", raiz, fetchText, fetchImpl: fetchImplDe({ [OG]: truncada, [TW]: fotoBuena }),
+  });
+  assert.equal(r.foto.origen, TW);
+  assert.equal(r.descartes[0].url, OG);
+  assert.ok(fs.existsSync(path.join(raiz, "fotos", "t1.jpg")));
+});
+
+test("obtenerFotoDeNota: el pie se encuentra con data-src y nombre codificado, y delata la IA", async () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "fotos-"));
+  const pagina = `<meta property="og:image" content="https://x.com/img/El%20ministro.jpg">
+<figure><img data-src="https://x.com/img/El ministro.jpg" alt="foto"><figcaption>Imagen generada con IA</figcaption></figure>`;
+  const U = "https://x.com/img/El%20ministro.jpg";
+  const r = await obtenerFotoDeNota({
+    id: "d1", url: URL_NOTA, medio: "M", raiz, fetchText: async () => pagina, fetchImpl: fetchImplDe({ [U]: fotoBuena }),
+  });
+  assert.equal(r.foto, null);
+  assert.match(r.descartes[0].motivo, /IA|ilustraci/);
 });
