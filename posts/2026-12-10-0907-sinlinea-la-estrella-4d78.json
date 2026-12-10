@@ -64,11 +64,15 @@
         "fase": "enviando",
         "inicio": "2026-12-10T15:06:02.376Z",
         "actualizado": "2026-12-10T15:06:02.376Z",
-        "contenedorId": null,
+        "contenedorId": "359ad519-a217-427e-9e67-c848390d0c23",
         "via": "blotato"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Salud)",
+        "fecha": "2026-12-10T15:06:02.376Z"
+      }
     }
   }
 }
