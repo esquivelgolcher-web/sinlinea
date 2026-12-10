@@ -3,7 +3,7 @@
   "idioma": "es-PA",
   "automatico": {
     "generar": true,
-    "publicar": false,
+    "publicar": true,
     "aprobar": true
   },
   "marca": {
