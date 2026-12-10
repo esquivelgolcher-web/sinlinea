@@ -44,7 +44,7 @@ export function candidatosDesdeRss(items, fuente, { ahora, maxHoras }) {
       url: it.link, canonica: urlCanonica(it.link), medio: fuente.nombre, seccion, titulo: it.title,
       descripcion: it.description, fecha, texto, origen: "rss",
       autor: it.autor || null, idioma: fuente.idioma || null, prioridad: fuente.prioridad ?? null,
-      actualizado: null, consultado: ahora.toISOString(),
+      imagen: it.image || null, actualizado: null, consultado: ahora.toISOString(),
       alcance: alcanceDe({ parrafos: parrafos.length, caracteres: texto.length, descripcion: it.description }),
       textoRecuperado: { parrafos: parrafos.length, caracteres: texto.length },
       fuentesPrimarias: [],

@@ -2,7 +2,7 @@
 import { cleanText, decodeEntities } from "./util.mjs";
 
 // <meta property="og:title" content="..."> con atributos en cualquier orden.
-function meta(html, attr, valor) {
+export function meta(html, attr, valor) {
   const v = valor.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const a = html.match(new RegExp(`<meta[^>]*\\b${attr}\\s*=\\s*["']${v}["'][^>]*\\bcontent\\s*=\\s*["']([^"']*)["']`, "i"));
   if (a) return decodeEntities(a[1]).trim();
