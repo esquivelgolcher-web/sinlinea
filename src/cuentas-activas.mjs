@@ -8,7 +8,7 @@
 // Nunca imprime valores de secretos: solo ids, nombres y estados.
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion } from "./lib/config.mjs";
-import { origenDeSecretos, nombreEntorno, nombresDeSecretos } from "./lib/secretos.mjs";
+import { origenDeSecretos, nombreEntorno, nombresDeSecretos, viaInstagram, nombreClaveBlotato } from "./lib/secretos.mjs";
 import { comprobarEntorno, NOMBRES_ENTORNO } from "./lib/entornos.mjs";
 import { nombresSecretosEntorno } from "./lib/conexiones.mjs";
 
@@ -27,18 +27,22 @@ export function cuentasActivas(configuracion, { soloCuenta = null, soloMetricas 
       entorno.push({ cuenta: config.cuenta, entorno: nombreEntorno(config.cuenta), nombres: nombres.length ? nombres : [...NOMBRES_ENTORNO] });
     } else {
       const n = nombresDeSecretos(config);
-      repositorio.push({ cuenta: config.cuenta, tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId });
+      // Vía Blotato (siempre modo actual): el job expone además la clave de Blotato (secreto declarado) como BLOTATO_API_KEY.
+      const blotato = viaInstagram(config) === "blotato" ? { via: "blotato", claveSecreto: nombreClaveBlotato(config) } : {};
+      repositorio.push({ cuenta: config.cuenta, tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId, ...blotato });
     }
   }
   return { entorno, repositorio };
 }
 
 // Anota en cada cuenta de modo Environment el resultado de la comprobación (cadenas, para la matriz de Actions).
+// `comprobado`: "true" si la API de GitHub respondió con permiso (el resultado es fiable); "false" si no se pudo comprobar
+// (sin GH_PAT, sin permiso, API caída). PUBLICAR solo falla en el primer caso; en el segundo avisa y publica.
 export async function anotarEntornos(lista, { comprobar }) {
   const salida = [];
   for (const c of lista) {
     const r = await comprobar({ entorno: c.entorno, cuenta: c.cuenta, nombres: c.nombres });
-    salida.push({ ...c, completo: r.ok ? "true" : "false", motivo: String(r.motivo || "").replace(/\s+/g, " ").trim() });
+    salida.push({ ...c, completo: r.ok ? "true" : "false", comprobado: r.permiso === true ? "true" : "false", motivo: String(r.motivo || "").replace(/\s+/g, " ").trim() });
   }
   return salida;
 }

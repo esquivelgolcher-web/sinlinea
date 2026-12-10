@@ -5,6 +5,10 @@ name: Publicar en Instagram
 # declara su configuración (instagram.origen):
 #   - "entorno": Environment cuenta-<id> con IG_ACCESS_TOKEN e IG_USER_ID (job publicar-entorno).
 #   - "repositorio" (modo actual): secretos de repositorio con el nombre declarado (job publicar-repositorio).
+#   - instagram.via = "blotato" (siempre modo actual): Instagram sale por la API de Blotato con UNA sola llave, el secreto
+#     declarado en blotato.claveSecreto, expuesto como BLOTATO_API_KEY solo en el paso que publica de esa cuenta.
+# GH_PAT solo sirve para comprobar los metadatos de los Environments: si falta o venció, el job de la cuenta avisa y
+# publica igual (sin GH_PAT no se confirma nada, pero tampoco se usa ningún secreto de otro origen).
 # La lista de cuentas sale de config.json (src/cuentas-activas.mjs): añadir una cuenta no requiere editar este archivo.
 on:
   schedule:
@@ -80,16 +84,23 @@ jobs:
 
       # Comprobado en el job anterior con la API de GitHub (solo metadatos): el Environment exacto cuenta-<id> debe tener
       # los secretos de los destinos encendidos (IG_ACCESS_TOKEN e IG_USER_ID para Instagram; FB_PAGE_TOKEN para
-      # Facebook). Si falta alguno o no hubo permiso para comprobarlo, se falla aquí, antes de contactar con ninguna red,
-      # y no se usa ningún secreto de otro origen.
+      # Facebook). Si la comprobación se hizo y falta alguno, se falla aquí, antes de contactar con ninguna red. Si NO se
+      # pudo hacer (GH_PAT ausente o vencido, sin permiso, API caída) es solo un aviso: PUBLICAR no depende de GH_PAT. El
+      # job solo recibe los secretos de este Environment, así que nunca se usa un secreto de otro origen; si falta uno,
+      # publicar.mjs falla al leerlo nombrándolo.
       - name: Comprobar que el Environment de la cuenta está completo
         env:
           COMPLETO: ${{ matrix.completo }}
+          COMPROBADO: ${{ matrix.comprobado }}
           MOTIVO: ${{ matrix.motivo }}
         run: |
           if [ "$COMPLETO" != "true" ]; then
-            echo "::error::Cuenta $CUENTA (Environment $ENTORNO): $MOTIVO"
-            exit 1
+            if [ "$COMPROBADO" = "true" ]; then
+              echo "::error::Cuenta $CUENTA (Environment $ENTORNO): $MOTIVO"
+              exit 1
+            fi
+            echo "::warning::Cuenta $CUENTA (Environment $ENTORNO): no se pudieron comprobar los metadatos del Environment ($MOTIVO). En PUBLICAR esta comprobación es solo un aviso: se publica con los secretos del Environment y, si falta alguno, el paso de publicar falla nombrándolo."
+            exit 0
           fi
           echo "Cuenta $CUENTA: $MOTIVO"
 
@@ -153,7 +164,11 @@ jobs:
           git config user.name "sinlinea-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      # Cuentas con instagram.via = "blotato": la clave de Blotato (secreto declarado en blotato.claveSecreto) solo en este
+      # paso y solo en el job de esa cuenta; las demás cuentas reciben un valor vacío.
       - name: Publicar los programados de la cuenta
+        env:
+          BLOTATO_API_KEY: ${{ matrix.via == 'blotato' && secrets[matrix.claveSecreto] || '' }}
         run: node src/publicar.mjs --cuenta "$CUENTA" --por-cuenta
 
       - name: Guardar cambios en el repositorio

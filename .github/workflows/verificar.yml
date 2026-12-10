@@ -133,7 +133,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      # Cuentas con instagram.via = "blotato": su credencial es la clave de Blotato (secreto declarado en
+      # blotato.claveSecreto), expuesta solo en este paso y solo en el job de esa cuenta.
       - name: Verificar las credenciales de la cuenta
+        env:
+          BLOTATO_API_KEY: ${{ matrix.via == 'blotato' && secrets[matrix.claveSecreto] || '' }}
         run: node src/verificar.mjs --cuenta "$CUENTA" --por-cuenta
 
       - name: Sonda de métricas (solo lectura; únicamente la cuenta indicada)

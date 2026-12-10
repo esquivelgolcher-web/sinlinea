@@ -4,7 +4,7 @@
 import { PLANTILLAS } from "./plantillas.mjs";
 import fs from "node:fs";
 import path from "node:path";
-import { esNombreDeSecreto, ORIGENES } from "./secretos.mjs";
+import { esNombreDeSecreto, ORIGENES, VIAS_INSTAGRAM } from "./secretos.mjs";
 import { erroresDeConexiones } from "./conexiones.mjs";
 import { validarPesos } from "./puntuacion.mjs";
 import { FORMATOS, ALERTAS } from "./formatos.mjs";
@@ -194,6 +194,23 @@ function validarSecretosInstagram(ig, archivo) {
   }
 }
 
+// Vía de publicación de Instagram (instagram.via, "graph" por defecto) y, para "blotato", el bloque
+// blotato: { cuentaId (id de la cuenta de Instagram conectada en Blotato), claveSecreto (nombre del secreto con la clave) }.
+// La clave de Blotato es un secreto del repositorio: la vía "blotato" no se combina con el origen Environment.
+function validarVia(c, archivo) {
+  const via = c?.instagram?.via;
+  if (via !== undefined) exigir(VIAS_INSTAGRAM.includes(via), `instagram.via debe ser ${VIAS_INSTAGRAM.join(" o ")} (graph = Graph API de Meta; blotato = API de Blotato)`, archivo);
+  if (via === "blotato") {
+    exigir(c.blotato !== undefined && c.blotato !== null, "blotato es obligatorio con instagram.via = blotato: { cuentaId, claveSecreto }", archivo);
+    exigir(c.instagram?.origen !== "entorno", "instagram.via = blotato usa el secreto de repositorio blotato.claveSecreto: no se combina con instagram.origen = entorno", archivo);
+  }
+  const b = c?.blotato;
+  if (b === undefined) return;
+  exigir(b && typeof b === "object" && !Array.isArray(b), "blotato debe ser un objeto { cuentaId, claveSecreto }", archivo);
+  exigir(typeof b.cuentaId === "string" && b.cuentaId.trim() !== "", "blotato.cuentaId debe ser un texto no vacío (id de la cuenta de Instagram en Blotato, p. ej. \"76431\")", archivo);
+  exigir(esNombreDeSecreto(b.claveSecreto), "blotato.claveSecreto debe ser un nombre de secreto en mayúsculas (A-Z, 0-9 y _), p. ej. BLOTATO_API_KEY", archivo);
+}
+
 // Métricas (fase 1): recogida diaria opcional, apagada por defecto e independiente de automatico.*.
 function validarMetricas(m, archivo) {
   if (m === undefined) return;
@@ -244,7 +261,7 @@ export function validarGlobal(g) {
   return g;
 }
 
-export const CLAVES_DE_CUENTA = ["frases", "glosas", "nombre", "idioma", "zonaHoraria", "automatico", "marca", "fuentes", "generar", "franjas", "ilustraciones", "instagram", "editorial", "archivada", "archivadaEn", "metricas", "conexiones", "perfil"];
+export const CLAVES_DE_CUENTA = ["frases", "glosas", "nombre", "idioma", "zonaHoraria", "automatico", "marca", "fuentes", "generar", "franjas", "ilustraciones", "instagram", "editorial", "archivada", "archivadaEn", "metricas", "conexiones", "perfil", "blotato"];
 const CLAVES_SOLO_GLOBALES = ["pages", "claude", "archivarDespuesDeDias", "cuentas"];
 
 // Configuración de una cuenta (cuentas/<id>/config.json).
@@ -265,6 +282,7 @@ export function validarCuenta(c, id) {
   validarFranjas(c.franjas, archivo);
   validarIlustracionesCuenta(c.ilustraciones, archivo);
   validarSecretosInstagram(c.instagram, archivo);
+  validarVia(c, archivo);
   validarMetricas(c.metricas, archivo);
   validarConexiones(c.conexiones, archivo);
   validarPerfil(c.perfil, archivo);
@@ -283,6 +301,7 @@ export function validarConfig(cfg) {
   validarGenerar(cfg.generar, "config.json");
   validarFranjas(cfg.franjas, "config.json");
   validarSecretosInstagram(cfg.instagram, "config.json");
+  validarVia(cfg, "config.json");
   validarIlustracionesGlobal(cfg.ilustraciones, "config.json");
   validarIlustracionesCuenta(cfg.ilustraciones, "config.json");
   validarMetricas(cfg.metricas, "config.json");

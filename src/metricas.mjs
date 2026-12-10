@@ -10,7 +10,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion } from "./lib/config.mjs";
 import { crearClienteInstagram, ErrorLimiteInstagram } from "./lib/instagram.mjs";
-import { ocultarSecretos, leerSecretos, origenDeSecretos, describirCredenciales } from "./lib/secretos.mjs";
+import { ocultarSecretos, leerSecretos, origenDeSecretos, describirCredenciales, viaInstagram } from "./lib/secretos.mjs";
 import { leerPosts, CUENTA_LEGADO } from "./lib/posts.mjs";
 import { GRUPOS, textoValor, archivoDeMes, registrarConsultaCuenta, registrarPorDia, registrarConsultaMedio, seleccionarPendientes, enlazarConPosts, ENLACE_INSTAGRAM } from "./lib/metricas.mjs";
 
@@ -207,6 +207,12 @@ export async function metricasCuentas({ configuracion, raiz = process.cwd(), aho
       log.warn(`Cuenta ${config.cuenta}: sus credenciales viven en el Environment cuenta-${config.cuenta}; solo se consulta en el job por cuenta (--cuenta ${config.cuenta} --por-cuenta). Se omite aquí.`);
       continue;
     }
+    // Vía Blotato: sin token de Meta no hay lectura de métricas de Instagram. Aviso, no error (la corrida no sale en rojo).
+    if (viaInstagram(config) === "blotato") {
+      resultados[config.cuenta] = { motivo: "via-blotato" };
+      log.warn(`Cuenta ${config.cuenta}: métricas no disponibles por Blotato (publica en Instagram por Blotato, sin token de Meta); se omite.`);
+      continue;
+    }
     if (!sinGuardar && config.metricas?.recoger !== true) {
       resultados[config.cuenta] = { motivo: "metricas-desactivadas" };
       log.info(`Cuenta ${config.cuenta}: recogida de métricas apagada (metricas.recoger); no se consulta nada. Es independiente de automatico.generar y automatico.publicar.`);
@@ -248,6 +254,7 @@ async function main() {
   const r = await metricasCuentas({ configuracion, igDe, soloCuenta, porCuenta, env: process.env, sinGuardar, dia });
   const fallos = Object.entries(r.resultados).filter(([, x]) => x.error);
   for (const [c, x] of fallos) console.log(`::error::Cuenta ${c}: ${x.error}`);
+  for (const [c] of Object.entries(r.resultados).filter(([, x]) => x.motivo === "via-blotato")) console.log(`::warning::Cuenta ${c}: métricas no disponibles por Blotato (publica en Instagram por Blotato, sin token de Meta).`);
   const consultadas = Object.values(r.resultados).filter((x) => x.informe || x.guardado).length;
   console.log(`Listo: ${consultadas} cuenta(s) consultada(s), ${fallos.length} con error, ${Object.values(r.resultados).filter((x) => x.motivo).length} omitida(s).${sinGuardar ? " [sin guardar]" : ""}`);
   if (fallos.length && !consultadas) process.exitCode = 1;

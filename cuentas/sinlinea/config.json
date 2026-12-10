@@ -60,7 +60,12 @@
   },
   "instagram": {
     "tokenSecreto": "IG_ACCESS_TOKEN",
-    "usuarioIdSecreto": "IG_USER_ID"
+    "usuarioIdSecreto": "IG_USER_ID",
+    "via": "blotato"
+  },
+  "blotato": {
+    "cuentaId": "76431",
+    "claveSecreto": "BLOTATO_API_KEY"
   },
   "glosas": {
     "activo": true,

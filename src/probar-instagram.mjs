@@ -6,8 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion } from "./lib/config.mjs";
-import { nombresDeSecretos, ocultarSecretos, origenDeSecretos, nombreEntorno, describirCredenciales } from "./lib/secretos.mjs";
+import { nombresDeSecretos, ocultarSecretos, origenDeSecretos, nombreEntorno, describirCredenciales, viaInstagram, nombreClaveBlotato } from "./lib/secretos.mjs";
 import { crearClienteInstagram } from "./lib/instagram.mjs";
+import { crearClienteBlotato } from "./lib/blotato.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 
 // Estado de conexión que lee el panel maestro (data/<cuenta>/conexion.json). Nunca lleva valores de secretos.
@@ -17,13 +18,16 @@ export function escribirConexion(raiz, config, { estado, usuario = null, detalle
   fs.mkdirSync(carpeta, { recursive: true });
   const origen = origenDeSecretos(config);
   const n = origen === "entorno" ? nombresDeSecretos(config) : nombresDeSecretos(config); // nombres que identifican el origen (no los del job)
-  const secretos = { tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId, origen, ...(origen === "entorno" ? { entorno: nombreEntorno(config.cuenta) } : {}) };
+  const secretos = { tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId, origen, ...(origen === "entorno" ? { entorno: nombreEntorno(config.cuenta) } : {}), ...(viaInstagram(config) === "blotato" ? { via: "blotato", claveSecreto: nombreClaveBlotato(config) } : {}) };
   void porCuenta;
   const datos = { estado, usuario, comprobado: ahora.toISOString(), detalle: detalle ? ocultarSecretos(detalle) : null, secretos };
   fs.writeFileSync(path.join(carpeta, "conexion.json"), JSON.stringify(datos, null, 2) + "\n");
 }
 
-export async function ejecutarPruebaInstagram({ configuracion, cuenta = null, env = process.env, igDe, raiz = null, ahora = new Date(), porCuenta = false }) {
+// Cliente de Blotato para la prueba (cuentas con instagram.via = "blotato").
+const blotatoPorDefecto = (config, { clave }) => crearClienteBlotato({ clave, cuentaId: config.blotato?.cuentaId, usuarioEsperado: config.marca?.usuario });
+
+export async function ejecutarPruebaInstagram({ configuracion, cuenta = null, env = process.env, igDe, blotatoDe = blotatoPorDefecto, raiz = null, ahora = new Date(), porCuenta = false }) {
   const lineas = [];
   let ok = true;
   const error = (m) => { ok = false; lineas.push(`ERROR  ${m}`); };
@@ -40,6 +44,38 @@ export async function ejecutarPruebaInstagram({ configuracion, cuenta = null, en
   for (const config of objetivo) {
     if (!porCuenta && origenDeSecretos(config) === "entorno") {
       aviso(`cuenta ${config.cuenta}: sus credenciales viven en el Environment ${nombreEntorno(config.cuenta)}; solo se prueban en el job por cuenta (workflow Probar Instagram). Se omite aquí`);
+      continue;
+    }
+    if (viaInstagram(config) === "blotato") {
+      // Vía Blotato: la clave da acceso a la cuenta de Instagram conectada en Blotato (blotato.cuentaId) y su usuario es el
+      // de la marca. No hay token de Meta: no se escribe token-info.json.
+      const nombre = nombreClaveBlotato(config, { porCuenta });
+      const declarado = nombreClaveBlotato(config);
+      lineas.push(`--- cuenta ${config.cuenta}: credenciales · ${describirCredenciales(config, { porCuenta })}`);
+      const clave = valor(nombre);
+      if (!clave) {
+        const m = `falta el secreto ${declarado} (clave de la API de Blotato; Settings → Secrets and variables → Actions)`;
+        if (cuenta) { error(`cuenta ${config.cuenta}: ${m}`); conexion(config, "credenciales-pendientes", null, m); }
+        else aviso(`cuenta ${config.cuenta}: sin la clave de Blotato en el entorno (${declarado}); se omite`);
+        continue;
+      }
+      try {
+        const cliente = await blotatoDe(config, { clave });
+        const perfil = await cliente.perfil();
+        const esperado = String(config.marca.usuario).replace(/^@/, "");
+        if (String(perfil.username || "").toLowerCase() !== esperado.toLowerCase()) {
+          const m = `la cuenta ${config.blotato.cuentaId} de Blotato es @${perfil.username || "?"}; se esperaba ${config.marca.usuario}`;
+          error(`cuenta ${config.cuenta}: ${m}`);
+          conexion(config, "error", null, m);
+          continue;
+        }
+        bien(`cuenta ${config.cuenta}: la clave ${declarado} da acceso en Blotato a la cuenta ${config.blotato.cuentaId}, que es @${perfil.username} (coincide con ${config.marca.usuario}); Instagram se publica por Blotato, sin token de Meta`);
+        conexion(config, "verificada", perfil.username, null);
+      } catch (err) {
+        const m = `Blotato respondió con error: ${ocultarSecretos(err.message)}`;
+        error(`cuenta ${config.cuenta}: ${m}`);
+        conexion(config, "error", null, m);
+      }
       continue;
     }
     const nombres = nombresDeSecretos(config, { porCuenta });

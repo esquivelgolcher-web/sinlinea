@@ -190,6 +190,9 @@ export function configDesdeFormulario(d, base = null) {
       origen: d.origen === "entorno" || d.origen === "repositorio" ? d.origen : (base?.instagram?.origen === "entorno" ? "entorno" : "repositorio"),
       tokenSecreto: String(d.tokenSecreto || "").trim() || base?.instagram?.tokenSecreto || nombresSecretosSugeridos(id).tokenSecreto,
       usuarioIdSecreto: String(d.usuarioIdSecreto || "").trim() || base?.instagram?.usuarioIdSecreto || nombresSecretosSugeridos(id).usuarioIdSecreto,
+      // Vía de publicación (graph o blotato): el formulario no la edita; se conserva la declarada (el bloque `blotato`
+      // de la raíz se conserva con el resto de la configuración base).
+      ...(base?.instagram?.via !== undefined ? { via: base.instagram.via } : {}),
     },
     // Recogida diaria de métricas: interruptor propio, apagado por defecto e independiente de automatico.*;
     // los límites declarados (maxLlamadas, ventanaDias…) se conservan tal cual.

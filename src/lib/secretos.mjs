@@ -50,6 +50,23 @@ export function nombreEntorno(idCuenta) {
   return `cuenta-${idCuenta}`;
 }
 
+// Vía de publicación de Instagram de una cuenta: "graph" (Graph API de Meta con IG_ACCESS_TOKEN / IG_USER_ID; por
+// defecto) o "blotato" (API REST de Blotato con UNA sola llave, el secreto de repositorio blotato.claveSecreto; sin token
+// de Meta ni GH_PAT). La vía "blotato" no se combina con el origen Environment (validado en config.mjs).
+export const VIAS_INSTAGRAM = Object.freeze(["graph", "blotato"]);
+export const NOMBRE_CLAVE_BLOTATO = "BLOTATO_API_KEY";
+
+export function viaInstagram(config) {
+  return config?.instagram?.via === "blotato" ? "blotato" : "graph";
+}
+
+// Nombre del secreto con la clave de Blotato. Con `porCuenta` (job por cuenta de los workflows) el job ya la expuso con
+// el nombre fijo BLOTATO_API_KEY, se llame como se llame el secreto declarado.
+export function nombreClaveBlotato(config, { porCuenta = false } = {}) {
+  if (porCuenta) return NOMBRE_CLAVE_BLOTATO;
+  return config?.blotato?.claveSecreto || NOMBRE_CLAVE_BLOTATO;
+}
+
 // Nombres de los secretos de Instagram que usa esta configuración. Con `porCuenta` (job por cuenta de los workflows)
 // el job ya expuso las credenciales de la cuenta con los nombres fijos, sea cual sea el origen.
 export function nombresDeSecretos(config, { porCuenta = false } = {}) {
@@ -62,6 +79,11 @@ export function nombresDeSecretos(config, { porCuenta = false } = {}) {
 
 // Texto explícito del modo de credenciales de una cuenta, para registros y resúmenes (solo nombres).
 export function describirCredenciales(config, { porCuenta = false } = {}) {
+  if (viaInstagram(config) === "blotato") {
+    const n = nombreClaveBlotato(config);
+    const expuesto = porCuenta && n !== NOMBRE_CLAVE_BLOTATO ? ` (expuesto en el job como ${NOMBRE_CLAVE_BLOTATO})` : "";
+    return `Instagram por Blotato: secreto del repositorio ${n}${expuesto} · cuenta ${config?.blotato?.cuentaId || "?"} de Blotato (sin token de Meta)`;
+  }
   if (origenDeSecretos(config) === "entorno") return `Environment ${nombreEntorno(config?.cuenta)} (${NOMBRES_POR_DEFECTO.token}, ${NOMBRES_POR_DEFECTO.usuarioId})`;
   const n = nombresDeSecretos(config);
   return `modo actual: secretos del repositorio ${n.token} / ${n.usuarioId}${porCuenta ? ` (expuestos en el job como ${NOMBRES_POR_DEFECTO.token} / ${NOMBRES_POR_DEFECTO.usuarioId})` : ""}`;
@@ -70,8 +92,17 @@ export function describirCredenciales(config, { porCuenta = false } = {}) {
 // Lee los valores del entorno. Si falta alguno, el error nombra el secreto (nunca el valor) y, en modo Environment,
 // el entorno donde debe estar. No se usan credenciales de otro origen.
 export function leerSecretos(config, env = process.env, { porCuenta = false } = {}) {
-  const n = nombresDeSecretos(config, { porCuenta });
   const valor = (k) => String(env[k] ?? "").trim();
+  // Vía Blotato: solo la clave de Blotato (nunca IG_ACCESS_TOKEN / IG_USER_ID).
+  if (viaInstagram(config) === "blotato") {
+    const nombre = nombreClaveBlotato(config, { porCuenta });
+    if (!valor(nombre)) {
+      const declarado = nombreClaveBlotato(config);
+      throw new Error(`Falta el secreto ${declarado}${declarado !== nombre ? ` (expuesto en el job como ${nombre})` : ""}: la clave de la API de Blotato (Settings → Secrets and variables → Actions)`);
+    }
+    return { clave: valor(nombre) };
+  }
+  const n = nombresDeSecretos(config, { porCuenta });
   const faltan = [n.token, n.usuarioId].filter((k) => !valor(k));
   if (faltan.length) {
     if (origenDeSecretos(config) === "entorno") {
@@ -104,10 +135,18 @@ export function secretosRequeridos(config, { porCuenta = false } = {}) {
   const lista = [
     { nombre: "ANTHROPIC_API_KEY", obligatorio: true, uso: "Claude: redacción (GENERAR) y acortado de textos y escenas (REGENERAR)" },
     { nombre: "GEMINI_API_KEY", obligatorio: Boolean(config?.ilustraciones?.activo), uso: "Gemini: ilustraciones de los posts" },
-    { nombre: n.token, obligatorio: publica, uso: (publica ? "Instagram: publicar y renovar el token" : "Instagram: publicar y renovar el token (publicación apagada: hace falta al activar automatico.publicar)") + donde },
-    { nombre: n.usuarioId, obligatorio: publica, uso: (publica ? "Instagram: id de la cuenta profesional" : "Instagram: id numérico de la cuenta (publicación apagada: hace falta al activar automatico.publicar)") + donde },
-    { nombre: "GH_PAT", obligatorio: false, uso: "renovación automática del token de Instagram (renovar-token.yml)" },
   ];
+  if (viaInstagram(config) === "blotato") {
+    // Vía Blotato: una sola llave; sin token de Meta que renovar, así que tampoco GH_PAT.
+    const uso = `Blotato: publicar en Instagram (cuenta ${config?.blotato?.cuentaId || "?"} de Blotato)`;
+    lista.push({ nombre: nombreClaveBlotato(config, { porCuenta }), obligatorio: publica, uso: publica ? uso : `${uso} (publicación apagada: hace falta al activar automatico.publicar)` });
+  } else {
+    lista.push(
+      { nombre: n.token, obligatorio: publica, uso: (publica ? "Instagram: publicar y renovar el token" : "Instagram: publicar y renovar el token (publicación apagada: hace falta al activar automatico.publicar)") + donde },
+      { nombre: n.usuarioId, obligatorio: publica, uso: (publica ? "Instagram: id de la cuenta profesional" : "Instagram: id numérico de la cuenta (publicación apagada: hace falta al activar automatico.publicar)") + donde },
+      { nombre: "GH_PAT", obligatorio: false, uso: "renovación automática del token de Instagram (renovar-token.yml)" },
+    );
+  }
   for (const red of REDES_CONEXION) {
     const c = config?.conexiones?.[red];
     if (!c) continue;

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion } from "./lib/config.mjs";
-import { secretosRequeridos, verificarSecretos, origenDeSecretos, nombreEntorno, describirCredenciales } from "./lib/secretos.mjs";
+import { secretosRequeridos, verificarSecretos, origenDeSecretos, nombreEntorno, describirCredenciales, viaInstagram } from "./lib/secretos.mjs";
 import { leerTokenInfo } from "./publicar.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 import { leerPosts } from "./lib/posts.mjs";
@@ -84,7 +84,9 @@ export function ejecutarVerificacion({ raiz = process.cwd(), env = process.env, 
       informar(propios);
     }
     const info = leerTokenInfo(raiz, config.rutas.datos);
-    if (!info.vence) {
+    if (viaInstagram(config) === "blotato") {
+      bien(`cuenta ${config.cuenta}: Instagram se publica por Blotato (cuenta ${config.blotato?.cuentaId || "?"}); no hay token de Meta que vigilar ni renovar`);
+    } else if (!info.vence) {
       aviso(`${config.rutas.datos}/token-info.json: caducidad del token de Instagram desconocida (ejecuta "Probar Instagram" o la renovación para obtener la fecha real)`);
     } else {
       const dias = Math.floor((Date.parse(info.vence) - Date.parse(claveDia(ahora, config.zonaHoraria))) / 86400000);

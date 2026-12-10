@@ -9,6 +9,7 @@ import { cargarConfiguracion, cargarGlobal, cargarCuenta, configDeCuenta } from 
 import { leerPosts, escribirPost, CUENTA_LEGADO } from "./lib/posts.mjs";
 import { marcarError, imagenDesactualizada, vencerAutomatico } from "./lib/estados.mjs";
 import { crearClienteInstagram } from "./lib/instagram.mjs";
+import { crearClienteBlotato } from "./lib/blotato.mjs";
 import { crearClienteFacebook } from "./lib/facebook.mjs";
 import { crearClienteThreads } from "./lib/threads.mjs";
 import { vencidoAutomatico } from "./lib/autoaprobar.mjs";
@@ -17,7 +18,7 @@ import { esCarrusel, imagenesDe, LIMITES_CARRUSEL, validarCarruselPara } from ".
 
 const mismaLista = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 import { claveDia } from "./lib/fechas.mjs";
-import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales } from "./lib/secretos.mjs";
+import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales, viaInstagram, nombreClaveBlotato } from "./lib/secretos.mjs";
 import { todasFallaron, anotarFallos, resumirResultados } from "./lib/corrida.mjs";
 import {
   REDES, NOMBRES_RED, destinosDe, reservarDestino, avanzarIntento, marcarDestinoPublicado, marcarDestinoError, marcarDestinoIncierto,
@@ -65,7 +66,9 @@ function leerConfigDeDisco(raiz, config) {
 export async function reconciliarDestino({ red, cliente, destino, intento }) {
   const cid = intento?.contenedorId || null;
   const hijos = Array.isArray(intento?.hijos) && intento.hijos.length ? intento.hijos : null;
-  if (!intento || intento.fase === "reservado" || (!cid && !hijos)) return { resultado: "pendiente", reanudarCon: null };
+  if (!intento || intento.fase === "reservado") return { resultado: "pendiente", reanudarCon: null };
+  if (red === "instagram" && cliente?.envioEnUnPaso === true) return reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid });
+  if (!cid && !hijos) return { resultado: "pendiente", reanudarCon: null };
   if (red === "facebook") {
     const ids = hijos || [cid];
     if (intento.fase === "enviando") {
@@ -101,6 +104,26 @@ export async function reconciliarDestino({ red, cliente, destino, intento }) {
   return { resultado: "incierto", motivo: `red ${red} sin reconciliación automática` };
 }
 
+// Instagram por Blotato (cliente con envioEnUnPaso): crear la publicación ES enviarla, así que la fase «enviando» se
+// persiste antes de crearla y su id de seguimiento (postSubmissionId) queda como contenedorId en cuanto llega. Evidencia:
+//   published → publicado (con su enlace) · failed → error con el errorMessage (solo si el destino estaba incierto; si el
+//   operador lo devolvió a pendiente o lo reintentó, se envía de nuevo) · in-progress / no encontrado → sin evidencia:
+//   sigue incierto si lo estaba; si el operador decidió «volver a pendiente», manda su decisión.
+// Sin id (corte de red al crearla): sin evidencia posible; un incierto sigue incierto hasta que el operador decida.
+// Resultado extra respecto a las demás redes: { resultado: "error", mensaje }.
+async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid }) {
+  const incierto = destino.estado === "incierto";
+  if (!cid) {
+    if (intento.fase === "enviando" && incierto) return { resultado: "incierto", motivo: "sin evidencia: se envió a Blotato y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y decide en el panel" };
+    return { resultado: "pendiente", reanudarCon: null };
+  }
+  const e = await cliente.estadoContenedor(cid);
+  if (e.estado === "PUBLISHED") return { resultado: "publicado", publicacion: { id: cid, permalink: e.permalink || "" } };
+  if (!incierto) return { resultado: "pendiente", reanudarCon: null };
+  if (e.estado === "ERROR") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${e.detalle || "sin detalle"}` };
+  return { resultado: "incierto", motivo: `Blotato aún no confirma la publicación ${cid} (${e.detalle || "sin detalle"}); se vuelve a comprobar en la próxima corrida o decide en el panel` };
+}
+
 export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = new Date(), ig = null, clientes = {}, persistencia = null, leerConfigActual = null, huellaImagenDe = null, log = console, dryRun = false }) {
   if (/CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
   const dir = path.join(raiz, "posts");
@@ -133,7 +156,8 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     resumen.descartados = [...(resumen.descartados || []), p.id];
   }
   listos = programados.filter((p) => !vencidoAutomatico(p, ahora));
-  if (encendidos.includes("instagram")) avisarToken(raiz, ahora, config, log);
+  // Por Blotato no hay token de Meta que vigilar.
+  if (encendidos.includes("instagram") && viaInstagram(config) !== "blotato") avisarToken(raiz, ahora, config, log);
   if (!listos.length) { log.info("Nada que publicar."); return resumen; }
 
   // Identidad por red, una vez por corrida: la credencial debe pertenecer a la cuenta o página configurada.
@@ -262,6 +286,20 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       const carrusel = esCarrusel(post);
       let contenedorId = reanudar?.contenedorId || null;
       let hijos = reanudar?.hijos || null;
+      if (red === "instagram" && cliente.envioEnUnPaso === true) {
+        // Blotato: la llamada que crea la publicación ES el envío (post o carrusel en una sola llamada). La fase enviando
+        // va al remoto ANTES; el id de seguimiento se sube en cuanto llega (evidencia para reconciliar) y luego se espera
+        // la confirmación. Si no llega a tiempo, ErrorIncierto: el destino queda incierto con ese id, nunca se reenvía.
+        post = avanzarIntento(post, red, { fase: "enviando" }, iso);
+        await persistirIntermedio(red, "enviando");
+        const envio = await cliente.enviarPublicacion({ imageUrls: imagenesDe(post).map((i) => i.url), caption: texto });
+        post = avanzarIntento(post, red, { fase: "enviando", contenedorId: envio }, iso);
+        // Ya se envió: si este guardado falla no se aborta (el resultado se escribe al final igualmente).
+        const g = await guardarPost(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} enviado (${envio})`);
+        if (!g.ok) log.warn(`${post.id}: no se pudo subir el id de seguimiento ${envio} de ${NOMBRES_RED[red]} (${g.motivo || "sin detalle"}); se sigue esperando la confirmación.`);
+        const r = await cliente.esperarPublicacion(envio);
+        return { id: String(r.idMedia), permalink: r.permalink || "" };
+      }
       if (red === "instagram") {
         if (!carrusel && typeof cliente.crearContenedor !== "function") {
           // Cliente antiguo de una sola llamada: fase enviando persistida y publicación directa.
@@ -357,6 +395,14 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
           await guardarPost(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} reconciliado con evidencia`);
           estadoDestinos[red] = "publicado";
           log.info(`Reconciliado ${post.id} en ${NOMBRES_RED[red]}: ya estaba publicado (${r.publicacion.permalink || r.publicacion.idPublicacion || r.publicacion.id}).`);
+          continue;
+        }
+        if (r.resultado === "error") {
+          // Evidencia de que la red no lo publicó (Blotato: failed): error de destino; Reintentar vuelve a enviar.
+          post = marcarDestinoError(post, red, { mensaje: ocultarSecretos(r.mensaje) }, iso);
+          await guardarPost(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} error confirmado al reconciliar`);
+          estadoDestinos[red] = "error";
+          log.warn(`${post.id}: ${NOMBRES_RED[red]} no se publicó (${ocultarSecretos(r.mensaje)}); queda en error.`);
           continue;
         }
         if (r.resultado === "incierto") {
@@ -496,6 +542,19 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   return resumen;
 }
 
+// Cliente de Instagram de una cuenta según su vía: Blotato (instagram.via = "blotato", solo con la clave de Blotato) o la
+// Graph API (token e id). En dry-run sin la credencial devuelve un cliente falso que nunca publica.
+export function clienteInstagramDe(config, secretos, { dryRun = false, porCuenta = false, env = process.env } = {}) {
+  const blotato = viaInstagram(config) === "blotato";
+  const nombre = blotato ? nombreClaveBlotato(config, { porCuenta }) : nombresDeSecretos(config, { porCuenta }).token;
+  if (dryRun && !secretos && !String(env?.[nombre] ?? "").trim()) {
+    return { cuota: async () => ({ usados: 0, limite: 100 }), imagenPublica: async () => true, publicarImagen: async () => { throw new Error("no aplica en dry-run"); } };
+  }
+  const s = secretos || leerSecretos(config, env, { porCuenta });
+  if (blotato) return crearClienteBlotato({ clave: s.clave, cuentaId: config.blotato?.cuentaId, usuarioEsperado: config.marca?.usuario });
+  return crearClienteInstagram({ token: s.token, usuarioId: s.usuarioId, apiVersion: config.instagram.apiVersion });
+}
+
 // Ejecuta PUBLICAR para cada cuenta activa. `igDe(config, secretos)` crea el cliente de Instagram; `clientesDe(config, red,
 // secretos)` el de cada red nueva, solo con los secretos de esa red; `persistenciaDe(config)` la persistencia remota.
 // Un fallo en una cuenta se registra y no detiene a las demás. `soloCuenta`/`porCuenta`: job por cuenta de los workflows.
@@ -546,13 +605,7 @@ async function main() {
   const i = process.argv.indexOf("--cuenta");
   const soloCuenta = i >= 0 ? String(process.argv[i + 1] || "").trim() || null : null;
   const configuracion = cargarConfiguracion();
-  const igDe = (config, secretos) => {
-    if (dryRun && !process.env[nombresDeSecretos(config, { porCuenta }).token]) {
-      return { cuota: async () => ({ usados: 0, limite: 100 }), imagenPublica: async () => true, publicarImagen: async () => { throw new Error("no aplica en dry-run"); } };
-    }
-    const { token, usuarioId } = secretos || leerSecretos(config, process.env, { porCuenta });
-    return crearClienteInstagram({ token, usuarioId, apiVersion: config.instagram.apiVersion });
-  };
+  const igDe = (config, secretos) => clienteInstagramDe(config, secretos, { dryRun, porCuenta, env: process.env });
   const clientesDe = (config, red, secretos) => {
     if (dryRun && !secretos) return { imagenPublica: async () => true };
     if (red === "facebook") return crearClienteFacebook({ token: secretos.token, paginaId: identificadorDe(config, "facebook"), apiVersion: config.instagram.apiVersion });

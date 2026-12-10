@@ -1,0 +1,194 @@
+// Cliente de Blotato (API REST v2) para publicar en Instagram sin token de Meta: una cuenta con instagram.via = "blotato"
+// publica por la cuenta de Instagram que el operador conectó en Blotato (blotato.cuentaId), con UNA sola llave (el
+// secreto blotato.claveSecreto, p. ej. BLOTATO_API_KEY). Hechos de la API (documentación oficial de Blotato):
+//   - Base https://backend.blotato.com/v2, cabecera `blotato-api-key`; 401 = clave mala.
+//   - POST /posts { post: { accountId, content: { text, mediaUrls, platform: "instagram" }, target: { targetType:
+//     "instagram" } } } → 201 { postSubmissionId } (aceptado, aún no publicado). Sin scheduledTime publica ya; para una
+//     imagen de feed no se manda mediaType; varias imágenes = carrusel (máx. 10).
+//   - GET /posts/{postSubmissionId} → { status: "in-progress" | "scheduled" | "published" | "failed", publicUrl?,
+//     errorMessage? }. "in-progress" también sale si no encuentra el registro: nunca es evidencia de nada.
+//   - POST /media { url } → { url } alojada en Blotato (90009 = no pudo bajarla).
+//   - GET /users/me/accounts?platform=instagram → { items: [{ id, platform, username }] }.
+//   - Instagram por Blotato rechaza más de 5 hashtags (422, código 30004).
+// Diferencia con la Graph API: aquí CREAR la publicación ES enviarla (no hay contenedor previo). Por eso el cliente se
+// anuncia con `envioEnUnPaso` y PUBLICAR persiste la fase «enviando» antes de llamar a enviarPublicacion, guarda el
+// postSubmissionId como contenedorId en cuanto llega (evidencia) y después espera la confirmación con esperarPublicacion.
+import { ErrorIncierto } from "./incierto.mjs";
+import { ocultarSecretos } from "./secretos.mjs";
+
+export const HOST_BLOTATO = "https://backend.blotato.com/v2";
+export const MAX_HASHTAGS_BLOTATO = 5;
+export const MAX_IMAGENES_BLOTATO = 10;
+// Espera de la confirmación: 18 consultas × 10 s (3 min). Blotato pide ≥ 10 s entre consultas (límite: 60/min).
+export const CONSULTAS_ESTADO = 18;
+export const ESPERA_ESTADO_MS = 10000;
+// Blotato no expone la cuota de publicación de Instagram: se devuelve un valor que no bloquea (la de Meta es 100/24 h).
+export const CUOTA_BLOTATO = Object.freeze({ usados: 0, limite: 100 });
+
+// Hashtag: # seguido de letras (con acentos), dígitos o _, al inicio o tras un carácter que no forme parte de una
+// palabra ni de una URL (así el #ancla de https://x.com/a#ancla no cuenta).
+const RE_HASHTAG = /(^|[^\p{L}\p{M}\p{N}_&/#])(#[\p{L}\p{M}\p{N}_]+)/gu;
+
+// Deja como máximo `max` hashtags: conserva los primeros y quita los sobrantes (los del final), con el espacio que los
+// precedía. Devuelve el texto y la lista de los quitados (vacía si no hacía falta tocar nada).
+export function recortarHashtags(texto, max = MAX_HASHTAGS_BLOTATO) {
+  const original = String(texto ?? "");
+  let vistos = 0;
+  const quitados = [];
+  const recortado = original.replace(RE_HASHTAG, (todo, previo, etiqueta) => {
+    vistos++;
+    if (vistos <= max) return todo;
+    quitados.push(etiqueta);
+    return /[ \t]/.test(previo) ? "" : previo;
+  });
+  if (!quitados.length) return { texto: original, quitados };
+  const limpio = recortado.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+  return { texto: limpio, quitados };
+}
+
+export function crearClienteBlotato({
+  clave, cuentaId, usuarioEsperado = null, fetchImpl = fetch,
+  esperar = (ms) => new Promise((r) => setTimeout(r, ms)), log = console,
+  consultas = CONSULTAS_ESTADO, esperaMs = ESPERA_ESTADO_MS,
+}) {
+  const llave = String(clave ?? "").trim();
+  const cuenta = String(cuentaId ?? "").trim();
+  if (!llave) throw new Error("Blotato: falta la clave de la API (secreto blotato.claveSecreto)");
+  if (!cuenta) throw new Error("Blotato: falta blotato.cuentaId (id de la cuenta de Instagram conectada en Blotato)");
+  const esperado = usuarioEsperado ? String(usuarioEsperado).replace(/^@/, "").toLowerCase() : null;
+
+  // La clave jamás sale en un mensaje: se tapa su valor exacto (también codificado) además de los patrones conocidos.
+  const ocultar = (texto) => {
+    let t = String(texto ?? "");
+    for (const v of new Set([llave, encodeURIComponent(llave)])) if (v) t = t.split(v).join("[secreto]");
+    return ocultarSecretos(t);
+  };
+
+  function errorDeApi(json, status) {
+    const detalle = json?.message || json?.error?.message || (typeof json?.error === "string" ? json.error : "") || "";
+    const codigo = json?.code ?? json?.error?.code ?? json?.errorCode ?? null;
+    const texto = status === 401
+      ? `Blotato rechazó la clave de la API (401): revisa el secreto de Blotato${detalle ? ` (${detalle})` : ""}`
+      : `Blotato respondió ${status}${codigo !== null ? ` (código ${codigo})` : ""}: ${detalle || "sin detalle"}`;
+    return Object.assign(new Error(ocultar(texto)), { status, codigo, detalle: ocultar(detalle) });
+  }
+
+  // `envio`: la llamada que crea la publicación. Un corte de red o un 5xx tras enviarla es ErrorIncierto (pudo crearse):
+  // nunca se repite a ciegas. Un 4xx es un rechazo claro (no se creó nada).
+  async function llamar(metodo, ruta, cuerpo = null, { envio = false } = {}) {
+    const headers = { "blotato-api-key": llave, accept: "application/json" };
+    if (cuerpo) headers["content-type"] = "application/json";
+    let res;
+    try {
+      res = await fetchImpl(`${HOST_BLOTATO}${ruta}`, { method: metodo, headers, ...(cuerpo ? { body: JSON.stringify(cuerpo) } : {}) });
+    } catch (err) {
+      if (envio) throw new ErrorIncierto(ocultar(`sin respuesta de Blotato tras enviar la publicación (${err.message})`));
+      throw new Error(ocultar(`no se pudo contactar con Blotato (${err.message})`));
+    }
+    const json = await res.json().catch(() => ({}));
+    if (res.ok) return json;
+    const error = errorDeApi(json, res.status);
+    if (envio && res.status >= 500) throw new ErrorIncierto(`${error.message} tras enviar la publicación: pudo crearse o no`);
+    throw error;
+  }
+
+  // Identidad: la cuenta configurada debe estar conectada en Blotato con esa clave. Sin ella se lanza (la corrida no
+  // publica en Instagram); PUBLICAR compara además el usuario con marca.usuario.
+  async function perfil() {
+    const r = await llamar("GET", "/users/me/accounts?platform=instagram");
+    const items = Array.isArray(r?.items) ? r.items : [];
+    const propia = items.find((c) => String(c?.id) === cuenta);
+    if (!propia) {
+      const hay = items.map((c) => `@${c?.username || "?"} (${c?.id ?? "?"})`).join(", ") || "ninguna";
+      throw new Error(ocultar(`la cuenta ${cuenta} no está conectada en Blotato con esta clave (cuentas de Instagram conectadas: ${hay})`));
+    }
+    const username = String(propia.username || "").replace(/^@/, "");
+    return { username, userId: cuenta, coincideId: true, coincideUsuario: esperado === null ? undefined : username.toLowerCase() === esperado };
+  }
+
+  const cuota = async () => ({ ...CUOTA_BLOTATO });
+
+  async function imagenPublica(url) {
+    try {
+      const res = await fetchImpl(url, { method: "HEAD" });
+      return res.status === 200;
+    } catch {
+      return false;
+    }
+  }
+
+  async function subirMedio(url) {
+    let r;
+    try { r = await llamar("POST", "/media", { url }); }
+    catch (err) { throw new Error(ocultar(`Blotato no pudo bajar la imagen ${url} para alojarla${err.codigo !== null && err.codigo !== undefined ? ` (código ${err.codigo})` : ""}: ${err.detalle || err.message}`)); }
+    if (!r?.url) throw new Error(`Blotato no devolvió la URL alojada de ${url}`);
+    return String(r.url);
+  }
+
+  const esErrorDeMedio = (err) => Number(err?.codigo) === 90009 || /media|image|download/i.test(String(err?.detalle || ""));
+
+  // Crea (y por tanto envía) la publicación. Devuelve el postSubmissionId: el id de seguimiento que PUBLICAR guarda como
+  // contenedorId. Si Blotato rechaza el medio, reintenta UNA vez con las imágenes alojadas en Blotato (POST /media).
+  async function enviarPublicacion({ imageUrls, caption }) {
+    const urls = (imageUrls || []).map(String);
+    if (!urls.length) throw new Error("Blotato: la publicación no tiene ninguna imagen");
+    if (urls.length > MAX_IMAGENES_BLOTATO) throw new Error(`Blotato admite como máximo ${MAX_IMAGENES_BLOTATO} imágenes por carrusel (hay ${urls.length})`);
+    const { texto, quitados } = recortarHashtags(caption);
+    if (quitados.length) log.warn(`Blotato: Instagram admite como máximo ${MAX_HASHTAGS_BLOTATO} hashtags; se quitan del caption ${quitados.join(" ")}.`);
+    const cuerpo = (mediaUrls) => ({ post: { accountId: cuenta, content: { text: texto, mediaUrls, platform: "instagram" }, target: { targetType: "instagram" } } });
+    let r;
+    try {
+      r = await llamar("POST", "/posts", cuerpo(urls), { envio: true });
+    } catch (err) {
+      if (err?.incierto || !esErrorDeMedio(err)) throw err;
+      log.warn(`Blotato no aceptó las imágenes por su URL pública (${err.message}); se reintenta una vez alojándolas en Blotato.`);
+      const alojadas = [];
+      for (const u of urls) alojadas.push(await subirMedio(u));
+      r = await llamar("POST", "/posts", cuerpo(alojadas), { envio: true });
+    }
+    if (!r?.postSubmissionId) throw new ErrorIncierto("Blotato aceptó el envío pero no devolvió postSubmissionId: no se puede seguir la publicación");
+    return String(r.postSubmissionId);
+  }
+
+  async function estadoPublicacion(id) {
+    const r = await llamar("GET", `/posts/${encodeURIComponent(id)}`);
+    return { status: String(r?.status || ""), publicUrl: r?.publicUrl ? String(r.publicUrl) : "", errorMessage: r?.errorMessage ? String(r.errorMessage) : "" };
+  }
+
+  // Espera acotada de la confirmación. published → { idMedia (el postSubmissionId), permalink }; failed → Error con el
+  // errorMessage; agotada (o sin poder consultar) → ErrorIncierto con contenedorId: NUNCA se reenvía (duplicaría el post).
+  async function esperarPublicacion(id, { intentos = consultas, espera = esperaMs } = {}) {
+    let ultimo = "sin consultar";
+    for (let i = 0; i < intentos; i++) {
+      await esperar(Math.max(espera, ESPERA_ESTADO_MS));
+      let e;
+      try { e = await estadoPublicacion(id); }
+      catch (err) { ultimo = `consulta fallida: ${err.message}`; continue; }
+      if (e.status === "published") return { idMedia: String(id), permalink: e.publicUrl };
+      if (e.status === "failed") throw new Error(ocultar(`Blotato no pudo publicar en Instagram: ${e.errorMessage || "sin detalle"}`));
+      ultimo = e.status || "sin estado";
+    }
+    throw Object.assign(new ErrorIncierto(ocultar(`Blotato no confirmó la publicación ${id} tras ${intentos} consultas (último estado: ${ultimo}); se comprueba en la próxima corrida`)), { contenedorId: String(id) });
+  }
+
+  // Evidencia para reconciliar (misma forma que el cliente de Graph): published → PUBLISHED con su enlace; failed → ERROR
+  // con el errorMessage; in-progress, scheduled o no encontrado → DESCONOCIDO (no es evidencia de nada).
+  async function estadoContenedor(id) {
+    let e;
+    try { e = await estadoPublicacion(id); }
+    catch (err) {
+      if (err.status && err.status < 500 && err.status !== 401 && err.status !== 429) return { estado: "DESCONOCIDO", detalle: err.message };
+      throw err;
+    }
+    if (e.status === "published") return { estado: "PUBLISHED", detalle: "", permalink: e.publicUrl };
+    if (e.status === "failed") return { estado: "ERROR", detalle: ocultar(e.errorMessage) };
+    return { estado: "DESCONOCIDO", detalle: `Blotato informa «${e.status || "sin estado"}»` };
+  }
+
+  // Interfaz de una sola llamada (envía y espera), por compatibilidad con los clientes antiguos.
+  async function publicarImagen({ imageUrl, caption }) {
+    return esperarPublicacion(await enviarPublicacion({ imageUrls: [imageUrl], caption }));
+  }
+
+  return { envioEnUnPaso: true, via: "blotato", perfil, cuota, imagenPublica, enviarPublicacion, esperarPublicacion, estadoContenedor, publicarImagen };
+}

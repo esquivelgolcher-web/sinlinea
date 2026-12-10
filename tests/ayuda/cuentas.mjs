@@ -47,6 +47,8 @@ export function raizConCuentas({ cuentas = [CUENTA_PRINCIPAL], global = {}, pref
     const cfgIg = JSON.parse(fs.readFileSync(rutaIg, "utf8"));
     let cambiada = false;
     if (cfgIg.instagram?.origen === "entorno") { delete cfgIg.instagram.origen; cambiada = true; }
+    // Igual con la vía de publicación: las pruebas ejercitan la Graph API salvo que una prueba fije Blotato.
+    if (cfgIg.instagram?.via !== undefined || cfgIg.blotato !== undefined) { delete cfgIg.instagram?.via; delete cfgIg.blotato; cambiada = true; }
     // Las cuentas reales secundarias pueden estar encendidas en producción; las pruebas que las copian asumen la
     // automatización apagada (la principal es la que ejercita los flujos completos). Una prueba puede encenderla después.
     if (id !== CUENTA_PRINCIPAL && fs.existsSync(path.join("cuentas", id))) {

@@ -7,7 +7,7 @@ import { crearClienteInstagram } from "./lib/instagram.mjs";
 import { crearClienteThreads } from "./lib/threads.mjs";
 import { conexionDe, SECRETOS_RED } from "./lib/conexiones.mjs";
 import { claveDia, ZONA_PANAMA } from "./lib/fechas.mjs";
-import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales } from "./lib/secretos.mjs";
+import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales, viaInstagram } from "./lib/secretos.mjs";
 import { anotarFallos } from "./lib/corrida.mjs";
 
 // Renueva un token y deja el valor nuevo en temp/nuevo-token-<NOMBRE_DEL_SECRETO>.txt (carpeta ignorada
@@ -43,6 +43,12 @@ export async function renovarCuentas({ configuracion, raiz = process.cwd(), ahor
     if (!porCuenta && origenDeSecretos(config) === "entorno") {
       resultados[config.cuenta] = { motivo: "entorno-requiere-job-por-cuenta" };
       log.warn(`Cuenta ${config.cuenta}: sus credenciales viven en el Environment cuenta-${config.cuenta}; solo se renuevan en el job por cuenta. Se omite aquí.`);
+      continue;
+    }
+    // Vía Blotato: Instagram se publica con la clave de Blotato, que no caduca como el token de Meta: nada que renovar.
+    if (viaInstagram(config) === "blotato") {
+      resultados[config.cuenta] = { motivo: "via-blotato" };
+      log.info(`Cuenta ${config.cuenta}: publica en Instagram por Blotato; no hay token de Meta que renovar.`);
       continue;
     }
     log.info(`Cuenta ${config.cuenta}: credenciales · ${describirCredenciales(config, { porCuenta })}`);
