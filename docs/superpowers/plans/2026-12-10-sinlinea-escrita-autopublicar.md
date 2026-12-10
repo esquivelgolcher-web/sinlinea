@@ -48,7 +48,7 @@
 
 ---
 
-### Tarea 1: `escrita` como plantilla conocida y el campo `foto` del post
+### Task 1: `escrita` como plantilla conocida y el campo `foto` del post
 
 **Archivos:**
 - Modificar: `src/lib/plantillas.mjs` (`PLANTILLAS`, `NOMBRES_PLANTILLA`, `elegirPlantilla`)
@@ -90,7 +90,7 @@
 
 ---
 
-### Tarea 2: Plantilla `templates/escrita.html` y su render (noticia y glosa)
+### Task 2: Plantilla `templates/escrita.html` y su render (noticia y glosa)
 
 **Archivos:**
 - Crear: `templates/escrita.html` (`<html data-version="1">`)
@@ -158,7 +158,7 @@
 
 ---
 
-### Tarea 3: `src/lib/fotos.mjs`, la foto de la nota sin IA
+### Task 3: `src/lib/fotos.mjs`, la foto de la nota sin IA
 
 **Archivos:**
 - Crear: `src/lib/fotos.mjs`
@@ -227,7 +227,7 @@
 
 ---
 
-### Tarea 4: Generar con foto (noticias y glosas)
+### Task 4: Generar con foto (noticias y glosas)
 
 **Archivos:**
 - Modificar: `src/generar.mjs`:
@@ -273,7 +273,7 @@
 
 ---
 
-### Tarea 5: Aprobación automática
+### Task 5: Aprobación automática
 
 **Archivos:**
 - Crear: `src/lib/autoaprobar.mjs`
@@ -328,7 +328,7 @@
 
 ---
 
-### Tarea 6: Freno de noticia vieja en PUBLICAR
+### Task 6: Freno de noticia vieja en PUBLICAR
 
 **Archivos:**
 - Modificar: `src/lib/estados.mjs` (nueva `vencerAutomatico`)
@@ -375,7 +375,7 @@
 
 ---
 
-### Tarea 7: Limpieza de la cola y configuración de Sin Línea
+### Task 7: Limpieza de la cola y configuración de Sin Línea
 
 **Archivos:**
 - Crear: `src/limpiar-cola.mjs`. Script de CLI: `node src/limpiar-cola.mjs --cuenta sinlinea [--aplicar]`.
@@ -415,7 +415,7 @@
 
 ---
 
-### Tarea 8: Subir y activar (necesita a Luis)
+### Task 8: Subir y activar (necesita a Luis)
 
 - [ ] **Paso 1:** Pedirle a Luis el visto bueno para subir la rama a `main`.
 - [ ] **Paso 2:** Con su sí:
