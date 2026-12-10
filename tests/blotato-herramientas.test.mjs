@@ -8,7 +8,6 @@ import { ejecutarPruebaInstagram } from "../src/probar-instagram.mjs";
 import { metricasCuentas } from "../src/metricas.mjs";
 import { renovarCuentas } from "../src/renovar-token.mjs";
 import { ejecutarVerificacion } from "../src/verificar.mjs";
-import { anotarEntornos } from "../src/cuentas-activas.mjs";
 import { cargarConfiguracion } from "../src/lib/config.mjs";
 import { crearClienteBlotato } from "../src/lib/blotato.mjs";
 import { raizConCuentas } from "./ayuda/cuentas.mjs";
@@ -51,6 +50,8 @@ test("(blotato) Probar Instagram: comprueba la clave y la cuenta con /users/me/a
   assert.equal(cx.usuario, "sinlinea.pa");
   assert.equal(cx.secretos.via, "blotato");
   assert.equal(cx.secretos.claveSecreto, "BLOTATO_API_KEY");
+  assert.equal("tokenSecreto" in cx.secretos, false, "sin nombres de secretos de Meta");
+  assert.equal("usuarioIdSecreto" in cx.secretos, false);
   assert.equal(fs.existsSync(path.join(raiz, "data/sinlinea/token-info.json")), false);
   // Usuario distinto, cuenta no conectada y clave rechazada: error, sin la clave en ninguna parte.
   for (const [respuesta, patron] of [
@@ -127,17 +128,14 @@ test("(blotato) workflows: publicar.yml expone BLOTATO_API_KEY (el secreto decla
   for (const n of ["metricas", "renovar-token"]) assert.equal(fs.readFileSync(`.github/workflows/${n}.yml`, "utf8").includes("BLOTATO"), false, `${n} no necesita la clave de Blotato`);
 });
 
-test("(GH_PAT) PUBLICAR no depende de GH_PAT: si la comprobación de metadatos del Environment no se pudo hacer, el job de la cuenta avisa y publica; si se hizo y faltan secretos, falla como antes", async () => {
-  const anotada = await anotarEntornos([{ cuenta: "x", entorno: "cuenta-x", nombres: ["IG_ACCESS_TOKEN", "IG_USER_ID"] }], { comprobar: async () => ({ ok: false, permiso: false, motivo: "falta GH_PAT" }) });
-  assert.equal(anotada[0].completo, "false");
-  assert.equal(anotada[0].comprobado, "false");
-  const sinPermisoNulo = await anotarEntornos([{ cuenta: "x", entorno: "cuenta-x", nombres: [] }], { comprobar: async () => ({ ok: false, permiso: null, motivo: "API caída" }) });
-  assert.equal(sinPermisoNulo[0].comprobado, "false");
-  const confirmado = await anotarEntornos([{ cuenta: "x", entorno: "cuenta-x", nombres: [] }], { comprobar: async () => ({ ok: false, permiso: true, motivo: "falta IG_USER_ID" }) });
-  assert.equal(confirmado[0].comprobado, "true");
+test("(blotato) workflows: la guardia del Environment de PUBLICAR sigue estricta (sin cambios por Blotato) y una cuenta por Blotato no recibe IG_ACCESS_TOKEN / IG_USER_ID en los jobs de repositorio", () => {
   const guardia = wf("publicar").jobs["publicar-entorno"].steps.find((s) => /Environment de la cuenta está completo/.test(s.name || ""));
-  assert.equal(guardia.env.COMPROBADO, "${{ matrix.comprobado }}");
-  assert.match(guardia.run, /::warning::/);
-  assert.match(guardia.run, /if \[ "\$COMPROBADO" = "true" \]/);
-  assert.match(guardia.run, /exit 1/);
+  assert.equal(guardia.env.COMPROBADO, undefined);
+  assert.doesNotMatch(guardia.run, /::warning::/);
+  assert.match(guardia.run, /if \[ "\$COMPLETO" != "true" \]; then\n\s*echo "::error::[^\n]*"\n\s*exit 1/);
+  for (const [n, job] of [["publicar", "publicar-repositorio"], ["probar-instagram", "probar-repositorio"], ["verificar", "verificar-repositorio"]]) {
+    const env = wf(n).jobs[job].env;
+    assert.equal(env.IG_ACCESS_TOKEN, "${{ matrix.via != 'blotato' && secrets[matrix.tokenSecreto] || '' }}", n);
+    assert.equal(env.IG_USER_ID, "${{ matrix.via != 'blotato' && secrets[matrix.usuarioIdSecreto] || '' }}", n);
+  }
 });

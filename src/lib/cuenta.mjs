@@ -460,7 +460,13 @@ export function estadoConexion({ conexion = null, tokenInfo = null, config = nul
     if (usuarioConfig && usuarioVerificado && usuarioVerificado !== usuarioConfig) {
       return { clave: "pendiente", texto: `Pendiente de verificación: el usuario cambió (@${usuarioVerificado} → @${usuarioConfig}); la verificación${cuando} ya no vale`, detalle: "Verifica de nuevo la identidad antes de activar la publicación.", fecha, antigua: true };
     }
-    if (c.secretos && nombres.origen === "repositorio" && (c.secretos.tokenSecreto !== nombres.tokenSecreto || c.secretos.usuarioIdSecreto !== nombres.usuarioIdSecreto)) {
+    // Vía Blotato: la verificación vale para la clave de Blotato declarada (conexion.json no lleva nombres de Meta); una
+    // verificación de la otra vía no vale.
+    const porBlotato = viaInstagram(config) === "blotato";
+    const nombresCambiaron = porBlotato
+      ? c.secretos?.via !== "blotato" || c.secretos.claveSecreto !== nombreClaveBlotato(config)
+      : c.secretos?.via === "blotato" || (nombres.origen === "repositorio" && (c.secretos.tokenSecreto !== nombres.tokenSecreto || c.secretos.usuarioIdSecreto !== nombres.usuarioIdSecreto));
+    if (c.secretos && nombresCambiaron) {
       return { clave: "pendiente", texto: `Pendiente de verificación: los nombres de los secretos cambiaron; la verificación${cuando} ya no vale`, detalle: "Verifica de nuevo la identidad con los secretos nuevos.", fecha, antigua: true };
     }
     const dias = diasDesde(fecha, ahora);
@@ -630,6 +636,7 @@ export function borradorDesdeFormulario(entrada, { cuenta, zona = ZONA_POR_DEFEC
 // --- Multicanal: conexiones por red (F1 Facebook, F2 Threads) ---------------------------------------------------------
 import { REDES_CONEXION, SECRETOS_RED, IDENTIFICADOR_RED, conexionDe, identificadorDe } from "./conexiones.mjs";
 import { NOMBRES_RED } from "./destinos.mjs";
+import { viaInstagram, nombreClaveBlotato } from "./secretos.mjs";
 
 // Cómo se nombra lo que identifica cada red en los textos del panel.
 const SUJETO_RED = Object.freeze({

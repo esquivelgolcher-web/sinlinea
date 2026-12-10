@@ -128,8 +128,11 @@ test("(fase 2) los workflows de Instagram no nombran cuentas: un job por cuenta 
     assert.equal(entorno.env.IG_ACCESS_TOKEN, "${{ secrets.IG_ACCESS_TOKEN }}");
     assert.equal(entorno.env.IG_USER_ID, "${{ secrets.IG_USER_ID }}");
     assert.ok(entorno.steps.some((st) => /Environment de la cuenta está completo/.test(st.name || "")), `${archivo}: el job de entorno falla si su Environment no está completo`);
-    assert.equal(repositorio.env.IG_ACCESS_TOKEN, "${{ secrets[matrix.tokenSecreto] }}", `${archivo}: modo actual con el nombre declarado por la cuenta`);
-    assert.equal(repositorio.env.IG_USER_ID, "${{ secrets[matrix.usuarioIdSecreto] }}");
+    // Los workflows que atienden cuentas por Blotato (instagram.via) no les pasan los secretos de Meta.
+    const sinMetaParaBlotato = ["publicar", "probar-instagram", "verificar"].includes(archivo);
+    const secreto = (x) => (sinMetaParaBlotato ? `\${{ matrix.via != 'blotato' && secrets[matrix.${x}] || '' }}` : `\${{ secrets[matrix.${x}] }}`);
+    assert.equal(repositorio.env.IG_ACCESS_TOKEN, secreto("tokenSecreto"), `${archivo}: modo actual con el nombre declarado por la cuenta`);
+    assert.equal(repositorio.env.IG_USER_ID, secreto("usuarioIdSecreto"));
     assert.equal(repositorio.environment, undefined, `${archivo}: el job de modo actual no usa entornos`);
     assert.ok(repositorio.needs.includes(`${prefijo}-entorno`) && /always\(\)/.test(repositorio.if), `${archivo}: el job de modo actual corre después del de entorno aunque este falle`);
     assert.ok(entorno.if.includes("!= '[]'") && repositorio.if.includes("!= '[]'"), `${archivo}: sin cuentas de un origen, ese job se omite`);

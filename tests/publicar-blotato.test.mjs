@@ -8,7 +8,7 @@ import { ejecutarPublicar as ejecutarPublicarReal, publicarCuentas, clienteInsta
 import { cargarConfig, cargarConfiguracion } from "../src/lib/config.mjs";
 import { leerPosts, escribirPost } from "../src/lib/posts.mjs";
 import { hashImagen } from "../src/lib/estados.mjs";
-import { aprobarDestinos, decidirIncierto, reintentarDestinos } from "../src/lib/destinos.mjs";
+import { aprobarDestinos, decidirIncierto, reintentarDestinos, reservarDestino, avanzarIntento, marcarDestinoIncierto } from "../src/lib/destinos.mjs";
 import { crearClienteBlotato } from "../src/lib/blotato.mjs";
 import { raizConCuentas } from "./ayuda/cuentas.mjs";
 
@@ -99,7 +99,10 @@ test("(blotato) PUBLICAR una imagen: identidad por /users/me/accounts, fase «en
   assert.equal(r.identidad, "ok");
   assert.equal(remotoAlEnviar.destinos.instagram.intento.fase, "enviando", "la fase enviando está en el remoto antes de crear la publicación");
   assert.deepEqual(fasesIg(pers), ["reservado:-", "enviando:-", "enviando:ps-1"]);
+  assert.equal(remotoAlEnviar.destinos.instagram.intento.via, "blotato", "el intento queda marcado como de Blotato antes del POST");
   const g = leer(raiz, p.id);
+  assert.match(g.destinos.instagram.nota.mensaje, /caption recortado a 5 hashtags.*#Cuatro #Cinco/, "el recorte queda anotado en el destino");
+  assert.equal(g.destinos.instagram.texto, TEXTO, "el caption guardado sigue siendo el aprobado");
   assert.equal(g.estado, "publicado");
   assert.equal(g.destinos.instagram.publicacion.id, "ps-1");
   assert.equal(g.destinos.instagram.publicacion.permalink, "https://www.instagram.com/p/abc/");
@@ -151,6 +154,7 @@ test("(blotato) sin confirmación a tiempo → incierto con contenedorId = postS
     assert.equal(g.destinos.instagram.estado, "incierto");
     assert.equal(g.destinos.instagram.intento.contenedorId, "ps-x", "la evidencia para reconciliar es el postSubmissionId");
     assert.equal(g.destinos.instagram.intento.fase, "enviando");
+    assert.equal(g.destinos.instagram.intento.via, "blotato");
     const f2 = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts/ps-x": estado, "POST /v2/posts": { http: 201, json: { postSubmissionId: "NO" } } });
     const r2 = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f2), persistencia: persistenciaSimulada(raiz), log: silencio });
     assert.equal(f2.envios().length, 0, `${estado.status}: nunca se reenvía`);
@@ -185,15 +189,93 @@ test("(blotato) corte de red al enviar → incierto sin id (sin evidencia): nunc
   assert.equal(f3.envios().length, 1);
 });
 
-test("(blotato) un incierto con id que el operador devuelve a pendiente: si Blotato lo da por publicado se reconcilia; si sigue «in-progress» manda la decisión del operador", async () => {
-  const p = pieza("0b06");
-  const raiz = raizCon([p]);
-  await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-y" } }, "GET /v2/posts/ps-y": { status: "in-progress" } })), persistencia: persistenciaSimulada(raiz), log: silencio });
-  escribirPost(path.join(raiz, "posts"), decidirIncierto(leer(raiz, p.id), "instagram", "pendiente", {}, iso));
-  const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts/ps-y": { status: "in-progress" }, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-z" } }, "GET /v2/posts/ps-z": { status: "published", publicUrl: "https://www.instagram.com/p/z/" } });
-  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f), persistencia: persistenciaSimulada(raiz), log: silencio });
-  assert.deepEqual(r.publicados, [p.id]);
+test("(blotato) Blotato aún lo tiene en marcha (in-progress / scheduled): ni «volver a pendiente» ni Reintentar reenvían durante 2 h desde el intento; pasadas 2 h manda la decisión del operador; published siempre es publicado", async () => {
+  const mas = (min) => new Date(ahora.getTime() + min * 60000);
+  // Prepara un destino con un envío previo a Blotato (ps-y) y la decisión del operador: pendiente tras incierto o Reintentar tras error.
+  async function preparar(sufijo, decision) {
+    const p = pieza(sufijo);
+    const raiz = raizCon([p]);
+    const final = decision === "pendiente" ? { status: "in-progress" } : { status: "failed", errorMessage: "x" };
+    await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-y" } }, "GET /v2/posts/ps-y": final })), persistencia: persistenciaSimulada(raiz), log: silencio });
+    const g = leer(raiz, p.id);
+    assert.equal(g.destinos.instagram.estado, decision === "pendiente" ? "incierto" : "error");
+    escribirPost(path.join(raiz, "posts"), decision === "pendiente" ? decidirIncierto(g, "instagram", "pendiente", {}, iso) : reintentarDestinos(g, iso));
+    return { p, raiz };
+  }
+  const correr = async (raiz, cuando, estado) => {
+    const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts/ps-y": estado, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-z" } }, "GET /v2/posts/ps-z": { status: "published", publicUrl: "https://www.instagram.com/p/z/" } });
+    const r = await ejecutarPublicar({ config: cfg, raiz, ahora: cuando, ig: blotato(f), persistencia: persistenciaSimulada(raiz), log: silencio });
+    return { r, f };
+  };
+  for (const decision of ["pendiente", "reintentar"]) {
+    for (const enCurso of ["in-progress", "scheduled"]) {
+      const { p, raiz } = await preparar("0b06", decision);
+      for (const cuando of [ahora, mas(119)]) {
+        const { r, f } = await correr(raiz, cuando, { status: enCurso });
+        assert.equal(f.envios().length, 0, `${decision}/${enCurso} a +${(cuando - ahora) / 60000} min: Blotato lo tiene en marcha, no se reenvía`);
+        assert.deepEqual(r.inciertos, [p.id]);
+        const d = leer(raiz, p.id).destinos.instagram;
+        assert.equal(d.estado, "pendiente", "la decisión del operador se conserva para cuando pasen las 2 h");
+        assert.match(d.espera.motivo, /Blotato.*(en marcha|en curso).*ps-y/);
+      }
+      const { r, f } = await correr(raiz, mas(121), { status: enCurso });
+      assert.equal(f.envios().length, 1, `${decision}/${enCurso}: pasadas 2 h manda la decisión del operador`);
+      assert.deepEqual(r.publicados, [p.id]);
+      assert.equal(leer(raiz, p.id).destinos.instagram.publicacion.id, "ps-z");
+    }
+    // published (a cualquier hora) → publicado con el id del primer envío, sin reenviar.
+    const { p, raiz } = await preparar("0b16", decision);
+    const { r, f } = await correr(raiz, ahora, { status: "published", publicUrl: "https://www.instagram.com/p/y/" });
+    assert.equal(f.envios().length, 0);
+    assert.deepEqual(r.publicados, [p.id]);
+    assert.equal(leer(raiz, p.id).destinos.instagram.publicacion.id, "ps-y");
+  }
+  // failed: la decisión del operador manda en el acto (antes de 2 h).
+  const { p, raiz } = await preparar("0b26", "pendiente");
+  const { r, f } = await correr(raiz, ahora, { status: "failed", errorMessage: "rechazado" });
   assert.equal(f.envios().length, 1);
+  assert.deepEqual(r.publicados, [p.id]);
+});
+
+test("(blotato) si no se puede subir la fase «enviando», no se envía nada y el post queda en «reservado» (no un incierto sin id); la corrida siguiente envía", async () => {
+  const p = pieza("0b08");
+  const raiz = raizCon([p]);
+  const pers = persistenciaSimulada(raiz);
+  const guardar = pers.guardar;
+  pers.guardar = async (rutas, mensaje) => (/Instagram enviando$/.test(mensaje) ? { ok: false, motivo: "push rechazado" } : guardar(rutas, mensaje));
+  const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "NO" } } });
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f), persistencia: pers, log: silencio });
+  assert.equal(f.envios().length, 0);
+  assert.equal(r.motivo, "persistencia");
+  const d = leer(raiz, p.id).destinos.instagram;
+  assert.equal(d.estado, "pendiente");
+  assert.equal(d.intento.fase, "reservado");
+  const f2 = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-8" } }, "GET /v2/posts/ps-8": { status: "published", publicUrl: "https://www.instagram.com/p/8/" } });
+  const r2 = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f2), persistencia: persistenciaSimulada(raiz), log: silencio });
+  assert.equal(f2.envios().length, 1);
+  assert.deepEqual(r2.publicados, [p.id]);
+});
+
+test("(blotato) un intento de la época de la Graph API (sin la marca via blotato) nunca se consulta en Blotato: incierto sigue incierto hasta que decida el operador; con su decisión se envía por Blotato", async () => {
+  let p = reservarDestino(pieza("0b09"), "instagram", {}, iso);
+  p = avanzarIntento(p, "instagram", { fase: "enviando", contenedorId: "17890000000000001" }, iso);
+  p = marcarDestinoIncierto(p, "instagram", { motivo: "Graph: sin confirmación" }, iso);
+  const raiz = raizCon([p]);
+  const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "NO" } } });
+  const r = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f), persistencia: persistenciaSimulada(raiz), log: silencio });
+  assert.deepEqual(f.llamadas.filter((l) => l.clave.startsWith("GET /v2/posts")), [], "el id de la Graph API no se pregunta a Blotato");
+  assert.equal(f.envios().length, 0);
+  assert.deepEqual(r.inciertos, [p.id]);
+  const d = leer(raiz, p.id).destinos.instagram;
+  assert.equal(d.estado, "incierto");
+  assert.equal(d.intento.contenedorId, "17890000000000001");
+  assert.match(d.intento.incierto.motivo, /Graph API/);
+  escribirPost(path.join(raiz, "posts"), decidirIncierto(leer(raiz, p.id), "instagram", "pendiente", {}, iso));
+  const f2 = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-9" } }, "GET /v2/posts/ps-9": { status: "published", publicUrl: "https://www.instagram.com/p/9/" } });
+  const r2 = await ejecutarPublicar({ config: cfg, raiz, ahora, ig: blotato(f2), persistencia: persistenciaSimulada(raiz), log: silencio });
+  assert.deepEqual(f2.llamadas.filter((l) => l.clave === "GET /v2/posts/17890000000000001"), []);
+  assert.equal(f2.envios().length, 1);
+  assert.deepEqual(r2.publicados, [p.id]);
 });
 
 test("(blotato) identidad: usuario distinto, cuenta no conectada o clave rechazada (401) → no se publica en Instagram y la clave no sale en ningún mensaje", async () => {

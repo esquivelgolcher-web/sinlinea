@@ -126,14 +126,50 @@ test("(blotato) error de medio: se reintenta UNA vez subiendo las imágenes por 
   assert.deepEqual(f.llamadas[1].cuerpo, { url: "https://u/1.jpg" });
   assert.deepEqual(f.llamadas[3].cuerpo.post.content.mediaUrls, ["https://database.blotato.com/1.jpg", "https://database.blotato.com/2.jpg"]);
   const g = blotatoFalso({
-    "POST /v2/posts": { http: 422, json: { message: "invalid media url" } },
+    "POST /v2/posts": { http: 422, json: { message: "Media could not be fetched from the URL" } },
     "POST /v2/media": { http: 400, json: { code: 90009, message: "unable to download" } },
   });
   await assert.rejects(cliente(g).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), (err) => !esIncierto(err) && /90009|bajar|descargar/.test(err.message));
   assert.equal(g.llamadas.filter((l) => l.clave === "POST /v2/posts").length, 1, "sin medio alojado no se reenvía");
-  const h = blotatoFalso({ "POST /v2/posts": [{ http: 422, json: { message: "media error" } }, { http: 422, json: { message: "media error again" } }], "POST /v2/media": { http: 201, json: { url: "https://database.blotato.com/x.jpg" } } });
-  await assert.rejects(cliente(h).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), /media error again/);
+  const h = blotatoFalso({ "POST /v2/posts": [{ http: 422, json: { code: 90009, message: "x" } }, { http: 422, json: { message: "failed to download media again" } }], "POST /v2/media": { http: 201, json: { url: "https://database.blotato.com/x.jpg" } } });
+  await assert.rejects(cliente(h).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), /failed to download media again/);
   assert.equal(h.llamadas.filter((l) => l.clave === "POST /v2/posts").length, 2, "solo un reintento");
+  // Solo un error de BAJAR el medio (90009 o «could not be fetched», «media» + fetch/download) lleva a /media; cualquier
+  // otro rechazo que mencione la imagen o el medio es un error y no se reintenta.
+  for (const message of ["Image aspect ratio is not supported", "invalid media url", "media type not allowed"]) {
+    const n = blotatoFalso({ "POST /v2/posts": { http: 422, json: { message } }, "POST /v2/media": { http: 201, json: { url: "https://database.blotato.com/x.jpg" } } });
+    await assert.rejects(cliente(n).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), (err) => !esIncierto(err) && err.message.includes(message));
+    assert.deepEqual(n.llamadas.map((l) => l.clave), ["POST /v2/posts"], message);
+  }
+});
+
+test("(blotato) cada llamada lleva un tiempo máximo (AbortSignal); un timeout al crear es incierto (sin id) y al consultar el estado cuenta como «desconocido» en esa consulta", async () => {
+  const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-t" } }, "GET /v2/posts/ps-t": { status: "published", publicUrl: "u" } });
+  const senales = [];
+  const espia = { impl: async (url, op = {}) => { senales.push(op.signal); return f.impl(url, op); } };
+  const c = cliente(espia, { tiempoMaximoMs: 1234 });
+  await c.perfil();
+  await c.enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" });
+  await c.esperarPublicacion("ps-t");
+  await c.estadoContenedor("ps-t");
+  await c.imagenPublica("https://u/1.jpg");
+  assert.equal(senales.length, 5);
+  assert.ok(senales.every((x) => x instanceof AbortSignal), "todas con señal de tiempo máximo");
+  const tiempo = () => { throw Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" }); };
+  const lento = blotatoFalso({ "POST /v2/posts": tiempo });
+  await assert.rejects(cliente(lento).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), (err) => esIncierto(err) && !err.contenedorId);
+  assert.equal(lento.llamadas.length, 1, "no se reintenta a ciegas");
+  const consulta = blotatoFalso({ "GET /v2/posts/ps-l": [tiempo, { status: "published", publicUrl: "https://www.instagram.com/p/l/" }] });
+  assert.deepEqual(await cliente(consulta).esperarPublicacion("ps-l"), { idMedia: "ps-l", permalink: "https://www.instagram.com/p/l/" });
+  // Con el tiempo real: una respuesta que nunca llega se corta.
+  const colgado = { impl: (url, op) => new Promise((_, rechazar) => op.signal.addEventListener("abort", () => rechazar(op.signal.reason))) };
+  await assert.rejects(cliente(colgado, { tiempoMaximoMs: 20 }).enviarPublicacion({ imageUrls: ["https://u/1.jpg"], caption: "c" }), (err) => esIncierto(err));
+});
+
+test("(blotato) notaCaption: dice si el caption se recortará a 5 hashtags (para anotarlo en el destino), sin tocar el texto aprobado", () => {
+  const c = cliente(blotatoFalso());
+  assert.equal(c.notaCaption("T #a #b"), null);
+  assert.match(c.notaCaption("T #a #b #c #d #e #f #g"), /caption recortado a 5 hashtags.*#f #g/);
 });
 
 test("(blotato) más de 5 hashtags: se quitan los sobrantes del final, se dejan los 5 primeros y se avisa en el log", async () => {
@@ -156,11 +192,15 @@ test("(blotato) reconciliar: estadoContenedor traduce published/failed/in-progre
     "GET /v2/posts/ps-p": { status: "published", publicUrl: "https://www.instagram.com/p/p/" },
     "GET /v2/posts/ps-f": { status: "failed", errorMessage: "media rejected" },
     "GET /v2/posts/ps-i": { status: "in-progress" },
+    "GET /v2/posts/ps-s": { status: "scheduled" },
+    "GET /v2/posts/ps-x": { status: "" },
   });
   const c = cliente(f);
   assert.deepEqual(await c.estadoContenedor("ps-p"), { estado: "PUBLISHED", detalle: "", permalink: "https://www.instagram.com/p/p/" });
   assert.deepEqual(await c.estadoContenedor("ps-f"), { estado: "ERROR", detalle: "media rejected" });
-  assert.equal((await c.estadoContenedor("ps-i")).estado, "DESCONOCIDO");
+  assert.equal((await c.estadoContenedor("ps-i")).estado, "EN_CURSO", "Blotato todavía lo tiene en marcha");
+  assert.equal((await c.estadoContenedor("ps-s")).estado, "EN_CURSO");
+  assert.equal((await c.estadoContenedor("ps-x")).estado, "DESCONOCIDO");
   assert.equal((await c.estadoContenedor("ps-404")).estado, "DESCONOCIDO", "no encontrado no es evidencia de nada");
   await assert.rejects(cliente(blotatoFalso({ "GET /v2/posts/ps-e": { http: 500, json: {} } })).estadoContenedor("ps-e"));
 });

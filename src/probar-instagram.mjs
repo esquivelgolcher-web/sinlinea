@@ -18,7 +18,10 @@ export function escribirConexion(raiz, config, { estado, usuario = null, detalle
   fs.mkdirSync(carpeta, { recursive: true });
   const origen = origenDeSecretos(config);
   const n = origen === "entorno" ? nombresDeSecretos(config) : nombresDeSecretos(config); // nombres que identifican el origen (no los del job)
-  const secretos = { tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId, origen, ...(origen === "entorno" ? { entorno: nombreEntorno(config.cuenta) } : {}), ...(viaInstagram(config) === "blotato" ? { via: "blotato", claveSecreto: nombreClaveBlotato(config) } : {}) };
+  // Vía Blotato: la única credencial es la clave de Blotato (sin nombres de secretos de Meta).
+  const secretos = viaInstagram(config) === "blotato"
+    ? { via: "blotato", claveSecreto: nombreClaveBlotato(config), origen }
+    : { tokenSecreto: n.token, usuarioIdSecreto: n.usuarioId, origen, ...(origen === "entorno" ? { entorno: nombreEntorno(config.cuenta) } : {}) };
   void porCuenta;
   const datos = { estado, usuario, comprobado: ahora.toISOString(), detalle: detalle ? ocultarSecretos(detalle) : null, secretos };
   fs.writeFileSync(path.join(carpeta, "conexion.json"), JSON.stringify(datos, null, 2) + "\n");

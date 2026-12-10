@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cargarConfig, validarConfig, validarCuenta, cargarCuenta, cargarConfiguracion } from "../src/lib/config.mjs";
 import { leerSecretos, secretosRequeridos, describirCredenciales, viaInstagram, nombreClaveBlotato, VIAS_INSTAGRAM } from "../src/lib/secretos.mjs";
-import { configDesdeFormulario, formularioDesdeConfig } from "../src/lib/cuenta.mjs";
+import { configDesdeFormulario, formularioDesdeConfig, estadoConexion } from "../src/lib/cuenta.mjs";
 import { cuentasActivas } from "../src/cuentas-activas.mjs";
 import { raizConCuentas } from "./ayuda/cuentas.mjs";
 
@@ -95,4 +95,18 @@ test("(blotato) cuentas-activas: la cuenta por Blotato va en la matriz de modo a
   assert.equal(sl.claveSecreto, "BLOTATO_API_KEY");
   const luis = repositorio.find((x) => x.cuenta === "luiseskivelgolcher");
   assert.deepEqual(Object.keys(luis).sort(), ["cuenta", "tokenSecreto", "usuarioIdSecreto"]);
+});
+
+test("(blotato) panel: una verificación por Blotato (conexion.json sin nombres de secretos de Meta) vale para la cuenta por Blotato; deja de valer si cambia el secreto de Blotato o la vía", () => {
+  const ahora = new Date("2026-12-10T12:00:00Z");
+  const cx = (secretos) => ({ estado: "verificada", usuario: "sinlinea.pa", comprobado: "2026-12-10T10:00:00Z", detalle: null, secretos });
+  const deBlotato = cx({ via: "blotato", claveSecreto: "BLOTATO_API_KEY", origen: "repositorio" });
+  assert.equal(estadoConexion({ conexion: deBlotato, config: blot, id: "sinlinea", ahora }).clave, "verificada");
+  const otraClave = { ...blot, blotato: { ...blot.blotato, claveSecreto: "BLOTATO_API_KEY_2" } };
+  assert.match(estadoConexion({ conexion: deBlotato, config: otraClave, id: "sinlinea", ahora }).texto, /secretos cambiaron/);
+  // Verificación de la época de la Graph API para una cuenta que ahora va por Blotato, y al revés: ya no vale.
+  const deGraph = cx({ tokenSecreto: "IG_ACCESS_TOKEN", usuarioIdSecreto: "IG_USER_ID", origen: "repositorio" });
+  assert.equal(estadoConexion({ conexion: deGraph, config: blot, id: "sinlinea", ahora }).clave, "pendiente");
+  assert.equal(estadoConexion({ conexion: deBlotato, config: graph, id: "sinlinea", ahora }).clave, "pendiente");
+  assert.equal(estadoConexion({ conexion: deGraph, config: graph, id: "sinlinea", ahora }).clave, "verificada");
 });

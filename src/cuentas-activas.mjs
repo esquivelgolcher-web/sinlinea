@@ -36,13 +36,11 @@ export function cuentasActivas(configuracion, { soloCuenta = null, soloMetricas 
 }
 
 // Anota en cada cuenta de modo Environment el resultado de la comprobación (cadenas, para la matriz de Actions).
-// `comprobado`: "true" si la API de GitHub respondió con permiso (el resultado es fiable); "false" si no se pudo comprobar
-// (sin GH_PAT, sin permiso, API caída). PUBLICAR solo falla en el primer caso; en el segundo avisa y publica.
 export async function anotarEntornos(lista, { comprobar }) {
   const salida = [];
   for (const c of lista) {
     const r = await comprobar({ entorno: c.entorno, cuenta: c.cuenta, nombres: c.nombres });
-    salida.push({ ...c, completo: r.ok ? "true" : "false", comprobado: r.permiso === true ? "true" : "false", motivo: String(r.motivo || "").replace(/\s+/g, " ").trim() });
+    salida.push({ ...c, completo: r.ok ? "true" : "false", motivo: String(r.motivo || "").replace(/\s+/g, " ").trim() });
   }
   return salida;
 }

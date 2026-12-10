@@ -6,7 +6,8 @@
 //     "instagram" } } } → 201 { postSubmissionId } (aceptado, aún no publicado). Sin scheduledTime publica ya; para una
 //     imagen de feed no se manda mediaType; varias imágenes = carrusel (máx. 10).
 //   - GET /posts/{postSubmissionId} → { status: "in-progress" | "scheduled" | "published" | "failed", publicUrl?,
-//     errorMessage? }. "in-progress" también sale si no encuentra el registro: nunca es evidencia de nada.
+//     errorMessage? }. "in-progress" también puede salir si no encuentra el registro: no prueba que se publique, pero
+//     PUBLICAR no reenvía mientras dure (como mucho 2 h desde el intento si el operador ya decidió reenviar).
 //   - POST /media { url } → { url } alojada en Blotato (90009 = no pudo bajarla).
 //   - GET /users/me/accounts?platform=instagram → { items: [{ id, platform, username }] }.
 //   - Instagram por Blotato rechaza más de 5 hashtags (422, código 30004).
@@ -22,6 +23,8 @@ export const MAX_IMAGENES_BLOTATO = 10;
 // Espera de la confirmación: 18 consultas × 10 s (3 min). Blotato pide ≥ 10 s entre consultas (límite: 60/min).
 export const CONSULTAS_ESTADO = 18;
 export const ESPERA_ESTADO_MS = 10000;
+// Tiempo máximo de cada llamada a Blotato (y del HEAD de la imagen): una respuesta que no llega no cuelga la corrida.
+export const TIEMPO_MAXIMO_MS = 30000;
 // Blotato no expone la cuota de publicación de Instagram: se devuelve un valor que no bloquea (la de Meta es 100/24 h).
 export const CUOTA_BLOTATO = Object.freeze({ usados: 0, limite: 100 });
 
@@ -49,7 +52,7 @@ export function recortarHashtags(texto, max = MAX_HASHTAGS_BLOTATO) {
 export function crearClienteBlotato({
   clave, cuentaId, usuarioEsperado = null, fetchImpl = fetch,
   esperar = (ms) => new Promise((r) => setTimeout(r, ms)), log = console,
-  consultas = CONSULTAS_ESTADO, esperaMs = ESPERA_ESTADO_MS,
+  consultas = CONSULTAS_ESTADO, esperaMs = ESPERA_ESTADO_MS, tiempoMaximoMs = TIEMPO_MAXIMO_MS,
 }) {
   const llave = String(clave ?? "").trim();
   const cuenta = String(cuentaId ?? "").trim();
@@ -73,14 +76,15 @@ export function crearClienteBlotato({
     return Object.assign(new Error(ocultar(texto)), { status, codigo, detalle: ocultar(detalle) });
   }
 
-  // `envio`: la llamada que crea la publicación. Un corte de red o un 5xx tras enviarla es ErrorIncierto (pudo crearse):
-  // nunca se repite a ciegas. Un 4xx es un rechazo claro (no se creó nada).
+  // `envio`: la llamada que crea la publicación. Un corte de red, un tiempo máximo agotado o un 5xx tras enviarla es
+  // ErrorIncierto (pudo crearse): nunca se repite a ciegas. Un 4xx es un rechazo claro (no se creó nada).
+  const senal = () => AbortSignal.timeout(tiempoMaximoMs);
   async function llamar(metodo, ruta, cuerpo = null, { envio = false } = {}) {
     const headers = { "blotato-api-key": llave, accept: "application/json" };
     if (cuerpo) headers["content-type"] = "application/json";
     let res;
     try {
-      res = await fetchImpl(`${HOST_BLOTATO}${ruta}`, { method: metodo, headers, ...(cuerpo ? { body: JSON.stringify(cuerpo) } : {}) });
+      res = await fetchImpl(`${HOST_BLOTATO}${ruta}`, { method: metodo, headers, signal: senal(), ...(cuerpo ? { body: JSON.stringify(cuerpo) } : {}) });
     } catch (err) {
       if (envio) throw new ErrorIncierto(ocultar(`sin respuesta de Blotato tras enviar la publicación (${err.message})`));
       throw new Error(ocultar(`no se pudo contactar con Blotato (${err.message})`));
@@ -110,7 +114,7 @@ export function crearClienteBlotato({
 
   async function imagenPublica(url) {
     try {
-      const res = await fetchImpl(url, { method: "HEAD" });
+      const res = await fetchImpl(url, { method: "HEAD", signal: senal() });
       return res.status === 200;
     } catch {
       return false;
@@ -125,7 +129,19 @@ export function crearClienteBlotato({
     return String(r.url);
   }
 
-  const esErrorDeMedio = (err) => Number(err?.codigo) === 90009 || /media|image|download/i.test(String(err?.detalle || ""));
+  // Solo un error de BAJAR el medio lleva al reintento por /media: código 90009 o un texto explícito («could not be
+  // fetched», o «media» junto a fetch/download). Cualquier otro rechazo que mencione la imagen es un error sin reintento.
+  const esErrorDeMedio = (err) => {
+    if (Number(err?.codigo) === 90009) return true;
+    const t = String(err?.detalle || "");
+    return /could not be fetched/i.test(t) || (/media/i.test(t) && /fetch|download/i.test(t));
+  };
+
+  // Nota para el destino cuando el caption se recortará a 5 hashtags (el texto aprobado se guarda tal cual).
+  function notaCaption(caption) {
+    const { quitados } = recortarHashtags(caption);
+    return quitados.length ? `caption recortado a ${MAX_HASHTAGS_BLOTATO} hashtags por Blotato (se quitaron ${quitados.join(" ")})` : null;
+  }
 
   // Crea (y por tanto envía) la publicación. Devuelve el postSubmissionId: el id de seguimiento que PUBLICAR guarda como
   // contenedorId. Si Blotato rechaza el medio, reintenta UNA vez con las imágenes alojadas en Blotato (POST /media).
@@ -172,7 +188,8 @@ export function crearClienteBlotato({
   }
 
   // Evidencia para reconciliar (misma forma que el cliente de Graph): published → PUBLISHED con su enlace; failed → ERROR
-  // con el errorMessage; in-progress, scheduled o no encontrado → DESCONOCIDO (no es evidencia de nada).
+  // con el errorMessage; in-progress o scheduled → EN_CURSO (Blotato aún lo tiene en marcha: no se reenvía); no
+  // encontrado o sin estado → DESCONOCIDO. Un corte de red o un tiempo máximo agotado lanza (la corrida no decide nada).
   async function estadoContenedor(id) {
     let e;
     try { e = await estadoPublicacion(id); }
@@ -182,6 +199,7 @@ export function crearClienteBlotato({
     }
     if (e.status === "published") return { estado: "PUBLISHED", detalle: "", permalink: e.publicUrl };
     if (e.status === "failed") return { estado: "ERROR", detalle: ocultar(e.errorMessage) };
+    if (e.status === "in-progress" || e.status === "scheduled") return { estado: "EN_CURSO", detalle: `Blotato informa «${e.status}»` };
     return { estado: "DESCONOCIDO", detalle: `Blotato informa «${e.status || "sin estado"}»` };
   }
 
@@ -190,5 +208,5 @@ export function crearClienteBlotato({
     return esperarPublicacion(await enviarPublicacion({ imageUrls: [imageUrl], caption }));
   }
 
-  return { envioEnUnPaso: true, via: "blotato", perfil, cuota, imagenPublica, enviarPublicacion, esperarPublicacion, estadoContenedor, publicarImagen };
+  return { envioEnUnPaso: true, via: "blotato", perfil, cuota, imagenPublica, notaCaption, enviarPublicacion, esperarPublicacion, estadoContenedor, publicarImagen };
 }

@@ -133,8 +133,9 @@ jobs:
         include: ${{ fromJSON(needs.cuentas.outputs.repositorio) }}
     env:
       CUENTA: ${{ matrix.cuenta }}
-      IG_ACCESS_TOKEN: ${{ secrets[matrix.tokenSecreto] }}
-      IG_USER_ID: ${{ secrets[matrix.usuarioIdSecreto] }}
+      # Una cuenta por Blotato no recibe secretos de Meta.
+      IG_ACCESS_TOKEN: ${{ matrix.via != 'blotato' && secrets[matrix.tokenSecreto] || '' }}
+      IG_USER_ID: ${{ matrix.via != 'blotato' && secrets[matrix.usuarioIdSecreto] || '' }}
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4

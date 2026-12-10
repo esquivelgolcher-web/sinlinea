@@ -17,6 +17,9 @@ import { esPublicable, formatoDe } from "./lib/formatos.mjs";
 import { esCarrusel, imagenesDe, LIMITES_CARRUSEL, validarCarruselPara } from "./lib/destinos.mjs";
 
 const mismaLista = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+// Campos extra del destino o de su intento que destinos.mjs no gestiona (la marca de vía, la nota del caption).
+const conCampoDestino = (post, red, campos) => ({ ...post, destinos: { ...destinosDe(post), [red]: { ...destinosDe(post)[red], ...campos } } });
+const conIntento = (post, red, campos) => conCampoDestino(post, red, { intento: { ...destinosDe(post)[red].intento, ...campos } });
 import { claveDia } from "./lib/fechas.mjs";
 import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales, viaInstagram, nombreClaveBlotato } from "./lib/secretos.mjs";
 import { todasFallaron, anotarFallos, resumirResultados } from "./lib/corrida.mjs";
@@ -63,11 +66,18 @@ function leerConfigDeDisco(raiz, config) {
 // "reservado" o "contenedor" no llegó a enviar nada. Nunca se usa el texto como evidencia.
 // `reanudarCon`: { contenedorId, hijos } con lo que se puede reutilizar sin duplicar (un carrusel guarda sus contenedores
 // hijos —o fotos sin publicar en Facebook— además del contenedor padre).
-export async function reconciliarDestino({ red, cliente, destino, intento }) {
+export async function reconciliarDestino({ red, cliente, destino, intento, ahora = new Date() }) {
   const cid = intento?.contenedorId || null;
   const hijos = Array.isArray(intento?.hijos) && intento.hijos.length ? intento.hijos : null;
   if (!intento || intento.fase === "reservado") return { resultado: "pendiente", reanudarCon: null };
-  if (red === "instagram" && cliente?.envioEnUnPaso === true) return reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid });
+  if (red === "instagram") {
+    // Cada vía consulta solo sus propios intentos (marca intento.via = "blotato"): un id de contenedor de la Graph API no
+    // se pregunta a Blotato ni un postSubmissionId a la Graph API. El de la otra vía queda en manos del operador.
+    const deBlotato = intento.via === "blotato";
+    const clienteBlotato = cliente?.envioEnUnPaso === true;
+    if (deBlotato !== clienteBlotato) return reconciliarDeOtraVia({ destino, intento, deBlotato });
+    if (clienteBlotato) return reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora });
+  }
   if (!cid && !hijos) return { resultado: "pendiente", reanudarCon: null };
   if (red === "facebook") {
     const ids = hijos || [cid];
@@ -104,14 +114,32 @@ export async function reconciliarDestino({ red, cliente, destino, intento }) {
   return { resultado: "incierto", motivo: `red ${red} sin reconciliación automática` };
 }
 
+// Intento de la otra vía (la cuenta cambió entre Graph API y Blotato): su id no se puede consultar con este cliente. Un
+// incierto sigue incierto hasta que el operador lo compruebe en Instagram y decida; con su decisión (pendiente, o un
+// intento que no llegó a enviarse) se envía por la vía actual.
+function reconciliarDeOtraVia({ destino, intento, deBlotato }) {
+  if (destino.estado === "incierto") {
+    const via = deBlotato ? "Blotato" : "la Graph API";
+    return { resultado: "incierto", motivo: `el intento anterior se hizo por ${via}${intento.contenedorId ? ` (${intento.contenedorId})` : ""} y la cuenta publica ahora por otra vía: no se puede consultar su estado; comprueba la cuenta de Instagram y decide en el panel` };
+  }
+  return { resultado: "pendiente", reanudarCon: null };
+}
+
+// Plazo durante el que un envío que Blotato aún tiene en marcha (in-progress / scheduled) bloquea un reenvío decidido por
+// el operador («volver a pendiente» o Reintentar), contado desde el inicio de ese intento.
+export const PLAZO_EN_CURSO_BLOTATO_MS = 2 * 60 * 60 * 1000;
+
 // Instagram por Blotato (cliente con envioEnUnPaso): crear la publicación ES enviarla, así que la fase «enviando» se
 // persiste antes de crearla y su id de seguimiento (postSubmissionId) queda como contenedorId en cuanto llega. Evidencia:
-//   published → publicado (con su enlace) · failed → error con el errorMessage (solo si el destino estaba incierto; si el
-//   operador lo devolvió a pendiente o lo reintentó, se envía de nuevo) · in-progress / no encontrado → sin evidencia:
-//   sigue incierto si lo estaba; si el operador decidió «volver a pendiente», manda su decisión.
+//   published → publicado (con su enlace), siempre.
+//   Destino incierto (nadie ha decidido): failed → error con el errorMessage; in-progress, scheduled o no encontrado →
+//   sigue incierto (nunca se reenvía solo).
+//   Destino pendiente por decisión del operador (volver a pendiente o Reintentar): failed → manda su decisión (se envía);
+//   in-progress / scheduled con menos de 2 h desde el intento → "en-curso" (no se reenvía: Blotato aún puede publicarlo);
+//   pasadas 2 h, o no encontrado → manda su decisión.
 // Sin id (corte de red al crearla): sin evidencia posible; un incierto sigue incierto hasta que el operador decida.
-// Resultado extra respecto a las demás redes: { resultado: "error", mensaje }.
-async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid }) {
+// Resultados extra respecto a las demás redes: { resultado: "error", mensaje } y { resultado: "en-curso", motivo }.
+async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora }) {
   const incierto = destino.estado === "incierto";
   if (!cid) {
     if (intento.fase === "enviando" && incierto) return { resultado: "incierto", motivo: "sin evidencia: se envió a Blotato y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y decide en el panel" };
@@ -119,9 +147,18 @@ async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid }) {
   }
   const e = await cliente.estadoContenedor(cid);
   if (e.estado === "PUBLISHED") return { resultado: "publicado", publicacion: { id: cid, permalink: e.permalink || "" } };
-  if (!incierto) return { resultado: "pendiente", reanudarCon: null };
-  if (e.estado === "ERROR") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${e.detalle || "sin detalle"}` };
-  return { resultado: "incierto", motivo: `Blotato aún no confirma la publicación ${cid} (${e.detalle || "sin detalle"}); se vuelve a comprobar en la próxima corrida o decide en el panel` };
+  if (incierto) {
+    if (e.estado === "ERROR") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${e.detalle || "sin detalle"}` };
+    return { resultado: "incierto", motivo: `Blotato aún no confirma la publicación ${cid} (${e.detalle || "sin detalle"}); se vuelve a comprobar en la próxima corrida o decide en el panel` };
+  }
+  if (e.estado === "EN_CURSO") {
+    const desde = Date.parse(intento.inicio || intento.actualizado || "");
+    const transcurrido = Number.isNaN(desde) ? Infinity : ahora.getTime() - desde;
+    if (transcurrido < PLAZO_EN_CURSO_BLOTATO_MS) {
+      return { resultado: "en-curso", motivo: `Blotato aún tiene en marcha el envío ${cid} (${e.detalle || "en curso"}): no se reenvía hasta 2 h después del intento (${new Date(desde + PLAZO_EN_CURSO_BLOTATO_MS).toISOString()}) salvo que se publique o falle antes` };
+    }
+  }
+  return { resultado: "pendiente", reanudarCon: null };
 }
 
 export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = new Date(), ig = null, clientes = {}, persistencia = null, leerConfigActual = null, huellaImagenDe = null, log = console, dryRun = false }) {
@@ -290,10 +327,19 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
         // Blotato: la llamada que crea la publicación ES el envío (post o carrusel en una sola llamada). La fase enviando
         // va al remoto ANTES; el id de seguimiento se sube en cuanto llega (evidencia para reconciliar) y luego se espera
         // la confirmación. Si no llega a tiempo, ErrorIncierto: el destino queda incierto con ese id, nunca se reenvía.
-        post = avanzarIntento(post, red, { fase: "enviando" }, iso);
-        await persistirIntermedio(red, "enviando");
+        const reservado = post;
+        post = conIntento(avanzarIntento(post, red, { fase: "enviando" }, iso), red, { via: "blotato" });
+        try { await persistirIntermedio(red, "enviando"); }
+        catch (err) {
+          // No se envió nada: el post vuelve a la fase «reservado» (si no, quedaría como un incierto sin id).
+          if (err.persistencia) post = reservado;
+          throw err;
+        }
         const envio = await cliente.enviarPublicacion({ imageUrls: imagenesDe(post).map((i) => i.url), caption: texto });
         post = avanzarIntento(post, red, { fase: "enviando", contenedorId: envio }, iso);
+        // Si Blotato recorta el caption a 5 hashtags, queda anotado en el destino (el texto guardado sigue siendo el aprobado).
+        const nota = typeof cliente.notaCaption === "function" ? cliente.notaCaption(texto) : null;
+        post = conCampoDestino(post, red, { nota: nota ? { mensaje: nota, fecha: iso } : null });
         // Ya se envió: si este guardado falla no se aborta (el resultado se escribe al final igualmente).
         const g = await guardarPost(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} enviado (${envio})`);
         if (!g.ok) log.warn(`${post.id}: no se pudo subir el id de seguimiento ${envio} de ${NOMBRES_RED[red]} (${g.motivo || "sin detalle"}); se sigue esperando la confirmación.`);
@@ -388,7 +434,7 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       const previo = d.estado === "incierto" ? d.intento : (d.intento || d.ultimoIntento || null);
       if (previo) {
         let r;
-        try { r = await reconciliarDestino({ red, cliente, destino: d, intento: previo }); }
+        try { r = await reconciliarDestino({ red, cliente, destino: d, intento: previo, ahora }); }
         catch (err) { estadoDestinos[red] = "incierto"; log.warn(`${post.id}: no se pudo reconciliar ${NOMBRES_RED[red]} (${ocultarSecretos(err.message)}); sigue incierto.`); continue; }
         if (r.resultado === "publicado") {
           post = marcarDestinoPublicado(post, red, r.publicacion, iso);
@@ -403,6 +449,17 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
           await guardarPost(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} error confirmado al reconciliar`);
           estadoDestinos[red] = "error";
           log.warn(`${post.id}: ${NOMBRES_RED[red]} no se publicó (${ocultarSecretos(r.mensaje)}); queda en error.`);
+          continue;
+        }
+        if (r.resultado === "en-curso") {
+          // Blotato aún puede publicar el envío anterior: el destino sigue pendiente (la decisión del operador se conserva
+          // para cuando pase el plazo) con una espera que lo explica, y no se envía nada en esta corrida.
+          if (d.espera?.motivo !== r.motivo) {
+            post = marcarEspera(post, red, { motivo: r.motivo }, iso);
+            await guardarPost(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} en espera (Blotato en curso)`);
+          }
+          estadoDestinos[red] = "incierto";
+          log.warn(`${post.id}: ${NOMBRES_RED[red]} no se reenvía (${r.motivo}).`);
           continue;
         }
         if (r.resultado === "incierto") {
