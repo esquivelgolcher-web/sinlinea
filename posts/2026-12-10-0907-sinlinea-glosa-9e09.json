@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0907-sinlinea-glosa-9e09",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "formato": "glosa",
   "glosa": {
     "versos": [
@@ -49,7 +49,11 @@
   },
   "ilustracion": null,
   "programado": "2026-12-10T17:00:00.000Z",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "f981ffd8-d23b-440c-8089-0221b7fb8c8e",
+    "permalink": "https://www.instagram.com/p/DgyU_SDoyke/",
+    "fecha": "2026-12-10T23:24:36.309Z"
+  },
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
   "actualizado": "2026-12-10T23:24:36.309Z",
@@ -57,17 +61,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "enviando",
-        "inicio": "2026-12-10T23:24:36.309Z",
-        "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": "f981ffd8-d23b-440c-8089-0221b7fb8c8e",
-        "via": "blotato"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "f981ffd8-d23b-440c-8089-0221b7fb8c8e",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DgyU_SDoyke/",
+        "fecha": "2026-12-10T23:24:36.309Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
