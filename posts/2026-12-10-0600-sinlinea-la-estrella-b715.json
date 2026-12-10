@@ -64,11 +64,15 @@
         "fase": "enviando",
         "inicio": "2026-12-10T23:24:36.309Z",
         "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": null,
+        "contenedorId": "519a23ff-7097-43a6-9269-8e04e194a682",
         "via": "blotato"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #RendiciónDeCuentas)",
+        "fecha": "2026-12-10T23:24:36.309Z"
+      }
     }
   }
 }
