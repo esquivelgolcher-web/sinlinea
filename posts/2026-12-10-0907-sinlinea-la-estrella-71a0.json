@@ -64,11 +64,15 @@
         "fase": "enviando",
         "inicio": "2026-12-10T23:24:36.309Z",
         "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": null,
+        "contenedorId": "cc748459-46f0-48de-bfb7-bd8498ad41da",
         "via": "blotato"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #LosSantos)",
+        "fecha": "2026-12-10T23:24:36.309Z"
+      }
     }
   }
 }
