@@ -93,3 +93,15 @@ test("vencerAutomatico: solo desde programado; descarta con motivo y fecha", asy
   assert.deepEqual(v.descarte, { motivo: "vencido-automatico", fecha: "2026-12-10T15:00:00.000Z" });
   assert.throws(() => vencerAutomatico(borrador, "2026-12-10T15:00:00.000Z"));
 });
+
+test("vencidoAutomatico: no descarta un post con destinos ya tocados", async () => {
+  const { vencidoAutomatico } = await import("../src/lib/autoaprobar.mjs");
+  const tarde = new Date(ahora.getTime() - 5 * 3600000).toISOString();
+  const auto = { ...borrador, estado: "programado", programado: tarde, aprobacion: { modo: "automatico", fecha: tarde } };
+  const pend = { estado: "pendiente", intento: null };
+  assert.equal(vencidoAutomatico(auto, ahora), true);
+  assert.equal(vencidoAutomatico({ ...auto, destinos: { instagram: pend, facebook: pend } }, ahora), true);
+  assert.equal(vencidoAutomatico({ ...auto, destinos: { instagram: { estado: "publicado" }, facebook: pend } }, ahora), false);
+  assert.equal(vencidoAutomatico({ ...auto, destinos: { instagram: { estado: "incierto", intento: { fase: "enviando" } } } }, ahora), false);
+  assert.equal(vencidoAutomatico({ ...auto, destinos: { instagram: { estado: "pendiente", intento: { fase: "reservado" } } } }, ahora), false);
+});

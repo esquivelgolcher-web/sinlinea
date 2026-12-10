@@ -32,7 +32,10 @@ export function programarAutomatico(post, { config, ocupadas = [], ahora }) {
 export const HORAS_FRENO_AUTOMATICO = 3;
 
 // Solo los aprobados por la máquina y aún en cola; lo aprobado a mano conserva su comportamiento (sale tarde si hace falta).
+// Nunca descarta un post con algún destino ya tocado (publicado, incierto, con intento): perdería la evidencia para
+// reconciliar o dejaría un descartado junto a un destino publicado.
 export function vencidoAutomatico(post, ahora, horas = HORAS_FRENO_AUTOMATICO) {
-  return post?.aprobacion?.modo === "automatico" && post.estado === "programado"
+  const tocado = Object.values(post?.destinos || {}).some((d) => d && (d.estado !== "pendiente" || (d.intento ?? null) !== null));
+  return !tocado && post?.aprobacion?.modo === "automatico" && post.estado === "programado"
     && ahora.getTime() - Date.parse(post.programado) > horas * 3600000;
 }

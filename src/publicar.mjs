@@ -127,6 +127,8 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   for (const p of programados.filter((x) => vencidoAutomatico(x, ahora))) {
     const horas = ((ahora.getTime() - Date.parse(p.programado)) / 3600000).toFixed(1);
     log.info(`${p.id}: ${horas} h de retraso sobre su hora; se descarta (vencido-automatico).${dryRun ? " [dry-run: no se escribe]" : ""}`);
+    // Solo se escribe en disco: lo commitea el último paso `if: always()` «Guardar cambios» del workflow (git add posts).
+    // Si un descartarLocal posterior lo pierde, la siguiente corrida lo vuelve a descartar (idempotente).
     if (!dryRun) escribirPost(dir, vencerAutomatico(p, iso));
     resumen.descartados = [...(resumen.descartados || []), p.id];
   }

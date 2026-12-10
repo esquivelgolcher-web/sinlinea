@@ -275,3 +275,22 @@ test("freno: en dry-run no escribe el descarte pero no publica el vencido", asyn
   assert.equal(leerPosts(path.join(raiz, "posts"))[0].estado, "programado");
   assert.equal(ig.llamadas.some((l) => l[0] === "publicar"), false);
 });
+
+test("freno: no descarta un automático con un destino publicado ni con uno incierto", async () => {
+  const d = await import("../src/lib/destinos.mjs");
+  const f = "2026-09-07T17:00:00.000Z";
+  const nuevo = () => d.destinoNuevo("t", { hashPiezaAprobada: "h", imagenHash: null, fecha: f });
+  const a = automatico({ ...base, id: idN(1) }, 5);
+  const pub = d.marcarDestinoPublicado({ ...a, destinos: { instagram: nuevo(), facebook: nuevo() } }, "instagram", { id: "m1" }, f);
+  const b = automatico({ ...base, id: idN(2) }, 5);
+  let inc = d.reservarDestino({ ...b, destinos: { instagram: nuevo() } }, "instagram", {}, f);
+  inc = d.avanzarIntento(inc, "instagram", { fase: "enviando", contenedorId: "c1" }, f);
+  inc = d.marcarDestinoIncierto(inc, "instagram", { motivo: "x" }, f);
+  assert.equal(pub.estado, "programado");
+  const raiz = raizCon([pub, inc]);
+  await ejecutarPublicar({ config: cfg, raiz, ahora, ig: igFalso(), log });
+  const porId = Object.fromEntries(leerPosts(path.join(raiz, "posts")).map((p) => [p.id, p]));
+  assert.notEqual(porId[pub.id].estado, "descartado");
+  assert.notEqual(porId[inc.id].estado, "descartado");
+  assert.equal(porId[inc.id].destinos.instagram.intento.contenedorId, "c1");
+});
