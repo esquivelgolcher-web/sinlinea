@@ -23,7 +23,7 @@ import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 import { obtenerFotoDeNota, conCreditoFoto } from "./lib/fotos.mjs";
-import { aprobacionAutomaticaActiva, programable, programarAutomatico } from "./lib/autoaprobar.mjs";
+import { aprobacionAutomaticaActiva, programable, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS } from "./lib/autoaprobar.mjs";
 import { franjasOcupadas } from "./lib/franjas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
 
@@ -81,6 +81,16 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
     log.info(`Cuenta ${cuenta}: ${pendientes} borrador(es) sin revisar (tope ${config.generar.maxBorradoresPendientes}); no se llama a Claude hasta que se revisen.`);
     return { creados: [], motivo: "pendientes" };
   }
+  // Noticia fresca: con la aprobación automática se escribe cerca de su hora. Como mucho una pieza por franja libre de
+  // las próximas VENTANA_GENERACION_HORAS horas; sin ninguna, no se llama a Claude ni se marcan noticias como vistas.
+  let libres = null;
+  if (autoaprobar) {
+    libres = franjasLibresProximas({ config, ocupadas: franjasOcupadas(posts), ahora });
+    if (!libres.length) {
+      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${VENTANA_GENERACION_HORAS} h; no se genera (la noticia se escribe cerca de su hora).`);
+      return { creados: [], motivo: "sin-franjas-proximas" };
+    }
+  }
 
   const urlsEnPosts = new Set(posts.map((p) => p.fuente.url));
   const candidatos = await recolectar(config, {
@@ -96,7 +106,7 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
     .filter((p) => p.estado !== "descartado" && new Date(p.creado).getTime() >= limite)
     .map((p) => p.titular);
   const editorialMd = fs.readFileSync(rutaEditorial, "utf8");
-  const max = Math.min(config.generar.maxPorCorrida, cupo);
+  const max = Math.min(config.generar.maxPorCorrida, cupo, libres ? libres.length : Infinity);
 
   let seleccion, uso;
   if (config.perfil) {
@@ -315,6 +325,12 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
     if (cupo <= 0) {
       log.info(`Cuenta ${cuenta}: cupo diario de glosas agotado (${g.porDia || 1}).`);
       return { creadas: [], motivo: "cupo-glosas" };
+    }
+    // Con la aprobación automática, la glosa solo se escribe si le queda una franja cercana tras las noticias (ventana
+    // de generación, src/lib/autoaprobar.mjs).
+    if (aprobacionAutomaticaActiva(config) && !franjasLibresProximas({ config, ocupadas: [...franjasOcupadas(posts), ...ocupadas], ahora }).length) {
+      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${VENTANA_GENERACION_HORAS} h; no se escribe la glosa.`);
+      return { creadas: [], motivo: "sin-franjas-proximas" };
     }
     const desde = ahora.getTime() - (g.horasVentana || 48) * 3600000;
     const glosadas = noticiasGlosadas(posts);

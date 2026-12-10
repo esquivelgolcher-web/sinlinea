@@ -285,3 +285,22 @@ test("(autoaprobar) automatico.aprobar es un booleano opcional: «si» no vale y
   const { automatico: _omitido, ...sinAutomatico } = c;
   assert.equal(configDeCuenta(g, sinAutomatico, "sinlinea").automatico.aprobar, undefined, "por defecto no se aprueba solo");
 });
+
+// La configuración real de Sin Línea (producción): plantilla escrita con foto de la nota, sin IA, glosas G1 y
+// aprobación automática con la publicación todavía apagada. Cambiarla es una decisión del operador, no un efecto lateral.
+test("cuentas/sinlinea/config.json: los valores reales de Sin Línea", () => {
+  const crudo = JSON.parse(fs.readFileSync("cuentas/sinlinea/config.json", "utf8"));
+  const sl = cargarConfiguracion().cuentas.find((c) => c.cuenta === "sinlinea");
+  assert.ok(sl, "la cuenta carga y valida");
+  for (const c of [crudo, sl]) {
+    assert.deepEqual(c.marca.plantillas, ["escrita"]);
+    assert.equal(c.ilustraciones.activo, false);
+    assert.equal(c.automatico.aprobar, true);
+    assert.equal(c.automatico.publicar, false);
+    assert.equal(c.glosas.activo, true);
+    assert.equal(c.glosas.porDia, 2);
+    assert.equal(c.glosas.diseno, "escrita");
+    assert.equal(c.glosas.personaje.cargo, "comentarista del Palacio");
+    assert.equal(c.generar.maxHorasAntiguedad, 12);
+  }
+});

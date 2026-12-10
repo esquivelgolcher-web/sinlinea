@@ -35,7 +35,8 @@ export function raizConCuentas({ cuentas = [CUENTA_PRINCIPAL], global = {}, pref
       // Y con el comportamiento clásico de las demás cuentas (fotos y gráficos de IA, glosa de la garza, aprobación manual):
       // la plantilla «escrita» de Sin Línea tiene sus propias pruebas con la configuración real.
       cfg.marca = { ...cfg.marca, plantillas: ["foto", "dato", "titular"] };
-      cfg.generar = { ...cfg.generar, maxBorradoresPorDia: 12 };
+      // Las fixtures traen notas de hasta ~2 días: antigüedad máxima clásica (la real de Sin Línea es 12 h).
+      cfg.generar = { ...cfg.generar, maxBorradoresPorDia: 12, maxHorasAntiguedad: 48 };
       delete cfg.ilustraciones.activo;
       if (cfg.glosas) { delete cfg.glosas.diseno; cfg.glosas = { ...cfg.glosas, activo: false, porDia: 1, personaje: { nombre: "La Garza María", cargo: "Comentarista del Palacio" } }; }
       fs.writeFileSync(rutaCfg, JSON.stringify(cfg, null, 2) + "\n");

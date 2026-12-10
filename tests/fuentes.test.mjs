@@ -9,7 +9,9 @@ const ahora = new Date("2026-09-07T20:00:00Z");
 const xml = fs.readFileSync("tests/fixtures/laprensa.xml", "utf8");
 const portadaHtml = fs.readFileSync("tests/fixtures/laestrella-portada.html", "utf8");
 const articuloHtml = fs.readFileSync("tests/fixtures/laestrella-articulo.html", "utf8");
-const cfg = cargarConfig("config.json");
+// Las fixtures traen notas de hasta ~2 días: la antigüedad máxima se fija aquí (la real de Sin Línea es más corta).
+const real = cargarConfig("config.json");
+const cfg = { ...real, generar: { ...real.generar, maxHorasAntiguedad: 48 } };
 
 test("candidatosDesdeRss excluye secciones y convierte content:encoded en texto", () => {
   const c = candidatosDesdeRss(parseFeed(xml), cfg.fuentes[0], { ahora, maxHoras: 48 });

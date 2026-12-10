@@ -276,20 +276,22 @@ function configAuto(raiz, automatico = { generar: true, publicar: true, aprobar:
 test("(autoaprobar) con la aprobación activa, dos posts de la corrida quedan programados en franjas distintas", async () => {
   const raiz = raizTemporal();
   const config = configAuto(raiz);
-  const r = await ejecutarGenerar({ config, raiz, ahora: ahora10, fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  const ahora0640 = new Date("2026-09-07T11:40:00.000Z"); // 06:40 en Panamá: cerca están las de 07:00 y 09:30
+  const r = await ejecutarGenerar({ config, raiz, ahora: ahora0640, fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
   assert.equal(r.creados.length, 2);
   const posts = leerPosts(path.join(raiz, "posts"));
-  assert.ok(posts.every((p) => p.estado === "programado" && p.aprobacion?.modo === "automatico" && p.aprobacion.fecha === ahora10.toISOString()));
-  assert.deepEqual(posts.map((p) => p.programado).sort(), ["2026-09-07T12:00:00-05:00", "2026-09-07T14:30:00-05:00"], "12:00 y 14:30 de Panamá");
+  assert.ok(posts.every((p) => p.estado === "programado" && p.aprobacion?.modo === "automatico" && p.aprobacion.fecha === ahora0640.toISOString()));
+  assert.deepEqual(posts.map((p) => p.programado).sort(), ["2026-09-07T07:00:00-05:00", "2026-09-07T09:30:00-05:00"], "07:00 y 09:30 de Panamá");
 });
 
 test("(autoaprobar) las franjas ya programadas de la cuenta cuentan como ocupadas", async () => {
   const raiz = raizTemporal();
   const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
-  const ya = { ...base, id: `${base.id.slice(0, -4)}0abc`, cuenta: "sinlinea", estado: "programado", programado: "2026-09-07T17:00:00.000Z", fuente: { ...base.fuente, url: "https://www.prensa.com/otra/" }, creado: "2026-09-06T15:00:00.000Z" };
+  const ya = { ...base, id: `${base.id.slice(0, -4)}0abc`, cuenta: "sinlinea", estado: "programado", programado: "2026-09-07T12:00:00.000Z", fuente: { ...base.fuente, url: "https://www.prensa.com/otra/" }, creado: "2026-09-06T15:00:00.000Z" };
   escribirPost(path.join(raiz, "posts"), ya);
-  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: ahora10, fetchText, client: clientFalso([0]), render: renderEn10, log });
-  assert.equal(r.creados[0].programado, "2026-09-07T14:30:00-05:00");
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: new Date("2026-09-07T11:40:00.000Z"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  assert.equal(r.creados.length, 1, "solo queda una franja cercana libre");
+  assert.equal(r.creados[0].programado, "2026-09-07T09:30:00-05:00", "la de 07:00 ya está programada");
 });
 
 test("(autoaprobar) si el render falla el post queda en error y no se programa", async () => {
@@ -310,12 +312,13 @@ test("(autoaprobar) con aprobar pero sin publicar (o sin aprobar) los posts qued
   }
 });
 
-test("(autoaprobar) sin franja libre en 14 días se avisa y el post queda en borrador", async () => {
+test("(autoaprobar) sin ninguna franja libre no se genera nada y se avisa", async () => {
   const raiz = raizTemporal();
   const avisos = [];
   const config = { ...configAuto(raiz), franjas: [] };
-  const r = await ejecutarGenerar({ config, raiz, ahora: ahora10, fetchText, client: clientFalso([0]), render: renderEn10, log: { ...log, warn: (m) => avisos.push(m) } });
-  assert.equal(r.creados[0].estado, "borrador");
+  const r = await ejecutarGenerar({ config, raiz, ahora: ahora10, fetchText, client: clientFalso([0]), render: renderEn10, log: { ...log, info: (m) => avisos.push(m) } });
+  assert.equal(r.motivo, "sin-franjas-proximas");
+  assert.deepEqual(r.creados, []);
   assert.ok(avisos.some((m) => /franja/i.test(m)), avisos.join("\n"));
 });
 
@@ -342,7 +345,8 @@ test("(autoaprobar) generarCuentas: la glosa de la misma corrida se programa en 
   const raiz = raizTemporal();
   const ruta = path.join(raiz, "cuentas/sinlinea/config.json");
   const c = JSON.parse(fs.readFileSync(ruta, "utf8"));
-  fs.writeFileSync(ruta, JSON.stringify({ ...c, automatico: { generar: true, publicar: true, aprobar: true }, frases: { ...(c.frases || {}), activo: false }, glosas: { ...(c.glosas || {}), activo: true, porDia: 1 } }, null, 2));
+  // Tres franjas dentro de la ventana de 3 horas desde las 10:00 (y una fuera).
+  fs.writeFileSync(ruta, JSON.stringify({ ...c, franjas: ["11:00", "12:00", "12:30", "17:00"], automatico: { generar: true, publicar: true, aprobar: true }, frases: { ...(c.frases || {}), activo: false }, glosas: { ...(c.glosas || {}), activo: true, porDia: 1 } }, null, 2));
   const configuracion = cargarConfiguracion(raiz);
   const versos = ["Trece ministerios andan", "en camioneta alquilada;", "el pueblo a pie, sin más nada,", "pagando lo que ellos mandan."];
   const r = await generarCuentas({
@@ -354,6 +358,82 @@ test("(autoaprobar) generarCuentas: la glosa de la misma corrida se programa en 
   const posts = leerPosts(path.join(raiz, "posts"));
   const horas = posts.map((p) => p.programado).sort();
   assert.ok(posts.every((p) => p.estado === "programado" && p.aprobacion?.modo === "automatico"));
-  assert.deepEqual(horas, ["2026-09-07T12:00:00-05:00", "2026-09-07T14:30:00-05:00", "2026-09-07T17:00:00-05:00"], "12:00, 14:30 y 17:00: ninguna choca");
-  assert.equal(posts.find((p) => p.formato === "glosa").programado, "2026-09-07T17:00:00-05:00");
+  assert.deepEqual(horas, ["2026-09-07T11:00:00-05:00", "2026-09-07T12:00:00-05:00", "2026-09-07T12:30:00-05:00"], "11:00, 12:00 y 12:30: ninguna choca");
+  assert.equal(posts.find((p) => p.formato === "glosa").programado, "2026-09-07T12:30:00-05:00");
+});
+
+// Ventana de generación (src/lib/autoaprobar.mjs): con la aprobación automática, cada corrida crea como mucho una pieza
+// (noticia o glosa) por franja libre que empiece en las próximas 3 horas. Franjas de Sin Línea: 07:00 09:30 12:00 14:30
+// 17:00 19:30; la corrida cada 3 horas cae a las :20 de Panamá.
+const enPanama = (hhmm, dia = "2026-09-07") => new Date(`${dia}T${hhmm}:00-05:00`);
+const clienteQueNoSeLlama = { messages: { parse: async () => { throw new Error("no se debía llamar a Claude"); } } };
+const versosGlosa = ["Trece ministerios andan", "en camioneta alquilada;", "el pueblo a pie, sin más nada,", "pagando lo que ellos mandan."];
+
+test("(ventana) a las 04:20 de Panamá solo la franja de 07:00 está cerca: como mucho una pieza", async () => {
+  const raiz = raizTemporal();
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("04:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  assert.equal(r.creados.length, 1);
+  assert.equal(r.creados[0].programado, "2026-09-07T07:00:00-05:00");
+});
+
+test("(ventana) a las 16:20 solo la de 17:00 (la de 19:30 queda a más de 3 horas): una pieza", async () => {
+  const raiz = raizTemporal();
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("16:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  assert.equal(r.creados.length, 1);
+  assert.equal(r.creados[0].programado, "2026-09-07T17:00:00-05:00");
+});
+
+test("(ventana) a las 22:20 ninguna franja está cerca: no se llama a Claude, no se marca nada como visto y se avisa", async () => {
+  const raiz = raizTemporal();
+  const avisos = [];
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("22:20"), fetchText, client: clienteQueNoSeLlama, render: renderEn10, log: { ...log, info: (m) => avisos.push(m) } });
+  assert.equal(r.motivo, "sin-franjas-proximas");
+  assert.deepEqual(r.creados, []);
+  assert.deepEqual(leerPosts(path.join(raiz, "posts")), []);
+  assert.deepEqual(cargarVistas(path.join(raiz, "data/sinlinea/seen.json")).urls, {}, "las noticias siguen disponibles para la corrida de su hora");
+  assert.ok(avisos.some((m) => /franja/i.test(m)), avisos.join("\n"));
+});
+
+test("(ventana) una franja ya programada no cuenta: a las 04:20 con la de 07:00 ocupada no se genera", async () => {
+  const raiz = raizTemporal();
+  const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
+  escribirPost(path.join(raiz, "posts"), { ...base, id: `${base.id.slice(0, -4)}0abc`, cuenta: "sinlinea", estado: "programado", programado: "2026-09-07T12:00:00.000Z", fuente: { ...base.fuente, url: "https://www.prensa.com/otra/" }, creado: "2026-09-06T15:00:00.000Z" });
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("04:20"), fetchText, client: clienteQueNoSeLlama, render: renderEn10, log });
+  assert.equal(r.motivo, "sin-franjas-proximas");
+});
+
+test("(ventana) una cuenta sin aprobación automática genera como siempre, a cualquier hora", async () => {
+  const raiz = raizTemporal();
+  const r = await ejecutarGenerar({ config: configAuto(raiz, { generar: true, publicar: true }), raiz, ahora: enPanama("22:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  assert.equal(r.creados.length, 2);
+  assert.ok(r.creados.every((p) => p.estado === "borrador"));
+});
+
+function raizAutoConGlosas() {
+  const raiz = raizTemporal();
+  const ruta = path.join(raiz, "cuentas/sinlinea/config.json");
+  const c = JSON.parse(fs.readFileSync(ruta, "utf8"));
+  fs.writeFileSync(ruta, JSON.stringify({ ...c, automatico: { generar: true, publicar: true, aprobar: true }, frases: { ...(c.frases || {}), activo: false }, glosas: { ...(c.glosas || {}), activo: true, porDia: 2 } }, null, 2));
+  return raiz;
+}
+
+test("(ventana) la glosa solo se escribe si queda una franja cercana libre tras las noticias de la corrida", async () => {
+  // 06:40: cerca están las de 07:00 y 09:30. Dos noticias las ocupan: no hay glosa (ni llamada para escribirla).
+  const llena = raizAutoConGlosas();
+  let pedida = false;
+  const r1 = await generarCuentas({
+    configuracion: cargarConfiguracion(llena), raiz: llena, ahora: enPanama("06:40"), fetchText, client: clientFalso([0, 1]), render: renderEn10, renderGlosa: renderEn10, log,
+    escribirGlosaDe: () => async () => { pedida = true; return { indice: 0, versos: versosGlosa, porQue: "x" }; },
+  });
+  assert.equal(r1.resultados.sinlinea.creados.length, 2);
+  assert.equal(r1.resultados.sinlinea.glosas.motivo, "sin-franjas-proximas");
+  assert.equal(pedida, false);
+  // Una sola noticia: la glosa toma la franja que queda (09:30).
+  const libre = raizAutoConGlosas();
+  const r2 = await generarCuentas({
+    configuracion: cargarConfiguracion(libre), raiz: libre, ahora: enPanama("06:40"), fetchText, client: clientFalso([0]), render: renderEn10, renderGlosa: renderEn10, log,
+    escribirGlosaDe: () => async () => ({ indice: 0, versos: versosGlosa, porQue: "x" }),
+  });
+  assert.equal(r2.resultados.sinlinea.creados[0].programado, "2026-09-07T07:00:00-05:00");
+  assert.equal(r2.resultados.sinlinea.glosas.creadas[0].programado, "2026-09-07T09:30:00-05:00");
 });

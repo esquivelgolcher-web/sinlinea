@@ -41,7 +41,7 @@
     "maxBorradoresPorDia": 6,
     "candidatosMax": 20,
     "diasSinRepetir": 3,
-    "maxHorasAntiguedad": 48,
+    "maxHorasAntiguedad": 12,
     "maxBorradoresPendientes": 6,
     "ventanaPendientesHoras": 48
   },

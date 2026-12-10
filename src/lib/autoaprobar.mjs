@@ -28,6 +28,30 @@ export function programarAutomatico(post, { config, ocupadas = [], ahora }) {
   return { ...aprobar(post, hora, ahoraIso), aprobacion: { modo: "automatico", fecha: ahoraIso } };
 }
 
+// Ventana de generación (noticia fresca): con la aprobación automática, cada corrida crea como mucho tantas piezas
+// (noticias y glosa juntas) como franjas libres empiecen en las próximas VENTANA_GENERACION_HORAS horas, con el mismo
+// margen con que se programa (siguienteFranjaLibre). Así no se escribe por la madrugada lo que sale por la tarde.
+export const VENTANA_GENERACION_HORAS = 3;
+
+// Las franjas libres (en orden) que empiezan dentro de las próximas `horas` horas desde `ahora`. `ocupadas` no se toca.
+export function franjasLibresProximas({ config, ocupadas = [], ahora, horas = VENTANA_GENERACION_HORAS }) {
+  const limite = ahora.getTime() + horas * 3600000;
+  const tomadas = [...ocupadas];
+  const libres = [];
+  for (;;) {
+    let hora;
+    try {
+      hora = siguienteFranjaLibre({ franjas: config.franjas || [], ocupadas: tomadas, ahora, zonaHoraria: config.zonaHoraria });
+    } catch {
+      break; // sin franjas en los próximos días
+    }
+    if (Date.parse(hora) > limite) break;
+    libres.push(hora);
+    tomadas.push(hora);
+  }
+  return libres;
+}
+
 // Freno de noticia vieja: horas de retraso tras la hora programada a partir de las cuales un automático ya no se publica.
 export const HORAS_FRENO_AUTOMATICO = 3;
 

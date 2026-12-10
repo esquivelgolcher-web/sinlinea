@@ -229,12 +229,13 @@ test("(glosas) la glosa hereda la foto de la noticia que comenta", async () => {
 test("(glosas) con la aprobación automática la glosa se programa en una franja libre: ni la de una noticia ya programada ni las ocupadas en la misma corrida", async () => {
   const programada = noticia(1, { estado: "programado", programado: "2026-09-25T17:00:00.000Z" }); // 12:00 Panamá
   const { raiz, config, dir } = raizTemporal({ activo: true, porDia: 1 }, [programada]);
-  const auto = { ...config, franjas: ["07:00", "09:30", "12:00", "14:30", "17:00", "19:30"], automatico: { generar: true, publicar: true, aprobar: true } };
-  const r = await ejecutarGenerarGlosas({ config: auto, raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log, ocupadas: ["2026-09-25T19:30:00.000Z"] });
+  // A las 11:00 de Panamá, dentro de la ventana de 3 horas: 12:00, 13:00 y 13:30 (14:30 queda fuera).
+  const auto = { ...config, franjas: ["07:00", "12:00", "13:00", "13:30", "14:30"], automatico: { generar: true, publicar: true, aprobar: true } };
+  const r = await ejecutarGenerarGlosas({ config: auto, raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log, ocupadas: ["2026-09-25T18:00:00.000Z"] });
   const g = leerPosts(dir).find((p) => p.formato === "glosa");
   assert.equal(r.creadas[0].estado, "programado");
   assert.equal(g.estado, "programado");
-  assert.equal(g.programado, "2026-09-25T17:00:00-05:00", "17:00 de Panamá: 12:00 la tiene la noticia y 14:30 otra pieza de la corrida");
+  assert.equal(g.programado, "2026-09-25T13:30:00-05:00", "13:30 de Panamá: 12:00 la tiene la noticia y 13:00 otra pieza de la corrida");
   assert.deepEqual(g.aprobacion, { modo: "automatico", fecha: ahora.toISOString() });
 });
 
@@ -255,4 +256,17 @@ test("(glosas) si la glosa lleva la foto de la noticia, su caption lleva el cré
   const sin = raizTemporal({ activo: true, porDia: 1 }, [noticia(2)]);
   const r2 = await ejecutarGenerarGlosas({ config: sin.config, raiz: sin.raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log });
   assert.ok(!r2.creadas[0].caption.includes("Foto:"));
+});
+
+test("(glosas) con la aprobación automática y ninguna franja libre en las próximas 3 horas, no se llama a Claude", async () => {
+  const { raiz, config } = raizTemporal({ activo: true, porDia: 1 });
+  const auto = { ...config, franjas: ["07:00", "12:00", "17:00"], automatico: { generar: true, publicar: true, aprobar: true } };
+  const escritor = escritorDe([{ indice: 0, versos, porQue: "x" }]);
+  // 11:00 de Panamá: la de 12:00 la ocupó una noticia de la misma corrida y la de 17:00 queda a 6 horas.
+  const r = await ejecutarGenerarGlosas({ config: auto, raiz, ahora, escribirGlosa: escritor.escribir, renderGlosa, log, ocupadas: ["2026-09-25T17:00:00.000Z"] });
+  assert.equal(r.motivo, "sin-franjas-proximas");
+  assert.equal(escritor.llamadas.length, 0);
+  // Sin la aprobación automática, la misma hora no importa: la glosa sale en borrador.
+  const manual = await ejecutarGenerarGlosas({ config: { ...auto, automatico: { generar: true, publicar: false, aprobar: true } }, raiz, ahora, escribirGlosa: escritor.escribir, renderGlosa, log, ocupadas: ["2026-09-25T17:00:00.000Z"] });
+  assert.equal(manual.creadas[0].estado, "borrador");
 });
