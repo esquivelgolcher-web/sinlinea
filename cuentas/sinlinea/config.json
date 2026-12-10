@@ -3,8 +3,8 @@
   "idioma": "es-PA",
   "automatico": {
     "generar": true,
-    "publicar": false,
-    "aprobar": true
+    "publicar": true,
+    "aprobar": false
   },
   "marca": {
     "nombre": "Sin Línea",

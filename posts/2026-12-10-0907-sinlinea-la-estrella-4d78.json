@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0907-sinlinea-la-estrella-4d78",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "programado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/minsa-confirma-acceso-no-autorizado-a-datos-de-vigilancia-epidemiologica-y-vacunacion-PP27934847",
@@ -39,11 +39,11 @@
     "generada": null,
     "error": null
   },
-  "programado": null,
+  "programado": "2026-12-10T15:02:56.963Z",
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
-  "actualizado": "2026-12-10T14:07:35.247Z",
+  "actualizado": "2026-12-10T15:02:56.963Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-10-0907-sinlinea-la-estrella-4d78.jpg",
