@@ -265,3 +265,12 @@ test("(maestro) estadoConexion: «API access blocked» (code 200) es un bloqueo 
   const otro = estadoConexion({ conexion: { estado: "error", detalle: "code 190", comprobado: "2026-09-08T19:35:00Z" }, config: cfgX, ahora });
   assert.match(otro.detalle, /corrige el secreto/i, "los demás errores conservan la guía del secreto");
 });
+
+test("(autoaprobar) configDesdeFormulario conserva automatico.aprobar aunque el formulario solo mande generar y publicar", () => {
+  const base = { ...configDesdeFormulario(datos), automatico: { generar: true, publicar: true, aprobar: true } };
+  assert.deepEqual(configDesdeFormulario({ ...datos, generar: true, publicar: true }, base).automatico, { generar: true, publicar: true, aprobar: true });
+  assert.deepEqual(configDesdeFormulario({ ...datos, generar: true, publicar: false }, base).automatico, { generar: true, publicar: false, aprobar: true });
+  assert.deepEqual(configDesdeFormulario(datos, base).automatico, base.automatico, "sin casillas se conserva entero");
+  const sin = { ...configDesdeFormulario(datos), automatico: { generar: true, publicar: true } };
+  assert.equal("aprobar" in configDesdeFormulario({ ...datos, generar: true, publicar: true }, sin).automatico, false, "no se inventa la clave");
+});

@@ -155,7 +155,9 @@ function validarMarca(marca, archivo) {
 function validarAutomatico(a, archivo) {
   if (a === undefined) return;
   exigir(a && typeof a === "object", "automatico debe ser un objeto", archivo);
-  for (const k of [...Object.keys(AUTOMATICO_POR_DEFECTO), "pausa"]) {
+  // aprobar: aprobación automática (src/lib/autoaprobar.mjs); no está en los valores por defecto, así que sin la clave
+  // sigue apagada.
+  for (const k of [...Object.keys(AUTOMATICO_POR_DEFECTO), "pausa", "aprobar"]) {
     if (a[k] !== undefined) exigir(typeof a[k] === "boolean", `automatico.${k} debe ser true o false`, archivo);
   }
 }

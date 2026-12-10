@@ -275,3 +275,13 @@ test("(escrita) glosas.diseno es opcional (garza por defecto), admite garza o es
   const efectiva = configDeCuenta(cargarGlobal("config.json"), { ...cargarCuenta(".", "sinlinea"), glosas: { activo: true, diseno: "escrita" } }, "sinlinea");
   assert.equal(efectiva.glosas.diseno, "escrita");
 });
+
+test("(autoaprobar) automatico.aprobar es un booleano opcional: «si» no vale y true sí; sin la clave sigue apagada", () => {
+  const g = cargarGlobal("config.json");
+  const c = cargarCuenta(".", "sinlinea");
+  assert.throws(() => validarCuenta({ ...c, automatico: { generar: true, publicar: true, aprobar: "si" } }, "sinlinea"), /automatico\.aprobar/);
+  assert.doesNotThrow(() => validarCuenta({ ...c, automatico: { generar: true, publicar: true, aprobar: true } }, "sinlinea"));
+  assert.equal(configDeCuenta(g, { ...c, automatico: { generar: true, publicar: true, aprobar: true } }, "sinlinea").automatico.aprobar, true);
+  const { automatico: _omitido, ...sinAutomatico } = c;
+  assert.equal(configDeCuenta(g, sinAutomatico, "sinlinea").automatico.aprobar, undefined, "por defecto no se aprueba solo");
+});

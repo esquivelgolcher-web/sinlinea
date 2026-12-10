@@ -225,3 +225,34 @@ test("(glosas) la glosa hereda la foto de la noticia que comenta", async () => {
   const r2 = await ejecutarGenerarGlosas({ config: sin.config, raiz: sin.raiz, ahora, escribirGlosa: escritorDe([{ versos, indice: 0 }]).escribir, renderGlosa, log });
   assert.equal(r2.creadas[0].foto, null);
 });
+
+test("(glosas) con la aprobación automática la glosa se programa en una franja libre: ni la de una noticia ya programada ni las ocupadas en la misma corrida", async () => {
+  const programada = noticia(1, { estado: "programado", programado: "2026-09-25T17:00:00.000Z" }); // 12:00 Panamá
+  const { raiz, config, dir } = raizTemporal({ activo: true, porDia: 1 }, [programada]);
+  const auto = { ...config, franjas: ["07:00", "09:30", "12:00", "14:30", "17:00", "19:30"], automatico: { generar: true, publicar: true, aprobar: true } };
+  const r = await ejecutarGenerarGlosas({ config: auto, raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log, ocupadas: ["2026-09-25T19:30:00.000Z"] });
+  const g = leerPosts(dir).find((p) => p.formato === "glosa");
+  assert.equal(r.creadas[0].estado, "programado");
+  assert.equal(g.estado, "programado");
+  assert.equal(g.programado, "2026-09-25T17:00:00-05:00", "17:00 de Panamá: 12:00 la tiene la noticia y 14:30 otra pieza de la corrida");
+  assert.deepEqual(g.aprobacion, { modo: "automatico", fecha: ahora.toISOString() });
+});
+
+test("(glosas) sin la aprobación automática (cuenta con aprobar pero sin publicar) la glosa queda en borrador", async () => {
+  const { raiz, config } = raizTemporal({ activo: true, porDia: 1 });
+  const r = await ejecutarGenerarGlosas({ config: { ...config, automatico: { generar: true, publicar: false, aprobar: true } }, raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log });
+  assert.equal(r.creadas[0].estado, "borrador");
+  assert.equal(r.creadas[0].programado, null);
+});
+
+test("(glosas) si la glosa lleva la foto de la noticia, su caption lleva el crédito «Foto: <medio>»", async () => {
+  const foto = { ruta: "fotos/n.jpg", origen: "https://a/f.jpg", medio: "EFE" };
+  const { raiz, config } = raizTemporal({ activo: true, porDia: 1, hashtags: ["#Glosa"] }, [noticia(1, { foto })]);
+  const r = await ejecutarGenerarGlosas({ config, raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log });
+  const caption = r.creadas[0].caption;
+  assert.ok(caption.includes("Foto: EFE"), caption);
+  assert.ok(caption.indexOf("Foto: EFE") < caption.indexOf("#Glosa"), "el crédito va antes de los hashtags");
+  const sin = raizTemporal({ activo: true, porDia: 1 }, [noticia(2)]);
+  const r2 = await ejecutarGenerarGlosas({ config: sin.config, raiz: sin.raiz, ahora, escribirGlosa: escritorDe([{ indice: 0, versos, porQue: "x" }]).escribir, renderGlosa, log });
+  assert.ok(!r2.creadas[0].caption.includes("Foto:"));
+});

@@ -23,7 +23,24 @@ import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 import { obtenerFotoDeNota, conCreditoFoto } from "./lib/fotos.mjs";
+import { aprobacionAutomaticaActiva, programarAutomatico } from "./lib/autoaprobar.mjs";
+import { franjasOcupadas } from "./lib/franjas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
+
+// Aprobación automática (src/lib/autoaprobar.mjs): un post que quedó en borrador con su imagen se programa en la
+// siguiente franja libre, y su hora pasa a contar como ocupada para el resto de la corrida (`ocupadas` se modifica).
+// Si no hay franja libre, se avisa y el post queda en borrador.
+function programarSiProcede(post, { config, ocupadas, ahora, log }) {
+  if (post.estado !== "borrador" || !post.imagen) return post;
+  try {
+    const programado = programarAutomatico(post, { config, ocupadas, ahora });
+    ocupadas.push(programado.programado);
+    return programado;
+  } catch (err) {
+    log.warn(`Aprobación automática: ${post.id} queda en borrador (${err.message}).`);
+    return post;
+  }
+}
 
 export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = new Date(), fetchText, client, render, renderCarrusel = null, log = console, dryRun = false, ilustrador = null, guardar = guardarIlustracion, acortar = null, obtenerFoto = null }) {
   if (/CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
@@ -55,10 +72,12 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
   }
   // Tope de borradores sin revisar (opcional): evita acumular borradores y coste mientras el operador no aprueba.
   // Con generar.ventanaPendientesHoras, solo cuentan los borradores recientes; sin la clave, cuentan todos.
+  // Con la aprobación automática no hay nada que esperar del operador: el tope no aplica.
+  const autoaprobar = aprobacionAutomaticaActiva(config);
   const ventana = config.generar.ventanaPendientesHoras;
   const desde = ventana ? ahora.getTime() - ventana * 3600000 : -Infinity;
   const pendientes = posts.filter((p) => p.estado === "borrador" && Date.parse(p.creado) >= desde).length;
-  if (config.generar.maxBorradoresPendientes && pendientes >= config.generar.maxBorradoresPendientes) {
+  if (!autoaprobar && config.generar.maxBorradoresPendientes && pendientes >= config.generar.maxBorradoresPendientes) {
     log.info(`Cuenta ${cuenta}: ${pendientes} borrador(es) sin revisar (tope ${config.generar.maxBorradoresPendientes}); no se llama a Claude hasta que se revisen.`);
     return { creados: [], motivo: "pendientes" };
   }
@@ -101,6 +120,7 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
 
   const creados = [];
   const existentes = [...posts];
+  const ocupadas = franjasOcupadas(posts);
   for (const s of seleccion) {
     const r = recortarCaption({ caption: s.caption, medio: s.candidato.medio, hashtags: s.hashtags });
     if (r.recortado) log.warn(`Caption recortado para "${s.titular}".`);
@@ -172,10 +192,11 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
         post = { ...post, revision: { estado: "pendiente", notas: [...(post.revision?.notas || []), `Carrusel sin renderizar: ${err.message}`] } };
       }
     }
+    if (autoaprobar) post = programarSiProcede(post, { config, ocupadas, ahora, log });
     escribirPost(dirSalida, post);
     existentes.push(post);
     creados.push(post);
-    log.info(`Borrador ${post.id} (${post.plantilla ? `${post.plantilla}, ` : ""}${post.variante}): ${post.titular}`);
+    log.info(`${post.estado === "programado" ? `Programado (automático, ${post.programado})` : "Borrador"} ${post.id} (${post.plantilla ? `${post.plantilla}, ` : ""}${post.variante}): ${post.titular}`);
   }
 
   if (!dryRun) {
@@ -261,10 +282,12 @@ export async function ejecutarGenerarFrases({ config, raiz = process.cwd(), ahor
 
 // Glosa del día: la cuarteta de La Garza sobre una noticia reciente de la propia cuenta (borrador, programada o
 // publicada, dentro de glosas.horasVentana). Cupo propio. Claude escribe; la métrica y la rima se comprueban aquí, con
-// un reintento que le devuelve los errores. Todo sale como borrador: ninguna glosa se programa ni se publica sola.
+// un reintento que le devuelve los errores. Sale como borrador, salvo con la aprobación automática de la cuenta
+// (automatico.aprobar con la publicación encendida): entonces se programa en la siguiente franja libre, sin chocar con
+// las ya programadas ni con `ocupadas` (las horas que la misma corrida acaba de dar a las noticias).
 // `sobreId`: petición expresa del operador (botón del panel) sobre esa noticia de la cuenta; no cuenta el cupo ni la
 // ventana, y vale aunque la noticia ya tenga glosa.
-export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahora = new Date(), escribirGlosa: escribir, renderGlosa, log = console, dryRun = false, sobreId = null }) {
+export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahora = new Date(), escribirGlosa: escribir, renderGlosa, log = console, dryRun = false, sobreId = null, ocupadas = [] }) {
   const cuenta = config.cuenta || CUENTA_LEGADO;
   const g = config.glosas || {};
   if (!g.activo) return { creadas: [], motivo: "glosas-desactivadas" };
@@ -329,6 +352,8 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
   }
   const sobre = noticias[propuesta.indice] || noticias[0];
   let post = crearPostGlosa({ versos: propuesta.versos, sobre, config, ahora, zona, cuenta, variante: "rojo" });
+  // Si hereda la foto de la noticia, el caption lleva también su crédito visible.
+  if (post.foto) post = { ...post, caption: conCreditoFoto(post.caption, post.foto) };
   try {
     const destino = dryRun ? path.join("temp", "dry-run", "img", `${post.id}.jpg`) : undefined;
     post = renderOk(post, await renderGlosa(post, { config, raiz, destino }), iso);
@@ -336,6 +361,7 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
     log.warn(`Render de la glosa falló para ${post.id}: ${err.message}`);
     post = marcarError(post, { paso: "render", mensaje: err.message }, iso);
   }
+  if (aprobacionAutomaticaActiva(config)) post = programarSiProcede(post, { config, ocupadas: [...franjasOcupadas(posts), ...ocupadas], ahora, log });
   escribirPost(dirSalida, post);
   log.info(`Glosa ${post.id} sobre "${sobre.titular}": ${propuesta.versos.join(" / ")}`);
   return { creadas: [post], motivo: "ok" };
@@ -375,12 +401,13 @@ export async function generarCuentas({ configuracion, raiz = process.cwd(), ahor
     }
     try {
       log.info(`Cuenta ${config.cuenta}: generando…`);
-      resultados[config.cuenta] = await ejecutarGenerar({
+      const noticias = await ejecutarGenerar({
         config, raiz, ahora, fetchText, client, render, renderCarrusel, log, dryRun, guardar,
         ilustrador: config.ilustraciones?.activo === false ? null : (ilustradorDe ? ilustradorDe(config) : ilustrador),
         acortar: acortarDe ? acortarDe(config) : acortar,
         obtenerFoto: obtenerFotoDe ? obtenerFotoDe(config) : null,
       });
+      resultados[config.cuenta] = noticias;
       // Frases célebres (si la cuenta las tiene activas): un paso aparte, con su propio cupo, tras las noticias.
       if (renderFrase && config.frases?.activo) {
         resultados[config.cuenta].frases = await ejecutarGenerarFrases({
@@ -388,9 +415,11 @@ export async function generarCuentas({ configuracion, raiz = process.cwd(), ahor
           extraerFrase: extraerFraseDe ? extraerFraseDe(config) : extraerFrase,
         });
       }
-      // Glosa de La Garza (si la cuenta la tiene activa): su propio cupo, sobre las noticias de la cuenta, en borrador.
+      // Glosa de La Garza (si la cuenta la tiene activa): su propio cupo, sobre las noticias de la cuenta. Con la aprobación
+      // automática, las horas que acaban de recibir las noticias cuentan como ocupadas (también en dry-run, que no las
+      // escribe en posts/).
       if (renderGlosa && escribirGlosaDe && config.glosas?.activo) {
-        resultados[config.cuenta].glosas = await ejecutarGenerarGlosas({ config, raiz, ahora, renderGlosa, log, dryRun, escribirGlosa: escribirGlosaDe(config) });
+        resultados[config.cuenta].glosas = await ejecutarGenerarGlosas({ config, raiz, ahora, renderGlosa, log, dryRun, escribirGlosa: escribirGlosaDe(config), ocupadas: franjasOcupadas(noticias.creados || []) });
       }
     } catch (err) {
       const mensaje = ocultarSecretos(err.message);

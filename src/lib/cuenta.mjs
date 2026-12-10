@@ -202,6 +202,8 @@ export function configDesdeFormulario(d, base = null) {
     if (d.pausa === true) auto.pausa = true;
     else if (d.pausa === false) delete auto.pausa;
     else if (base?.automatico?.pausa === true) auto.pausa = true;
+    // Aprobación automática (src/lib/autoaprobar.mjs): el formulario no la edita; se conserva la que declaraba la cuenta.
+    if (base?.automatico?.aprobar !== undefined && auto.aprobar === undefined) auto.aprobar = base.automatico.aprobar;
     config.automatico = auto;
   }
   const conexiones = { ...(base?.conexiones || {}) };
