@@ -91,7 +91,9 @@ export function descartar(post, ahoraIso) {
 
 export function quitarDeCola(post, ahoraIso) {
   if (post.estado !== "programado") throw invalida(post, "quitarDeCola");
-  return con(post, { estado: "borrador", programado: null }, ahoraIso);
+  // Acción manual: la marca de aprobación automática (src/lib/autoaprobar.mjs) se quita.
+  const { aprobacion: _automatica, ...resto } = post;
+  return con(resto, { estado: "borrador", programado: null }, ahoraIso);
 }
 
 export function reintentar(post, ahoraIso) {

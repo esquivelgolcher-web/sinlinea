@@ -38,3 +38,36 @@ test("programarAutomatico: respeta el margen de 15 minutos", () => {
 test("programarAutomatico: sin franja libre lanza (quien llama deja el post en borrador)", () => {
   assert.throws(() => programarAutomatico(borrador, { config: { ...config, franjas: [] }, ocupadas: [], ahora }), /franjas libres/);
 });
+
+// Solo programarAutomatico pone `aprobacion`; toda acción manual sobre la cola la quita (el post deja de ser automático).
+test("quitar de la cola o volver a aprobar a mano borra la marca de aprobación automática", async () => {
+  const { quitarDeCola } = await import("../src/lib/estados.mjs");
+  const { aprobarDestinos, quitarDeColaDestinos } = await import("../src/lib/destinos.mjs");
+  const conImagen = { ...borrador, imagen: { ruta: `public/img/${borrador.id}.jpg`, url: "https://x/img.jpg", hash: "0".repeat(16), version: 1, renderizada: ahora.toISOString() } };
+  const auto = programarAutomatico(conImagen, { config, ocupadas: [], ahora });
+  assert.equal(auto.aprobacion.modo, "automatico");
+  assert.equal("destinos" in auto, false, "el automático no escribe destinos: sale por la ruta heredada de Instagram");
+  const iso = "2026-12-10T15:05:00.000Z";
+  const fuera = quitarDeCola(auto, iso);
+  assert.equal(fuera.estado, "borrador");
+  assert.equal("aprobacion" in fuera, false);
+  const fueraD = quitarDeColaDestinos(auto, iso);
+  assert.equal(fueraD.estado, "borrador");
+  assert.equal("aprobacion" in fueraD, false);
+  const otraHora = aprobarDestinos(auto, "2026-12-10T17:00:00-05:00", { versiones: { instagram: auto.caption }, imagenSha: "sha" }, iso);
+  assert.equal(otraHora.estado, "programado");
+  assert.equal(otraHora.programado, "2026-12-10T17:00:00-05:00");
+  assert.equal("aprobacion" in otraHora, false, "cambiar la hora a mano la convierte en aprobación manual");
+  const conDestinos = aprobarDestinos(fuera, "2026-12-10T17:00:00-05:00", { versiones: { instagram: auto.caption }, imagenSha: "sha" }, iso);
+  const parcial = { ...conDestinos, aprobacion: { modo: "automatico", fecha: iso }, destinos: { ...conDestinos.destinos, threads: { ...conDestinos.destinos.instagram, estado: "publicado" } } };
+  assert.equal("aprobacion" in quitarDeColaDestinos(parcial, iso), false, "también cuando queda una entrega publicada");
+});
+
+test("programable: solo un borrador con imagen y sin revisión pendiente", async () => {
+  const { programable } = await import("../src/lib/autoaprobar.mjs");
+  const img = { imagen: { hash: "0".repeat(16) } };
+  assert.equal(programable({ ...borrador, ...img }), true);
+  assert.equal(programable({ ...borrador, imagen: null }), false);
+  assert.equal(programable({ ...borrador, ...img, estado: "error" }), false);
+  assert.equal(programable({ ...borrador, ...img, revision: { estado: "pendiente", notas: ["Carrusel sin renderizar"] } }), false);
+});

@@ -23,15 +23,15 @@ import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 import { obtenerFotoDeNota, conCreditoFoto } from "./lib/fotos.mjs";
-import { aprobacionAutomaticaActiva, programarAutomatico } from "./lib/autoaprobar.mjs";
+import { aprobacionAutomaticaActiva, programable, programarAutomatico } from "./lib/autoaprobar.mjs";
 import { franjasOcupadas } from "./lib/franjas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
 
-// Aprobación automática (src/lib/autoaprobar.mjs): un post que quedó en borrador con su imagen se programa en la
+// Aprobación automática (src/lib/autoaprobar.mjs): un borrador con su imagen y sin revisión pendiente se programa en la
 // siguiente franja libre, y su hora pasa a contar como ocupada para el resto de la corrida (`ocupadas` se modifica).
 // Si no hay franja libre, se avisa y el post queda en borrador.
 function programarSiProcede(post, { config, ocupadas, ahora, log }) {
-  if (post.estado !== "borrador" || !post.imagen) return post;
+  if (!programable(post)) return post;
   try {
     const programado = programarAutomatico(post, { config, ocupadas, ahora });
     ocupadas.push(programado.programado);

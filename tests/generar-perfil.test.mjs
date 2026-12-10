@@ -111,3 +111,15 @@ test("(generar perfil) si ningún artículo es accesible no se llama a Claude ni
   assert.deepEqual(p.carrusel.imagenes, []);
   assert.match(p.revision.notas[0], /Carrusel sin renderizar: La diapositiva 3 no cabe/);
 });
+
+test("(autoaprobar) con la aprobación automática, una pieza con revisión pendiente (carrusel sin diapositivas) no se programa: queda en borrador", async () => {
+  const raiz = raizPerfil();
+  const config = { ...configDe(raiz), franjas: ["07:00", "09:30", "12:00", "14:30", "17:00", "19:30"], automatico: { generar: true, publicar: true, aprobar: true } };
+  const r = await ejecutarGenerar({ config, raiz, ahora, fetchText: fetchOk, client: clientePerfil([pieza(1, "carrusel")]), render: renderOk, renderCarrusel: async () => { throw new Error("La diapositiva 3 no cabe"); }, log });
+  const p = leerPosts(path.join(raiz, "posts"))[0];
+  assert.equal(r.creados.length, 1);
+  assert.equal(p.revision.estado, "pendiente");
+  assert.equal(p.estado, "borrador");
+  assert.equal(p.programado, null);
+  assert.equal(p.aprobacion, undefined);
+});

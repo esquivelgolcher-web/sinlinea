@@ -1,6 +1,9 @@
 // Aprobación automática por cuenta (automatico.aprobar): un post que se dibujó bien no espera al operador; se programa
 // en la siguiente franja libre de la cuenta. Solo vale si la publicación está de verdad encendida para esa cuenta.
-// Este módulo es el único que escribe el campo `aprobacion` de un post.
+// Reglas del campo `aprobacion`:
+// - Solo programarAutomatico lo escribe. Toda acción manual sobre la cola lo quita: quitarDeCola (estados.mjs),
+//   quitarDeColaDestinos y aprobarDestinos (destinos.mjs). Un post aprobado o re-programado a mano ya no es automático.
+// - El post automático no lleva `destinos`: sale por la ruta heredada, solo Instagram (destinosDe deriva ese destino).
 import { aprobar } from "./estados.mjs";
 import { siguienteFranjaLibre } from "./franjas.mjs";
 
@@ -9,6 +12,12 @@ import { siguienteFranjaLibre } from "./franjas.mjs";
 export function aprobacionAutomaticaActiva(config) {
   const a = config?.automatico || {};
   return a.aprobar === true && a.publicar === true && a.pausa !== true && !config?.archivada;
+}
+
+// Solo se programa solo un borrador con su imagen y sin revisión pendiente (p. ej. un carrusel cuyas diapositivas no
+// se pudieron dibujar): lo marcado para revisar se queda en borrador para el operador.
+export function programable(post) {
+  return post?.estado === "borrador" && Boolean(post.imagen) && post.revision?.estado !== "pendiente";
 }
 
 // Programa el post en la siguiente franja libre. `ocupadas`: las horas ya programadas de la cuenta, incluidas las de
