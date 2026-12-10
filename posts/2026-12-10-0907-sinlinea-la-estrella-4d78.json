@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0907-sinlinea-la-estrella-4d78",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/minsa-confirma-acceso-no-autorizado-a-datos-de-vigilancia-epidemiologica-y-vacunacion-PP27934847",
@@ -40,7 +40,11 @@
     "error": null
   },
   "programado": "2026-12-10T15:02:56.963Z",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "359ad519-a217-427e-9e67-c848390d0c23",
+    "permalink": "https://www.instagram.com/p/Dgxb7oNkVNl/",
+    "fecha": "2026-12-10T15:06:02.376Z"
+  },
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
   "actualizado": "2026-12-10T15:06:02.376Z",
@@ -56,17 +60,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "enviando",
-        "inicio": "2026-12-10T15:06:02.376Z",
-        "actualizado": "2026-12-10T15:06:02.376Z",
-        "contenedorId": "359ad519-a217-427e-9e67-c848390d0c23",
-        "via": "blotato"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "359ad519-a217-427e-9e67-c848390d0c23",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dgxb7oNkVNl/",
+        "fecha": "2026-12-10T15:06:02.376Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
