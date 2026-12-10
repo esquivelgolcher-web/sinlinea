@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0600-sinlinea-la-estrella-b715",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/quienes-asisten-y-quienes-faltan-a-la-asamblea-BO27928669",
@@ -40,7 +40,11 @@
     "error": null
   },
   "programado": "2026-12-10T22:00:00.000Z",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "519a23ff-7097-43a6-9269-8e04e194a682",
+    "permalink": "https://www.instagram.com/p/DgyVJdylM16/",
+    "fecha": "2026-12-10T23:24:36.309Z"
+  },
   "error": null,
   "creado": "2026-12-10T11:00:04.159Z",
   "actualizado": "2026-12-10T23:24:36.309Z",
@@ -56,17 +60,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "enviando",
-        "inicio": "2026-12-10T23:24:36.309Z",
-        "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": "519a23ff-7097-43a6-9269-8e04e194a682",
-        "via": "blotato"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "519a23ff-7097-43a6-9269-8e04e194a682",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DgyVJdylM16/",
+        "fecha": "2026-12-10T23:24:36.309Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
