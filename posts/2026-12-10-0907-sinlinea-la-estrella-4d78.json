@@ -61,10 +61,11 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "reservado",
+        "fase": "enviando",
         "inicio": "2026-12-10T15:06:02.376Z",
         "actualizado": "2026-12-10T15:06:02.376Z",
-        "contenedorId": null
+        "contenedorId": null,
+        "via": "blotato"
       },
       "omitido": null,
       "espera": null
