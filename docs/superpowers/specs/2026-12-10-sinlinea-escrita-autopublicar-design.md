@@ -112,6 +112,24 @@ Para la revisión, Luis eligió **«directo, sin margen»** frente a «programar
 - `automatico.publicar: true` para Sin Línea, solo después de la limpieza y con la identidad de Instagram verificada.
 - Con 6 franjas al día y `maxBorradoresPorDia: 12`, el constructor ajusta el cupo para no acumular una cola de días: unos 6 al día.
 
+### Humor: la glosa de La Garza María (añadido el mismo día)
+
+Luis pidió «un poco más de humor, imágenes satíricas o humor en algunos posts», y luego eligió el formato glosa. El sistema ya escribe glosas: una cuarteta satírica de La Garza María sobre una noticia de la cuenta (`src/lib/glosas.mjs`, `construirSystemGlosa`). Hoy están apagadas para Sin Línea y usan el diseño viejo (fondo rojo, globo amarillo, Anton, dibujo de la garza), que es justo lo que la gente ve como «IA».
+
+- **Diseño G1** (maqueta aprobada):
+  - la misma familia que `escrita`: fondo blanco y cabecera de Sin Línea (avatar con logo, «Sin Línea», «@sinlinea.pa»);
+  - los cuatro versos como texto normal (Instrument Sans 500, ~54 px), uno por línea;
+  - debajo, la firma en cursiva gris: «— La Garza María, comentarista del Palacio»;
+  - luego la foto real de la noticia comentada (la misma de su post, con radio de 28 px);
+  - al pie, en gris pequeño, «Sobre: <titular de la noticia> · Foto: <medio>»;
+  - sin globo, sin dibujo de la garza, sin fondo de color;
+  - si la noticia comentada no tiene foto, solo cabecera, versos, firma y «Sobre: …».
+- **Cuántas** *(propuesta de Claude, Luis no la objetó)*: 2 glosas al día (`glosas.porDia: 2`), `glosas.activo: true`.
+- **Publicación:** con aprobación automática, la glosa también se programa sola en una franja libre y se publica, igual que las noticias. Hoy el código dice que «ninguna glosa se programa ni se publica sola»; para cuentas con aprobación automática eso cambia. Aplican el mismo freno de las 3 horas y la misma regla de solo con la publicación encendida.
+- **Reglas de contenido:** se mantienen las del prompt actual. Nunca glosa muertes, accidentes, víctimas, delitos contra personas, enfermedad, desastres ni guerra. El humor va sobre el acto público, nunca sobre el físico, la familia, la vida privada ni el origen de nadie. Sin insultos ni motes. También se mantienen la métrica y la rima que se comprueban hoy.
+- **Caption:** el actual de la glosa (versos + «Sobre: …» + medio + hashtags `#Panamá #Glosa #LaGarzaMaría`).
+- Los mínimos de tamaño de los versos los decide el constructor. Es preferible achicar la letra a cortar un verso; si no cabe, la glosa no se publica.
+
 ### Limpieza
 
 - Un script o paso único marca como `descartado` todos los `programado` y `borrador` de Sin Línea anteriores a la activación, con nota del motivo. No se borra nada.
