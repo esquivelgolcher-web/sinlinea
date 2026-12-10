@@ -220,3 +220,21 @@ test("obtenerFotoDeNota: la foto se guarda a 1200 px de ancho como máximo", asy
   const meta = await sharp(path.join(raiz, "fotos", "g1.jpg")).metadata();
   assert.equal(meta.width, 1200);
 });
+
+test("captionConCredito: recorta el texto (no el crédito) para que el caption completo quepa en 2200", async () => {
+  const { captionConCredito } = await import("../src/lib/fotos.mjs");
+  const { componerCaption, LIMITES } = await import("../src/lib/caption.mjs");
+  const foto = { medio: "La Prensa" };
+  const corto = captionConCredito({ caption: "Texto", medio: "La Prensa", hashtags: ["#Panamá"], foto });
+  assert.deepEqual(corto, { caption: "Texto\n\nFoto: La Prensa", hashtags: ["#Panamá"], recortado: false });
+  const largo = ["a".repeat(1000), "b".repeat(1000), "c".repeat(150)].join("\n\n");
+  const r = captionConCredito({ caption: largo, medio: "La Prensa", hashtags: ["#Panamá", "#Noticias"], foto });
+  assert.equal(r.recortado, true);
+  assert.match(r.caption, /\n\nFoto: La Prensa$/);
+  assert.ok(componerCaption({ caption: r.caption, medio: "La Prensa", hashtags: r.hashtags }).length <= LIMITES.caracteres);
+  // Un solo párrafo largo: se corta con «…», el crédito queda entero.
+  const uno = captionConCredito({ caption: "x".repeat(2170), medio: "La Prensa", hashtags: ["#Panamá"], foto });
+  assert.match(uno.caption, /…\n\nFoto: La Prensa$/);
+  assert.ok(componerCaption({ caption: uno.caption, medio: "La Prensa", hashtags: uno.hashtags }).length <= LIMITES.caracteres);
+  assert.deepEqual(captionConCredito({ caption: "Texto", medio: "M", hashtags: [], foto: null }), { caption: "Texto", hashtags: [], recortado: false });
+});

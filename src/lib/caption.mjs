@@ -40,7 +40,8 @@ export function validarCaption(texto) {
   return { ok: errores.length === 0, errores };
 }
 
-export function recortarCaption({ caption, medio, hashtags }) {
+// `reserva`: caracteres que se añadirán después al texto (p. ej. el crédito de la foto) y que también deben caber.
+export function recortarCaption({ caption, medio, hashtags, reserva = 0 }) {
   let tags = normalizarHashtags(hashtags);
   let recortado = false;
   if (tags.length > LIMITES.hashtags) { tags = tags.slice(0, LIMITES.hashtags); recortado = true; }
@@ -51,7 +52,7 @@ export function recortarCaption({ caption, medio, hashtags }) {
   if (conMencionesLimitadas !== texto) { texto = conMencionesLimitadas; recortado = true; }
   if (contarMenciones(texto) > LIMITES.menciones) { texto = texto.replace(/@+/g, ""); recortado = true; } // red de seguridad
   let parrafos = texto.split(/\n\n/);
-  const largo = () => componerCaption({ caption: texto, medio, hashtags: tags }).length;
+  const largo = () => componerCaption({ caption: texto, medio, hashtags: tags }).length + reserva;
   while (largo() > LIMITES.caracteres) {
     recortado = true;
     if (parrafos.length > 1) {

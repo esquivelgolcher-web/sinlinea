@@ -157,3 +157,16 @@ test("(escrita) una cuenta con foto/dato/titular nunca pide foto", async () => {
   await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0), redaccion(1)]), render, log, obtenerFoto: async () => { n++; return { foto: fotoFalsa, descartes: [] }; } });
   assert.equal(n, 0);
 });
+
+test("(escrita) un caption al borde del límite deja sitio al crédito de la foto: el total no pasa de 2200 y el crédito sobrevive", async () => {
+  const { componerCaption, LIMITES } = await import("../src/lib/caption.mjs");
+  const { raiz, config } = raizCon({ plantillas: ["escrita"] });
+  // 2170 caracteres de texto: con «Fuente» y hashtags suma 2198 (cabe); con el crédito de la foto pasaría de 2200.
+  const largo = ["Primer párrafo de la noticia. ".repeat(40).trim(), "Segundo párrafo. ".repeat(40).trim(), "Cierre. ".repeat(60).trim()].join("\n\n").slice(0, 2170);
+  const lg = logConAvisos();
+  const r = await ejecutarGenerar({ config, raiz, ahora, fetchText, client: clientCon([redaccion(0, { caption: largo })]), render, log: lg, obtenerFoto: async () => ({ foto: fotoFalsa, descartes: [] }) });
+  const p = r.creados[0];
+  const total = componerCaption({ caption: p.caption, medio: p.fuente.medio, hashtags: p.hashtags });
+  assert.ok(total.length <= LIMITES.caracteres, `${total.length} caracteres`);
+  assert.match(p.caption, /Foto: La Prensa$/);
+});

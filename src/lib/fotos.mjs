@@ -5,6 +5,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { meta } from "./articulo.mjs";
 import { decodeEntities } from "./util.mjs";
+import { componerCaption, recortarCaption, LIMITES } from "./caption.mjs";
 
 const ANCHO_MINIMO = 600;
 const ANCHO_MAXIMO = 1200; // la foto se ve a 940 px: más ancho solo engorda el historial de git
@@ -172,4 +173,19 @@ export function conCreditoFoto(caption, foto) {
   const antes = lineas.slice(0, i).join("\n").replace(/\s+$/, "");
   const despues = lineas.slice(i).join("\n");
   return antes ? `${antes}\n\n${credito}\n\n${despues}` : `${credito}\n\n${despues}`;
+}
+
+// El crédito de la foto con el caption completo (texto, «Fuente», hashtags) dentro del límite de Instagram: si no cabe,
+// se recorta el texto (como recortarCaption), nunca el crédito.
+export function captionConCredito({ caption, medio, hashtags = [], foto }) {
+  const con = (c) => conCreditoFoto(c, foto);
+  const total = (c, tags) => componerCaption({ caption: con(c), medio, hashtags: tags }).length;
+  if (!foto || !foto.medio || total(caption, hashtags) <= LIMITES.caracteres) return { caption: con(caption), hashtags, recortado: false };
+  let reserva = con(caption).length - String(caption).length;
+  let r = recortarCaption({ caption, medio, hashtags, reserva });
+  for (let i = 0; i < 5 && total(r.caption, r.hashtags) > LIMITES.caracteres; i++) {
+    reserva += total(r.caption, r.hashtags) - LIMITES.caracteres;
+    r = recortarCaption({ caption, medio, hashtags, reserva });
+  }
+  return { caption: con(r.caption), hashtags: r.hashtags, recortado: true };
 }

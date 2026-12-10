@@ -22,7 +22,7 @@ import { recortarCaption } from "./lib/caption.mjs";
 import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
-import { obtenerFotoDeNota, conCreditoFoto } from "./lib/fotos.mjs";
+import { obtenerFotoDeNota, captionConCredito } from "./lib/fotos.mjs";
 import { aprobacionAutomaticaActiva, programable, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS } from "./lib/autoaprobar.mjs";
 import { franjasOcupadas } from "./lib/franjas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
@@ -167,7 +167,13 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
           log.warn(`Foto falló para ${post.id}: ${err.message}`);
         }
       }
-      post = { ...post, foto, ...(foto ? { caption: conCreditoFoto(post.caption, foto) } : {}) };
+      post = { ...post, foto };
+      if (foto) {
+        // El crédito se añade dentro del límite de 2200: si no cabe, se recorta el texto, no el crédito.
+        const c = captionConCredito({ caption: post.caption, medio: post.fuente.medio, hashtags: post.hashtags, foto });
+        if (c.recortado) log.warn(`Caption recortado para "${post.titular}" (crédito de la foto).`);
+        post = { ...post, caption: c.caption, hashtags: c.hashtags };
+      }
     }
     // Dato y titular no llevan ilustración: la escena se guarda por si se cambia a foto, pero no se pide a Gemini.
     if (ilustrador && post.ilustracion && plantillaDe(post) === "foto") {
@@ -369,7 +375,11 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
   const sobre = noticias[propuesta.indice] || noticias[0];
   let post = crearPostGlosa({ versos: propuesta.versos, sobre, config, ahora, zona, cuenta, variante: "rojo" });
   // Si hereda la foto de la noticia, el caption lleva también su crédito visible.
-  if (post.foto) post = { ...post, caption: conCreditoFoto(post.caption, post.foto) };
+  if (post.foto) {
+    const c = captionConCredito({ caption: post.caption, medio: post.fuente.medio, hashtags: post.hashtags, foto: post.foto });
+    if (c.recortado) log.warn(`Caption de la glosa ${post.id} recortado (crédito de la foto).`);
+    post = { ...post, caption: c.caption, hashtags: c.hashtags };
+  }
   try {
     const destino = dryRun ? path.join("temp", "dry-run", "img", `${post.id}.jpg`) : undefined;
     post = renderOk(post, await renderGlosa(post, { config, raiz, destino }), iso);
