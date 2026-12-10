@@ -302,5 +302,16 @@ test("cuentas/sinlinea/config.json: los valores reales de Sin Línea", () => {
     assert.equal(c.glosas.diseno, "escrita");
     assert.equal(c.glosas.personaje.cargo, "comentarista del Palacio");
     assert.equal(c.generar.maxHorasAntiguedad, 12);
+    assert.deepEqual(c.glosas.franjas, ["12:00", "19:30"]);
   }
+});
+
+test("glosas.franjas: horas HH:MM sin repetir que estén en las franjas de la cuenta", () => {
+  const con = (franjas) => { const cfg = base(); cfg.glosas = { ...(cfg.glosas || {}), activo: true, franjas }; return cfg; };
+  assert.doesNotThrow(() => validarConfig(con(["12:00", "19:30"])));
+  assert.throws(() => validarConfig(con(["12:00", "13:15"])), /glosas\.franjas.*13:15/);
+  assert.throws(() => validarConfig(con(["12:00", "12:00"])), /glosas\.franjas/);
+  assert.throws(() => validarConfig(con("12:00")), /glosas\.franjas/);
+  assert.throws(() => validarConfig(con([])), /glosas\.franjas/);
+  assert.throws(() => validarConfig(con(["9:30"])), /glosas\.franjas/);
 });

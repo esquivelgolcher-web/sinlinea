@@ -74,7 +74,7 @@ export const DISENOS_GLOSA = Object.freeze(["garza", "escrita"]);
 export function disenoGlosa(config) {
   return config?.glosas?.diseno === "escrita" ? "escrita" : "garza";
 }
-function validarGlosas(g, archivo) {
+function validarGlosas(g, archivo, franjas = []) {
   if (g === undefined) return;
   exigir(g && typeof g === "object" && !Array.isArray(g), "glosas debe ser un objeto", archivo);
   if (g.activo !== undefined) exigir(typeof g.activo === "boolean", "glosas.activo debe ser true o false", archivo);
@@ -83,6 +83,12 @@ function validarGlosas(g, archivo) {
   if (g.hashtags !== undefined) exigir(Array.isArray(g.hashtags) && g.hashtags.every((h) => typeof h === "string"), "glosas.hashtags debe ser una lista de textos", archivo);
   if (g.categoria !== undefined) exigir(CATEGORIAS.includes(g.categoria), `glosas.categoria debe ser una de ${CATEGORIAS.join(", ")}`, archivo);
   if (g.diseno !== undefined) exigir(DISENOS_GLOSA.includes(g.diseno), `glosas.diseno debe ser ${DISENOS_GLOSA.join(" o ")}`, archivo);
+  // Franjas reservadas a la glosa con la aprobación automática (src/lib/autoaprobar.mjs): horas de la propia cuenta.
+  if (g.franjas !== undefined) {
+    exigir(Array.isArray(g.franjas) && g.franjas.length > 0, "glosas.franjas debe ser una lista con al menos una hora HH:MM", archivo);
+    exigir(new Set(g.franjas).size === g.franjas.length, "glosas.franjas tiene horas repetidas", archivo);
+    for (const h of g.franjas) exigir((franjas || []).includes(h), `glosas.franjas: "${h}" no está en las franjas de la cuenta`, archivo);
+  }
   if (g.personaje !== undefined) {
     exigir(g.personaje && typeof g.personaje === "object" && !Array.isArray(g.personaje), "glosas.personaje debe ser un objeto con nombre y cargo", archivo);
     if (g.personaje.nombre !== undefined) exigir(typeof g.personaje.nombre === "string" && g.personaje.nombre.trim() && g.personaje.nombre.trim().length <= 40, "glosas.personaje.nombre debe ser un texto de hasta 40 caracteres", archivo);
@@ -263,7 +269,7 @@ export function validarCuenta(c, id) {
   validarConexiones(c.conexiones, archivo);
   validarPerfil(c.perfil, archivo);
   validarFrases(c.frases, archivo);
-  validarGlosas(c.glosas, archivo);
+  validarGlosas(c.glosas, archivo, c.franjas);
   return c;
 }
 
@@ -283,7 +289,7 @@ export function validarConfig(cfg) {
   validarConexiones(cfg.conexiones, "config.json");
   validarPerfil(cfg.perfil, "config.json");
   validarFrases(cfg.frases, "config.json");
-  validarGlosas(cfg.glosas, "config.json");
+  validarGlosas(cfg.glosas, "config.json", cfg.franjas);
   if (cfg.cuenta !== undefined) exigir(RE_ID_CUENTA.test(String(cfg.cuenta)), `cuenta "${cfg.cuenta}" no es un id válido`);
   if (cfg.idioma !== undefined) exigir(RE_IDIOMA.test(String(cfg.idioma)), `idioma "${cfg.idioma}" debe tener la forma xx o xx-XX`);
   return cfg;

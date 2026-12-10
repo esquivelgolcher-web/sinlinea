@@ -20,28 +20,49 @@ export function programable(post) {
   return post?.estado === "borrador" && Boolean(post.imagen) && post.revision?.estado !== "pendiente";
 }
 
-// Programa el post en la siguiente franja libre. `ocupadas`: las horas ya programadas de la cuenta, incluidas las de
-// esta misma corrida. Lanza si no hay franja libre (quien llama deja el post en borrador).
+// Franjas de la glosa (glosas.franjas, subconjunto de franjas): con la aprobación automática y las glosas activas, esas
+// horas son solo de la glosa y las demás de las noticias (y de todo lo que no es glosa). null si no hay reserva.
+export function franjasReservadasGlosa(config) {
+  const g = config?.glosas;
+  if (!aprobacionAutomaticaActiva(config) || g?.activo !== true || !Array.isArray(g.franjas) || !g.franjas.length) return null;
+  return g.franjas;
+}
+
+// Las franjas que puede usar una pieza: "glosa" o "pieza" (todo lo demás). Sin reserva, todas.
+export function franjasPara(config, tipo = "pieza") {
+  const todas = config?.franjas || [];
+  const reservadas = franjasReservadasGlosa(config);
+  if (!reservadas) return todas;
+  return todas.filter((h) => reservadas.includes(h) === (tipo === "glosa"));
+}
+
+const tipoDe = (post) => (post?.formato === "glosa" ? "glosa" : "pieza");
+
+// Programa el post en la siguiente franja libre que le corresponde (franjasPara). `ocupadas`: las horas ya programadas
+// de la cuenta, incluidas las de esta misma corrida. Lanza si no hay franja libre (quien llama deja el post en borrador).
 export function programarAutomatico(post, { config, ocupadas = [], ahora }) {
   const ahoraIso = ahora.toISOString();
-  const hora = siguienteFranjaLibre({ franjas: config.franjas || [], ocupadas, ahora, zonaHoraria: config.zonaHoraria });
+  const hora = siguienteFranjaLibre({ franjas: franjasPara(config, tipoDe(post)), ocupadas, ahora, zonaHoraria: config.zonaHoraria });
   return { ...aprobar(post, hora, ahoraIso), aprobacion: { modo: "automatico", fecha: ahoraIso } };
 }
 
 // Ventana de generación (noticia fresca): con la aprobación automática, cada corrida crea como mucho tantas piezas
 // (noticias y glosa juntas) como franjas libres empiecen en las próximas VENTANA_GENERACION_HORAS horas, con el mismo
 // margen con que se programa (siguienteFranjaLibre). Así no se escribe por la madrugada lo que sale por la tarde.
-export const VENTANA_GENERACION_HORAS = 3;
+// 3,5 h: con la corrida a las :20 cada 3 horas, la de las 16:20 (Panamá) alcanza también la franja de 19:30.
+export const VENTANA_GENERACION_HORAS = 3.5;
 
-// Las franjas libres (en orden) que empiezan dentro de las próximas `horas` horas desde `ahora`. `ocupadas` no se toca.
-export function franjasLibresProximas({ config, ocupadas = [], ahora, horas = VENTANA_GENERACION_HORAS }) {
+// Las franjas libres (en orden) que empiezan dentro de las próximas `horas` horas desde `ahora`, solo entre las que
+// corresponden a `tipo` ("glosa" o "pieza", ver franjasPara). `ocupadas` no se toca.
+export function franjasLibresProximas({ config, ocupadas = [], ahora, horas = VENTANA_GENERACION_HORAS, tipo = "pieza" }) {
+  const franjas = franjasPara(config, tipo);
   const limite = ahora.getTime() + horas * 3600000;
   const tomadas = [...ocupadas];
   const libres = [];
   for (;;) {
     let hora;
     try {
-      hora = siguienteFranjaLibre({ franjas: config.franjas || [], ocupadas: tomadas, ahora, zonaHoraria: config.zonaHoraria });
+      hora = siguienteFranjaLibre({ franjas, ocupadas: tomadas, ahora, zonaHoraria: config.zonaHoraria });
     } catch {
       break; // sin franjas en los próximos días
     }

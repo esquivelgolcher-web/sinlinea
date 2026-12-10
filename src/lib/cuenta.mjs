@@ -263,6 +263,12 @@ export function configDesdeFormulario(d, base = null) {
       hashtags: normalizarHashtags(String(d.glosasHashtags ?? (base?.glosas?.hashtags || []).join(" ")).split(/\s+/).filter(Boolean)),
       personaje: { nombre: String(d.glosasNombre ?? base?.glosas?.personaje?.nombre ?? "La Garza").trim() || "La Garza", cargo: String(d.glosasCargo ?? base?.glosas?.personaje?.cargo ?? "").trim() },
     };
+    // Franjas de la glosa (glosas.franjas): solo las que siguen en las franjas de la cuenta; sin ninguna, sin reserva.
+    if (Array.isArray(config.glosas.franjas)) {
+      const reservadas = config.glosas.franjas.filter((h) => config.franjas.includes(h));
+      if (reservadas.length) config.glosas.franjas = reservadas;
+      else delete config.glosas.franjas;
+    }
   } else {
     delete config.glosas;
   }

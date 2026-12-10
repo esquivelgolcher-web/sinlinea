@@ -376,11 +376,16 @@ test("(ventana) a las 04:20 de Panamá solo la franja de 07:00 está cerca: como
   assert.equal(r.creados[0].programado, "2026-09-07T07:00:00-05:00");
 });
 
-test("(ventana) a las 16:20 solo la de 17:00 (la de 19:30 queda a más de 3 horas): una pieza", async () => {
+test("(ventana) a las 16:20 están cerca la de 17:00 y la de 19:30 (a 3 h 10 min): dos piezas", async () => {
   const raiz = raizTemporal();
   const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("16:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
-  assert.equal(r.creados.length, 1);
-  assert.equal(r.creados[0].programado, "2026-09-07T17:00:00-05:00");
+  assert.deepEqual(r.creados.map((p) => p.programado), ["2026-09-07T17:00:00-05:00", "2026-09-07T19:30:00-05:00"]);
+});
+
+test("(ventana) a las 13:20 solo la de 14:30 (la de 17:00 queda a 3 h 40 min): una pieza", async () => {
+  const raiz = raizTemporal();
+  const r = await ejecutarGenerar({ config: configAuto(raiz), raiz, ahora: enPanama("13:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });
+  assert.deepEqual(r.creados.map((p) => p.programado), ["2026-09-07T14:30:00-05:00"]);
 });
 
 test("(ventana) a las 22:20 ninguna franja está cerca: no se llama a Claude, no se marca nada como visto y se avisa", async () => {
@@ -436,4 +441,85 @@ test("(ventana) la glosa solo se escribe si queda una franja cercana libre tras 
   });
   assert.equal(r2.resultados.sinlinea.creados[0].programado, "2026-09-07T07:00:00-05:00");
   assert.equal(r2.resultados.sinlinea.glosas.creadas[0].programado, "2026-09-07T09:30:00-05:00");
+});
+
+// Franjas de la glosa (glosas.franjas = 12:00 y 19:30 en Sin Línea): con la aprobación automática, las noticias usan las
+// demás franjas y la glosa solo esas, tanto para el cupo de la corrida como para la hora que recibe.
+function raizReservada(franjasGlosa = ["12:00", "19:30"]) {
+  const raiz = raizTemporal();
+  const ruta = path.join(raiz, "cuentas/sinlinea/config.json");
+  const c = JSON.parse(fs.readFileSync(ruta, "utf8"));
+  const glosas = { ...(c.glosas || {}), activo: true, porDia: 2 };
+  if (franjasGlosa) glosas.franjas = franjasGlosa; else delete glosas.franjas;
+  fs.writeFileSync(ruta, JSON.stringify({ ...c, automatico: { generar: true, publicar: true, aprobar: true }, frases: { ...(c.frases || {}), activo: false }, glosas }, null, 2));
+  return raiz;
+}
+// Cada lectura del feed trae dos notas nuevas, como en un día real.
+function feedDelDia() {
+  let n = 0;
+  return async (url) => {
+    if (url.includes("prensa.com/arc")) {
+      n++;
+      const item = (s) => `<item><title>Nota ${n}${s} del día en Panamá</title><link>https://www.prensa.com/dia/nota-${n}${s}/</link><pubDate>Mon, 07 Sep 2026 09:00:00 GMT</pubDate><description>Texto de la nota ${n}${s} con datos de la noticia.</description></item>`;
+      return `<?xml version="1.0"?><rss version="2.0"><channel><title>La Prensa</title>${item("a")}${item("b")}</channel></rss>`;
+    }
+    if (url === "https://www.laestrella.com.pa/") return "<html></html>";
+    return articulo;
+  };
+}
+async function corrida(raiz, hhmm, { fetch = fetchText, client = clientFalso([0, 1]), escribir = async () => ({ indice: 0, versos: versosGlosa, porQue: "x" }) } = {}) {
+  return (await generarCuentas({
+    configuracion: cargarConfiguracion(raiz), raiz, ahora: enPanama(hhmm), fetchText: fetch, client, render: renderEn10, renderGlosa: renderEn10, log,
+    escribirGlosaDe: () => escribir,
+  })).resultados.sinlinea;
+}
+
+test("(glosas.franjas) 04:20: la noticia va a las 07:00 y no hay franja de glosa cerca", async () => {
+  const raiz = raizReservada();
+  let pedida = false;
+  const r = await corrida(raiz, "04:20", { escribir: async () => { pedida = true; return null; } });
+  assert.deepEqual(r.creados.map((p) => p.programado), ["2026-09-07T07:00:00-05:00"]);
+  assert.equal(r.glosas.motivo, "sin-franjas-proximas");
+  assert.equal(pedida, false);
+});
+
+test("(glosas.franjas) 10:20: la de 12:00 es de la glosa: ninguna noticia (sin llamar a Claude) y la glosa a las 12:00", async () => {
+  const raiz = raizReservada();
+  const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
+  escribirPost(path.join(raiz, "posts"), { ...base, id: `${base.id.slice(0, -4)}0d01`, cuenta: "sinlinea", estado: "publicado", programado: "2026-09-07T12:00:00.000Z", publicacion: { idMedia: "1", permalink: "https://i.test/1", fecha: "2026-09-07T12:00:00.000Z" }, fuente: { ...base.fuente, url: "https://www.prensa.com/vieja/" }, creado: "2026-09-07T09:20:00.000Z" });
+  const r = await corrida(raiz, "10:20", { client: clienteQueNoSeLlama });
+  assert.equal(r.motivo, "sin-franjas-proximas");
+  assert.equal(r.glosas.creadas[0].programado, "2026-09-07T12:00:00-05:00");
+});
+
+test("(glosas.franjas) 13:20: la noticia a las 14:30; 16:20: noticia a las 17:00 y glosa a las 19:30; 19:20: nada", async () => {
+  const raiz = raizReservada();
+  const feed = feedDelDia();
+  const a = await corrida(raiz, "13:20", { fetch: feed });
+  assert.deepEqual(a.creados.map((p) => p.programado), ["2026-09-07T14:30:00-05:00"]);
+  const b = await corrida(raiz, "16:20", { fetch: feed });
+  assert.deepEqual(b.creados.map((p) => p.programado), ["2026-09-07T17:00:00-05:00"]);
+  assert.equal(b.glosas.creadas[0].programado, "2026-09-07T19:30:00-05:00");
+  const c = await corrida(raiz, "19:20", { fetch: feed, client: clienteQueNoSeLlama, escribir: async () => { throw new Error("no se debía escribir glosa"); } });
+  assert.equal(c.motivo, "sin-franjas-proximas");
+  assert.equal(c.glosas.motivo, "sin-franjas-proximas");
+});
+
+test("(glosas.franjas) un día entero de corridas cada 3 horas: 4 noticias y 2 glosas, sin choques de franja", async () => {
+  const raiz = raizReservada();
+  const feed = feedDelDia();
+  for (const h of ["01:20", "04:20", "07:20", "10:20", "13:20", "16:20", "19:20", "22:20"]) await corrida(raiz, h, { fetch: feed });
+  const posts = leerPosts(path.join(raiz, "posts"));
+  assert.ok(posts.every((p) => p.estado === "programado" && p.aprobacion?.modo === "automatico"), posts.map((p) => `${p.id} ${p.estado}`).join("\n"));
+  const horas = (f) => posts.filter(f).map((p) => p.programado).sort();
+  assert.deepEqual(horas((p) => p.formato !== "glosa"), ["2026-09-07T07:00:00-05:00", "2026-09-07T09:30:00-05:00", "2026-09-07T14:30:00-05:00", "2026-09-07T17:00:00-05:00"]);
+  assert.deepEqual(horas((p) => p.formato === "glosa"), ["2026-09-07T12:00:00-05:00", "2026-09-07T19:30:00-05:00"]);
+  assert.equal(new Set(posts.map((p) => Date.parse(p.programado))).size, 6);
+});
+
+test("(glosas.franjas) sin glosas.franjas nada cambia: a las 16:20 las noticias toman 17:00 y 19:30 y no queda franja para la glosa", async () => {
+  const raiz = raizReservada(null);
+  const r = await corrida(raiz, "16:20");
+  assert.deepEqual(r.creados.map((p) => p.programado), ["2026-09-07T17:00:00-05:00", "2026-09-07T19:30:00-05:00"]);
+  assert.equal(r.glosas.motivo, "sin-franjas-proximas");
 });

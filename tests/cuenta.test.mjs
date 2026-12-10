@@ -274,3 +274,15 @@ test("(autoaprobar) configDesdeFormulario conserva automatico.aprobar aunque el 
   const sin = { ...configDesdeFormulario(datos), automatico: { generar: true, publicar: true } };
   assert.equal("aprobar" in configDesdeFormulario({ ...datos, generar: true, publicar: true }, sin).automatico, false, "no se inventa la clave");
 });
+
+test("(glosas.franjas) el formulario conserva las franjas de la glosa que siguen en las franjas de la cuenta", () => {
+  const crudo = JSON.parse(fs.readFileSync("cuentas/sinlinea/config.json", "utf8"));
+  const f = formularioDesdeConfig("sinlinea", crudo, "# editorial");
+  assert.deepEqual(configDesdeFormulario(f, crudo).glosas.franjas, ["12:00", "19:30"]);
+  const sin1930 = configDesdeFormulario({ ...f, franjas: ["07:00", "09:30", "12:00", "14:30", "17:00"] }, crudo);
+  assert.deepEqual(sin1930.glosas.franjas, ["12:00"], "una hora quitada de las franjas deja de estar reservada");
+  assert.doesNotThrow(() => validarCuenta(sin1930, "sinlinea"));
+  const ninguna = configDesdeFormulario({ ...f, franjas: ["08:00", "18:00"] }, crudo);
+  assert.equal("franjas" in ninguna.glosas, false, "sin ninguna franja reservada, la glosa usa las de siempre");
+  assert.doesNotThrow(() => validarCuenta(ninguna, "sinlinea"));
+});

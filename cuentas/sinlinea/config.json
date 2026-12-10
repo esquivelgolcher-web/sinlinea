@@ -75,6 +75,10 @@
       "nombre": "La Garza María",
       "cargo": "comentarista del Palacio"
     },
-    "diseno": "escrita"
+    "diseno": "escrita",
+    "franjas": [
+      "12:00",
+      "19:30"
+    ]
   }
 }

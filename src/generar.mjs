@@ -82,7 +82,8 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
     return { creados: [], motivo: "pendientes" };
   }
   // Noticia fresca: con la aprobación automática se escribe cerca de su hora. Como mucho una pieza por franja libre de
-  // las próximas VENTANA_GENERACION_HORAS horas; sin ninguna, no se llama a Claude ni se marcan noticias como vistas.
+  // las próximas VENTANA_GENERACION_HORAS horas (sin las reservadas a la glosa, glosas.franjas); sin ninguna, no se llama
+  // a Claude ni se marcan noticias como vistas.
   let libres = null;
   if (autoaprobar) {
     libres = franjasLibresProximas({ config, ocupadas: franjasOcupadas(posts), ahora });
@@ -334,7 +335,7 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
     }
     // Con la aprobación automática, la glosa solo se escribe si le queda una franja cercana tras las noticias (ventana
     // de generación, src/lib/autoaprobar.mjs).
-    if (aprobacionAutomaticaActiva(config) && !franjasLibresProximas({ config, ocupadas: [...franjasOcupadas(posts), ...ocupadas], ahora }).length) {
+    if (aprobacionAutomaticaActiva(config) && !franjasLibresProximas({ config, ocupadas: [...franjasOcupadas(posts), ...ocupadas], ahora, tipo: "glosa" }).length) {
       log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${VENTANA_GENERACION_HORAS} h; no se escribe la glosa.`);
       return { creadas: [], motivo: "sin-franjas-proximas" };
     }

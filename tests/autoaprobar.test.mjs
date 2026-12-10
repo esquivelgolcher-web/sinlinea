@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { aprobacionAutomaticaActiva, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS } from "../src/lib/autoaprobar.mjs";
+import { aprobacionAutomaticaActiva, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS, franjasReservadasGlosa } from "../src/lib/autoaprobar.mjs";
 
 const FRANJAS_SL = ["07:00", "09:30", "12:00", "14:30", "17:00", "19:30"];
 const config = { cuenta: "sinlinea", zonaHoraria: "America/Panama", franjas: FRANJAS_SL, automatico: { generar: true, publicar: true, aprobar: true } };
@@ -107,16 +107,53 @@ test("vencidoAutomatico: no descarta un post con destinos ya tocados", async () 
 });
 
 // Ventana de generación: con la aprobación automática, cada corrida crea como mucho una pieza por franja libre que
-// empiece dentro de las próximas 3 horas (con el mismo margen de 15 minutos con que se programa).
+// empiece dentro de las próximas 3,5 horas (con el mismo margen de 15 minutos con que se programa). Con la corrida a las
+// :20 cada 3 horas, la de las 16:20 ve las de 17:00 y 19:30.
 const panama = (hhmm, dia = "2026-12-10") => new Date(`${dia}T${hhmm}:00-05:00`);
-test("franjasLibresProximas: solo las franjas libres de las próximas 3 horas", () => {
-  assert.equal(VENTANA_GENERACION_HORAS, 3);
+test("franjasLibresProximas: solo las franjas libres de las próximas 3,5 horas", () => {
+  assert.equal(VENTANA_GENERACION_HORAS, 3.5);
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("04:20") }), ["2026-12-10T07:00:00-05:00"]);
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("22:20") }), []);
-  assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("16:20") }), ["2026-12-10T17:00:00-05:00"], "19:30 queda a 3 h 10 min");
+  assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("16:20") }), ["2026-12-10T17:00:00-05:00", "2026-12-10T19:30:00-05:00"], "19:30 queda a 3 h 10 min");
+  assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("13:20") }), ["2026-12-10T14:30:00-05:00"], "17:00 queda a 3 h 40 min");
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("06:40") }), ["2026-12-10T07:00:00-05:00", "2026-12-10T09:30:00-05:00"]);
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("19:20") }), [], "19:30 cae dentro del margen de 15 minutos");
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: ["2026-12-10T12:00:00.000Z"], ahora: panama("04:20") }), [], "la de 07:00 ya está programada");
   assert.deepEqual(franjasLibresProximas({ config: { ...config, franjas: [] }, ocupadas: [], ahora: panama("04:20") }), []);
-  assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("16:20"), horas: 4 }), ["2026-12-10T17:00:00-05:00", "2026-12-10T19:30:00-05:00"]);
+  assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("13:20"), horas: 3 }), ["2026-12-10T14:30:00-05:00"]);
+});
+
+// Franjas de la glosa (glosas.franjas): con la aprobación automática y las glosas activas, esas horas son solo de la
+// glosa; las noticias (y todo lo que no es glosa) usan las demás.
+const reservada = { ...config, glosas: { activo: true, porDia: 2, franjas: ["12:00", "19:30"] } };
+test("franjasReservadasGlosa: solo con aprobación automática, glosas activas y glosas.franjas", () => {
+  assert.deepEqual(franjasReservadasGlosa(reservada), ["12:00", "19:30"]);
+  assert.equal(franjasReservadasGlosa({ ...reservada, glosas: { ...reservada.glosas, activo: false } }), null);
+  assert.equal(franjasReservadasGlosa({ ...reservada, automatico: { generar: true, publicar: false, aprobar: true } }), null);
+  assert.equal(franjasReservadasGlosa({ ...reservada, glosas: { activo: true } }), null);
+  assert.equal(franjasReservadasGlosa(config), null);
+});
+
+test("franjasLibresProximas con glosas.franjas: las noticias no ven las reservadas y la glosa solo ve esas", () => {
+  const ver = (hhmm, tipo) => franjasLibresProximas({ config: reservada, ocupadas: [], ahora: panama(hhmm), tipo });
+  assert.deepEqual(ver("04:20"), ["2026-12-10T07:00:00-05:00"]);
+  assert.deepEqual(ver("04:20", "glosa"), []);
+  assert.deepEqual(ver("10:20"), [], "la de 12:00 es de la glosa y la de 14:30 queda fuera");
+  assert.deepEqual(ver("10:20", "glosa"), ["2026-12-10T12:00:00-05:00"]);
+  assert.deepEqual(ver("13:20"), ["2026-12-10T14:30:00-05:00"]);
+  assert.deepEqual(ver("16:20"), ["2026-12-10T17:00:00-05:00"]);
+  assert.deepEqual(ver("16:20", "glosa"), ["2026-12-10T19:30:00-05:00"]);
+  assert.deepEqual(ver("19:20"), []);
+  assert.deepEqual(ver("19:20", "glosa"), []);
+});
+
+test("programarAutomatico con glosas.franjas: la noticia salta la franja de la glosa y la glosa va a la suya", () => {
+  const noticia = programarAutomatico(borrador, { config: reservada, ocupadas: [], ahora: panama("10:20") });
+  assert.equal(noticia.programado, "2026-12-10T14:30:00-05:00", "12:00 está reservada para la glosa");
+  const glosa = programarAutomatico({ ...borrador, formato: "glosa" }, { config: reservada, ocupadas: [], ahora: panama("10:20") });
+  assert.equal(glosa.programado, "2026-12-10T12:00:00-05:00");
+  const despues = programarAutomatico({ ...borrador, formato: "glosa" }, { config: reservada, ocupadas: [glosa.programado], ahora: panama("10:20") });
+  assert.equal(despues.programado, "2026-12-10T19:30:00-05:00", "solo las franjas de la glosa");
+  const sinReserva = programarAutomatico(borrador, { config, ocupadas: [], ahora: panama("10:20") });
+  assert.equal(sinReserva.programado, "2026-12-10T12:00:00-05:00", "sin glosas.franjas, como siempre");
 });
