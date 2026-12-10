@@ -99,7 +99,7 @@ test("obtenerFotoDeNota: guarda la og:image como fotos/<id>.jpg", async () => {
   assert.ok(fs.existsSync(path.join(raiz, "fotos", "abc123.jpg")));
   const meta = await sharp(path.join(raiz, "fotos", "abc123.jpg")).metadata();
   assert.equal(meta.format, "jpeg");
-  assert.ok(meta.width <= 1600);
+  assert.ok(meta.width <= 1200);
 });
 
 test("obtenerFotoDeNota: og:image de IA se descarta y gana la de twitter", async () => {
@@ -180,4 +180,43 @@ test("obtenerFotoDeNota: el pie se encuentra con data-src y nombre codificado, y
   });
   assert.equal(r.foto, null);
   assert.match(r.descartes[0].motivo, /IA|ilustraci/);
+});
+
+test("senalDeIA: metadatos IPTC de IA sin importar mayúsculas, también compuestos (relleno generativo) y C2PA", () => {
+  for (const valor of ["trainedAlgorithmicMedia", "compositeWithTrainedAlgorithmicMedia", "algorithmicMedia"]) {
+    const bytes = Buffer.concat([fotoBuena.subarray(0, 200), Buffer.from(`DigitalSourceType="${valor}"`, "latin1"), fotoBuena.subarray(200)]);
+    assert.ok(senalDeIA({ url: "https://x.com/foto.jpg", bytes }), valor);
+  }
+  const c2pa = Buffer.concat([
+    Buffer.from("jumbc2pa\0c2pa.actions\0digitalSourceType", "latin1"),
+    Buffer.from("http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia", "latin1"),
+  ]);
+  assert.ok(senalDeIA({ url: "https://x.com/foto.jpg", bytes: c2pa }));
+});
+
+test("senalDeIA: el pie que nombra una herramienta de IA delata la imagen", () => {
+  for (const pie of [
+    "Imagen hecha con Gemini", "Imagen creada con Midjourney", "Foto: DALL-E", "Foto: DALLE", "Hecha con ChatGPT",
+    "Adobe Firefly", "Generada en Stable Diffusion", "stable-diffusion",
+  ]) assert.ok(senalDeIA({ url: "https://x.com/foto.jpg", pie }), pie);
+  assert.equal(senalDeIA({ url: "https://x.com/foto.jpg", pie: "Signo Géminis en el horóscopo del ministro" }), null);
+  assert.equal(senalDeIA({ url: "https://x.com/foto.jpg", pie: "El diputado Geminiano Pérez en el pleno" }), null);
+});
+
+test("candidatasDeArticulo: src no se confunde con data-src y se revisan todas las variantes", () => {
+  const pagina = `<meta property="og:image" content="https://x.com/img/b.jpg">
+<figure><img data-src="https://x.com/img/otra.jpg" src="https://x.com/img/b.jpg" alt="Imagen generada con IA"><figcaption>Creada con Midjourney</figcaption></figure>`;
+  const [c] = candidatasDeArticulo(pagina, URL_NOTA);
+  assert.match(c.pie, /generada con IA/);
+  assert.match(c.pie, /Midjourney/);
+  assert.ok(senalDeIA(c));
+});
+
+test("obtenerFotoDeNota: la foto se guarda a 1200 px de ancho como máximo", async () => {
+  const { raiz, fetchText } = entorno();
+  const grande = await sharp({ create: { width: 2400, height: 1600, channels: 3, background: "#567" } }).jpeg().toBuffer();
+  const r = await obtenerFotoDeNota({ id: "g1", url: URL_NOTA, medio: "M", raiz, fetchText, fetchImpl: fetchImplDe({ [OG]: grande }) });
+  assert.equal(r.foto.ancho, 1200);
+  const meta = await sharp(path.join(raiz, "fotos", "g1.jpg")).metadata();
+  assert.equal(meta.width, 1200);
 });

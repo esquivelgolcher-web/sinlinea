@@ -7,7 +7,7 @@ import { meta } from "./articulo.mjs";
 import { decodeEntities } from "./util.mjs";
 
 const ANCHO_MINIMO = 600;
-const ANCHO_MAXIMO = 1600;
+const ANCHO_MAXIMO = 1200; // la foto se ve a 940 px: más ancho solo engorda el historial de git
 
 function absoluta(valor, base) {
   try { return new URL(decodeEntities(String(valor || "")).trim(), base).href; } catch { return ""; }
@@ -26,9 +26,11 @@ function pieDe(html, url) {
   const imgs = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
   const conNombre = (tag) => {
     const valores = [];
+    // (?<![\w-]): «src» no casa dentro de «data-src»; se revisan todas las apariciones de cada atributo.
     for (const attr of ["src", "data-src", "data-lazy-src", "data-original", "srcset", "data-srcset"]) {
-      const m = tag.match(new RegExp(`\\b${attr}\\s*=\\s*["']([^"']*)["']`, "i"));
-      if (m) valores.push(decodeEntities(m[1]));
+      for (const m of tag.matchAll(new RegExp(`(?<![\\w-])${attr}\\s*=\\s*["']([^"']*)["']`, "gi"))) {
+        valores.push(decodeEntities(m[1]));
+      }
     }
     return valores.some((v) => {
       let dec = v;
@@ -65,6 +67,10 @@ export function candidatasDeArticulo(html, urlArticulo) {
 }
 
 const NOMBRES_IA = /gemini|ai-generated|generated-image|dall-e|dalle|midjourney|chatgpt|firefly|stable-diffusion/i;
+// En el pie, la herramienta como palabra suelta («Foto: DALL-E», «hecha con Gemini»), no dentro de otra («Geminiano»).
+const PIE_HERRAMIENTA_IA = /\b(gemini|midjourney|dall-?e|chatgpt|firefly|stable[\s-]diffusion|ai-generated|generated-image)\b/i;
+// IPTC DigitalSourceType (XMP o C2PA): trainedAlgorithmicMedia, compositeWithTrainedAlgorithmicMedia, algorithmicMedia.
+const METADATOS_IA = /algorithmicmedia/i;
 const PIE_IA_MAYUS = /\bIA\b/;
 const PIE_IA = /inteligencia artificial|generad[ao]s? (con|por)|ilustraci[oó]n|imagen ilustrativa/i;
 
@@ -73,9 +79,11 @@ export function senalDeIA({ url, pie = "", bytes = null }) {
   const n = nombre.match(NOMBRES_IA);
   if (n) return `nombre o URL con «${n[0]}»`;
   if (bytes) {
-    const m = Buffer.from(bytes).toString("latin1").match(/trainedAlgorithmicMedia|algorithmicMedia/);
+    const m = Buffer.from(bytes).toString("latin1").match(METADATOS_IA);
     if (m) return `metadatos de IA («${m[0]}»)`;
   }
+  const h = String(pie || "").match(PIE_HERRAMIENTA_IA);
+  if (h) return `el pie de foto nombra una herramienta de IA («${h[0]}»)`;
   if (PIE_IA_MAYUS.test(pie) || PIE_IA.test(pie)) return "el pie de foto indica IA o ilustración";
   return null;
 }
