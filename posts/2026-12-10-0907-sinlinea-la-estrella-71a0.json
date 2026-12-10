@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0907-sinlinea-la-estrella-71a0",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/azuero-vuelve-a-temblar-reportan-dos-sismos-de-magnitudes-45-y-43-LP27935853",
@@ -40,7 +40,11 @@
     "error": null
   },
   "programado": "2026-12-10T19:30:00.000Z",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "cc748459-46f0-48de-bfb7-bd8498ad41da",
+    "permalink": "https://www.instagram.com/p/DgyVFCKIPPN/",
+    "fecha": "2026-12-10T23:24:36.309Z"
+  },
   "error": null,
   "creado": "2026-12-10T14:07:35.247Z",
   "actualizado": "2026-12-10T23:24:36.309Z",
@@ -56,17 +60,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "enviando",
-        "inicio": "2026-12-10T23:24:36.309Z",
-        "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": "cc748459-46f0-48de-bfb7-bd8498ad41da",
-        "via": "blotato"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "cc748459-46f0-48de-bfb7-bd8498ad41da",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DgyVFCKIPPN/",
+        "fecha": "2026-12-10T23:24:36.309Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
