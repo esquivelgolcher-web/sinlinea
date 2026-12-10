@@ -65,11 +65,15 @@
         "fase": "enviando",
         "inicio": "2026-12-10T23:24:36.309Z",
         "actualizado": "2026-12-10T23:24:36.309Z",
-        "contenedorId": null,
+        "contenedorId": "f981ffd8-d23b-440c-8089-0221b7fb8c8e",
         "via": "blotato"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #LaGarzaMaría)",
+        "fecha": "2026-12-10T23:24:36.309Z"
+      }
     }
   }
 }
