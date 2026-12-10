@@ -124,6 +124,15 @@ export function validarPost(post) {
   if (post.plantilla !== undefined) exigir(PLANTILLAS.includes(post.plantilla), `plantilla "${post.plantilla}" desconocida (${PLANTILLAS.join(", ")})`);
   if (post.dato !== undefined && post.dato !== null) exigir(erroresDeDato(post.dato).length === 0, `dato inválido: ${erroresDeDato(post.dato)[0]}`);
   if (post.plantilla === "dato") exigir(post.dato && erroresDeDato(post.dato).length === 0, "dato: la plantilla dato necesita cifra y frase");
+  if (post.foto !== undefined && post.foto !== null) {
+    const f = post.foto;
+    exigir(
+      f && typeof f === "object" && typeof f.ruta === "string" && f.ruta && typeof f.medio === "string" && f.medio
+        && typeof f.origen === "string" && /^https?:\/\//.test(f.origen)
+        && (f.ancho === undefined || (Number.isInteger(f.ancho) && f.ancho > 0)) && (f.alto === undefined || (Number.isInteger(f.alto) && f.alto > 0)),
+      "foto debe tener ruta, origen (http/https) y medio válidos"
+    );
+  }
   if (post.glosa !== undefined && post.glosa !== null) {
     const g = post.glosa;
     exigir(g && typeof g === "object" && Array.isArray(g.versos) && g.versos.length === 4 && g.versos.every((v) => typeof v === "string" && v.trim()), "glosa.versos debe tener cuatro versos con texto");
@@ -148,6 +157,11 @@ export function rutaImagen(id) {
 
 export function rutaIlustracion(id) {
   return `public/ilus/${id}.jpg`;
+}
+
+// Foto real del periódico de una noticia «escrita» (relativa a la raíz de la cuenta, no se publica tal cual).
+export function rutaFoto(id) {
+  return `fotos/${id}.jpg`;
 }
 
 export function urlImagen(baseUrl, id) {
@@ -247,6 +261,7 @@ export function archivar(dir, { ahora, dias, zona = ZONA_PANAMA, raiz = path.dir
     fs.mkdirSync(destino, { recursive: true });
     fs.renameSync(path.join(dir, `${p.id}.json`), path.join(destino, `${p.id}.json`));
     fs.rmSync(path.join(raiz, "public", "ilus", `${p.id}.jpg`), { force: true });
+    fs.rmSync(path.join(raiz, rutaFoto(p.id)), { force: true });
     movidos.push(p.id);
   }
   return movidos;

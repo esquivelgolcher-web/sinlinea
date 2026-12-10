@@ -37,7 +37,7 @@ export function hashImagen(post, version) {
   // Plantillas dato y titular: la imagen depende de cuál es y de la cifra. La foto (o un post sin el campo) no añade
   // nada, así que ningún post anterior cambia de huella ni se redibuja.
   const plantilla = plantillaDe(post);
-  const tarjeta = plantilla === "foto" ? [] : [JSON.stringify([plantilla, plantilla === "dato" ? [post.dato?.cifra ?? "", post.dato?.frase ?? ""] : null])];
+  const tarjeta = plantilla === "foto" ? [] : [JSON.stringify([plantilla, plantilla === "dato" ? [post.dato?.cifra ?? "", post.dato?.frase ?? ""] : plantilla === "escrita" ? post.foto?.ruta ?? null : null])];
   // Formato glosa: la imagen son los cuatro versos.
   const glosa = post.glosa ? [JSON.stringify(post.glosa.versos)] : [];
   const texto = [...CAMPOS_IMAGEN.map((c) => String(post[c] ?? "")), ilus, frase, ...tarjeta, ...glosa, String(version)].join("\u0000");

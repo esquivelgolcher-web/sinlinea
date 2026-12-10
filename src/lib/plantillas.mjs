@@ -3,8 +3,8 @@
 // iguales. La plantilla la decide el contenido (dato si la noticia gira en torno a una cifra comprobada en el texto) y
 // nunca se repite la del post anterior. Módulo isomorfo (sin node:fs ni node:crypto): lo usa también el panel.
 
-export const PLANTILLAS = Object.freeze(["foto", "dato", "titular"]);
-export const NOMBRES_PLANTILLA = Object.freeze({ foto: "Foto", dato: "Dato", titular: "Titular" });
+export const PLANTILLAS = Object.freeze(["foto", "dato", "titular", "escrita"]);
+export const NOMBRES_PLANTILLA = Object.freeze({ foto: "Foto", dato: "Dato", titular: "Titular", escrita: "Escrita" });
 export const LIMITES_DATO = Object.freeze({ cifraMax: 14, fraseMax: 90 });
 
 // Un post sin el campo (todos los anteriores a las plantillas) es una foto.
@@ -56,6 +56,8 @@ function masReciente(posts) {
 // otra permitida, para que dos tarjetas seguidas nunca se vean iguales.
 export function elegirPlantilla({ permitidas = ["foto"], dato = null, anteriores = [] }) {
   const puede = (p) => permitidas.includes(p);
+  // «escrita» (foto real del periódico, sin IA) no se alterna: si la cuenta la permite, es la única plantilla.
+  if (puede("escrita")) return "escrita";
   if (!permitidas.some((p) => p !== "foto")) return "foto";
   const preferida = dato && puede("dato") ? "dato" : "foto";
   const ultima = masReciente(anteriores);

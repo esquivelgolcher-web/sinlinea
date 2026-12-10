@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   validarPost, leerPosts, escribirPost, nuevoId, crearPost, siguienteVariante, creadosHoy, archivar, rutaImagen, urlImagen,
-  rutaIlustracion,
+  rutaIlustracion, rutaFoto,
 } from "../src/lib/posts.mjs";
 
 const ahora = new Date("2026-09-07T19:20:31Z");
@@ -195,4 +195,20 @@ test("(M2) validarPost acepta imagen.estilo opcional (texto) y rechaza otros tip
   assert.doesNotThrow(() => validarPostM1(conImagen));
   assert.doesNotThrow(() => validarPostM1({ ...conImagen, imagen: { ...conImagen.imagen, estilo: "abcd" } }));
   assert.throws(() => validarPostM1({ ...conImagen, imagen: { ...conImagen.imagen, estilo: 5 } }), /estilo/);
+});
+
+test("rutaFoto devuelve fotos/<id>.jpg", () => {
+  assert.equal(rutaFoto("abc"), "fotos/abc.jpg");
+});
+
+test("archivar borra fotos/<id>.jpg si existe y no falla si no existe", () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), "raiz-"));
+  const dir = path.join(raiz, "posts");
+  const viejo = { ...crearPost({ candidato, redaccion, variante: "negro", ahora: new Date("2026-08-20T10:00:00Z") }), estado: "publicado", actualizado: "2026-08-20T10:00:00.000Z" };
+  const otro = { ...crearPost({ candidato: { ...candidato, url: "https://www.prensa.com/u9/" }, redaccion, variante: "negro", ahora: new Date("2026-08-20T10:00:00Z") }), estado: "descartado", actualizado: "2026-08-20T10:00:00.000Z" };
+  for (const p of [viejo, otro]) escribirPost(dir, p);
+  fs.mkdirSync(path.join(raiz, "fotos"), { recursive: true });
+  fs.writeFileSync(path.join(raiz, "fotos", `${viejo.id}.jpg`), "jpg");
+  assert.doesNotThrow(() => archivar(dir, { ahora, dias: 7 }));
+  assert.ok(!fs.existsSync(path.join(raiz, "fotos", `${viejo.id}.jpg`)));
 });

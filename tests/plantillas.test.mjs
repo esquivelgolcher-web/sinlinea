@@ -13,7 +13,8 @@ import { validarCuenta, cargarCuenta } from "../src/lib/config.mjs";
 const base = JSON.parse(fs.readFileSync("tests/fixtures/post-ejemplo.json", "utf8"));
 
 test("(plantillas) existen foto, dato y titular; un post sin el campo es una foto", () => {
-  assert.deepEqual(PLANTILLAS, ["foto", "dato", "titular"]);
+  assert.deepEqual(PLANTILLAS, ["foto", "dato", "titular", "escrita"]);
+  assert.equal(NOMBRES_PLANTILLA.escrita, "Escrita");
   assert.equal(NOMBRES_PLANTILLA.dato, "Dato");
   assert.equal(plantillaDe({}), "foto");
   assert.equal(plantillaDe({ plantilla: "titular" }), "titular");
@@ -27,7 +28,9 @@ test("(plantillas) por cuenta: sin marca.plantillas solo hay foto; con ella, las
   assert.doesNotThrow(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["foto", "titular"] } }, "sinlinea"));
   assert.throws(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["foto", "collage"] } }, "sinlinea"), /marca\.plantillas/);
   assert.throws(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: [] } }, "sinlinea"), /marca\.plantillas/);
-  assert.throws(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["dato"] } }, "sinlinea"), /marca\.plantillas/, "la foto siempre está: es la de reserva");
+  assert.doesNotThrow(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["dato"] } }, "sinlinea"), "la foto ya no es obligatoria");
+  assert.doesNotThrow(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["escrita"] } }, "sinlinea"));
+  assert.throws(() => validarCuenta({ ...c, marca: { ...c.marca, plantillas: ["inventada"] } }, "sinlinea"), /marca\.plantillas/);
 });
 
 test("(plantillas) el dato necesita cifra corta y frase que la complete, dentro de sus límites", () => {
@@ -97,4 +100,24 @@ test("(plantillas) un post con plantilla y dato es válido; valores raros no", (
   assert.doesNotThrow(() => validarPost(ok));
   assert.throws(() => validarPost({ ...base, plantilla: "collage" }), /plantilla/);
   assert.throws(() => validarPost({ ...base, plantilla: "dato", dato: { cifra: 47 } }), /dato/);
+});
+
+test("(escrita) elegirPlantilla: si la cuenta permite escrita, siempre es escrita, aunque la anterior también lo fuera", () => {
+  assert.equal(elegirPlantilla({ permitidas: ["escrita"], anteriores: [{ plantilla: "escrita", creado: "2026-12-10T12:00:00Z" }] }), "escrita");
+  assert.equal(elegirPlantilla({ permitidas: ["foto", "dato", "titular"], dato: null, anteriores: [] }), "foto");
+});
+
+test("(escrita) hashImagen: sin foto no cambia; con escrita depende de foto.ruta", () => {
+  assert.equal(hashImagen(base, 1), "1278419ceca36c12", "la huella de un post sin foto no puede moverse");
+  const A = { ruta: "fotos/a.jpg", origen: "https://a.com/a.jpg", medio: "La Prensa" };
+  const B = { ...A, ruta: "fotos/b.jpg" };
+  assert.notEqual(hashImagen({ ...base, plantilla: "escrita", foto: A }, 1), hashImagen({ ...base, plantilla: "escrita", foto: B }, 1));
+  assert.notEqual(hashImagen({ ...base, plantilla: "escrita", foto: A }, 1), hashImagen(base, 1));
+});
+
+test("(escrita) validarPost: el campo foto", () => {
+  assert.doesNotThrow(() => validarPost({ ...base, foto: null }));
+  assert.doesNotThrow(() => validarPost({ ...base, plantilla: "escrita", foto: { ruta: "fotos/x.jpg", origen: "https://a.com/f.jpg", medio: "La Prensa", ancho: 1200, alto: 800 } }));
+  assert.throws(() => validarPost({ ...base, foto: { ruta: 5 } }), /foto/);
+  assert.throws(() => validarPost({ ...base, foto: { ruta: "fotos/x.jpg", origen: "ftp://x", medio: "M" } }), /foto/);
 });
