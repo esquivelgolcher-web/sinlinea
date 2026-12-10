@@ -68,6 +68,11 @@ async function medir(post, config = cfg) {
         lineasVersos: visible(v) ? Math.round(v.getBoundingClientRect().height / parseFloat(getComputedStyle(v).lineHeight)) : 0,
         firma: visible(q(".firma")) ? q(".firma").textContent : "",
         pie: visible(q(".pie")) ? q(".pie").textContent : "",
+        sobre: q("#sobre")?.textContent ?? "",
+        credito: q(".credito")?.textContent ?? "",
+        lineasPie: visible(q(".pie")) ? Math.round(q(".pie").getBoundingClientRect().height / parseFloat(getComputedStyle(q(".pie")).lineHeight)) : 0,
+        pieRecortado: visible(q(".pie")) ? q(".pie").scrollHeight > q(".pie").clientHeight + 1 || q(".pie").scrollWidth > q(".pie").clientWidth + 1 : false,
+        creditoCaja: q(".credito") && q(".credito").getClientRects().length ? (() => { const r = [...q(".credito").getClientRects()]; return { top: Math.min(...r.map((x) => x.top)), bottom: Math.max(...r.map((x) => x.bottom)), left: Math.min(...r.map((x) => x.left)), right: Math.max(...r.map((x) => x.right)) }; })() : null,
         cajas: { perfil: caja(".perfil"), titular: caja(".titular"), versos: caja(".versos"), firma: caja(".firma"), foto: caja(".foto"), pie: caja(".pie") },
       };
     });
@@ -186,4 +191,25 @@ test("(escrita) renderizarGlosa usa escrita.html con glosas.diseno «escrita» y
     assert.notDeepEqual(fs.readFileSync(path.join(raiz, g.ruta)), fs.readFileSync(path.join(raiz, escrita.ruta)), `${nombre}: se dibuja con garza.html`);
   }
   assert.notEqual(conEscrita.estilo, (await renderizarGlosa(glosa, { config: cfgGarza, navegador, raiz, destino: "public/img/g2.jpg" })).estilo, "cambiar el diseño de la glosa cambia su sello: REGENERAR la redibuja");
+});
+
+test("(escrita) glosa con un «Sobre:» larguísimo: se acorta el titular comentado, nunca el crédito «Foto: <medio>»", async () => {
+  const sobre = "La Asamblea Nacional aprueba en tercer debate el proyecto de ley que reforma el Código Electoral, cambia el financiamiento público de los partidos, endurece las sanciones por propaganda anticipada y fija nuevas reglas para las candidaturas de libre postulación en las elecciones de 2029";
+  const larga = { ...glosa, glosa: { ...glosa.glosa, sobre: { ...glosa.glosa.sobre, titular: sobre } } };
+  const m = await medir(larga);
+  assert.equal(m.error, "");
+  assert.equal(m.credito, "Foto: La Estrella de Panamá", "el crédito va entero, en su propio elemento");
+  assert.ok(m.pie.endsWith(" · Foto: La Estrella de Panamá"), m.pie);
+  assert.ok(m.sobre.startsWith("Sobre: La Asamblea Nacional") && m.sobre.endsWith("…"), `se acorta el «Sobre:»: ${m.sobre}`);
+  assert.ok(m.lineasPie <= 2, `el pie ocupa ${m.lineasPie} líneas`);
+  assert.equal(m.pieRecortado, false, "nada del pie queda oculto");
+  assert.ok(m.creditoCaja && m.creditoCaja.top >= m.cajas.pie.top - 1 && m.creditoCaja.bottom <= m.cajas.pie.bottom + 1, "el crédito se ve dentro del pie");
+  assert.ok(m.creditoCaja.bottom <= 1350 && m.creditoCaja.right <= 1080 - 70 + 1, "y dentro de la hoja");
+  // Sin foto no hay crédito que proteger, pero el «Sobre:» se acorta igual a dos líneas.
+  const s = await medir({ ...larga, foto: null });
+  assert.equal(s.credito, "");
+  assert.ok(s.lineasPie <= 2 && s.sobre.endsWith("…"));
+  const raiz = raizTemporal();
+  const r = await renderizarEscrita(larga, { config: cfg, navegador, raiz });
+  fs.copyFileSync(path.join(raiz, r.ruta), path.join("temp", "preview-escrita-glosa-sobre-largo.jpg"));
 });

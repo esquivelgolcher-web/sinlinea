@@ -99,10 +99,7 @@ export function datosDeRender(post, config, { logoUrl, ilustracionUrl = null }) 
 }
 
 export function construirHtml(post, config, { plantilla, baseHref, logoUrl, ilustracionUrl = null }) {
-  const json = JSON.stringify(datosDeRender(post, config, { logoUrl, ilustracionUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeRender(post, config, { logoUrl, ilustracionUrl }));
 }
 
 export const MENSAJES_NO_CABE = {
@@ -130,6 +127,39 @@ export async function abrirNavegador() {
   return chromium.launch();
 }
 
+// Mete los datos de la pieza en una plantilla: la base de las rutas relativas y el JSON del <script id="datos">
+// (con "</" escapado para que un texto no pueda cerrar el script).
+export function inyectarDatos(plantilla, baseHref, datos) {
+  const json = JSON.stringify(datos).replace(/<\//g, "<\\/");
+  return plantilla
+    .replace("__BASE__", () => baseHref)
+    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+}
+
+// Dibuja un HTML ya armado en una imagen 1080x1350: lo escribe en <raiz>/temp/render/<id>.html, espera a que la
+// plantilla marque data-listo, convierte su data-error en TEXTO_NO_CABE (con los mensajes de esa plantilla; sin ellos,
+// los generales) y guarda la captura como JPEG (calidad 88) en <raiz>/<destino>. El HTML temporal se borra siempre.
+async function capturarHtml({ html, id, navegador, raiz, destino, mensajes = null }) {
+  const dirTemp = path.join(raiz, "temp", "render");
+  fs.mkdirSync(dirTemp, { recursive: true });
+  const rutaHtml = path.join(dirTemp, `${id}.html`);
+  fs.writeFileSync(rutaHtml, html);
+  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  try {
+    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
+    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
+    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
+    if (noCabe) throw errorTextoNoCabe(noCabe, mensajes?.[noCabe] ?? null);
+    const png = await page.screenshot({ type: "png", fullPage: false });
+    const rutaSalida = path.join(raiz, destino);
+    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
+    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
+  } finally {
+    await page.close();
+    fs.rmSync(rutaHtml, { force: true });
+  }
+}
+
 export async function renderizarPost(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
   // Plantilla escrita: la publicación escrita con la foto real de la noticia (templates/escrita.html).
   if (plantillaDe(post) === "escrita") return renderizarEscrita(post, { config, navegador, raiz, destino });
@@ -144,25 +174,7 @@ export async function renderizarPost(post, { config, navegador, raiz = process.c
   const baseHref = pathToFileURL(path.resolve(raiz) + path.sep).href;
   const html = construirHtml(post, config, { plantilla, baseHref, logoUrl, ilustracionUrl });
 
-  const dirTemp = path.join(raiz, "temp", "render");
-  fs.mkdirSync(dirTemp, { recursive: true });
-  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
-  fs.writeFileSync(rutaHtml, html);
-
-  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  try {
-    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
-    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
-    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
-    if (noCabe) throw errorTextoNoCabe(noCabe);
-    const png = await page.screenshot({ type: "png", fullPage: false });
-    const rutaSalida = path.join(raiz, destino);
-    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
-    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
-  } finally {
-    await page.close();
-    fs.rmSync(rutaHtml, { force: true });
-  }
+  await capturarHtml({ html, id: post.id, navegador, raiz, destino });
   return {
     ruta: destino,
     url: urlImagen(config.pages.baseUrl, post.id),
@@ -195,10 +207,7 @@ export function datosDeTarjeta(post, config, { logoUrl }) {
 }
 
 export function construirHtmlTarjeta(post, config, { plantilla, baseHref, logoUrl }) {
-  const json = JSON.stringify(datosDeTarjeta(post, config, { logoUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeTarjeta(post, config, { logoUrl }));
 }
 
 export async function renderizarTarjeta(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
@@ -208,24 +217,7 @@ export async function renderizarTarjeta(post, { config, navegador, raiz = proces
   const logoUrl = fs.existsSync(path.join(raiz, rutaLogo)) ? rutaLogo.split(path.sep).join("/") : null;
   const baseHref = pathToFileURL(path.resolve(raiz) + path.sep).href;
   const html = construirHtmlTarjeta(post, config, { plantilla, baseHref, logoUrl });
-  const dirTemp = path.join(raiz, "temp", "render");
-  fs.mkdirSync(dirTemp, { recursive: true });
-  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
-  fs.writeFileSync(rutaHtml, html);
-  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  try {
-    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
-    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
-    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
-    if (noCabe) throw errorTextoNoCabe(noCabe, MENSAJES_NO_CABE_TARJETA[noCabe]);
-    const png = await page.screenshot({ type: "png", fullPage: false });
-    const rutaSalida = path.join(raiz, destino);
-    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
-    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
-  } finally {
-    await page.close();
-    fs.rmSync(rutaHtml, { force: true });
-  }
+  await capturarHtml({ html, id: post.id, navegador, raiz, destino, mensajes: MENSAJES_NO_CABE_TARJETA });
   // El sello de estilo es el del post: si cambian los colores o la sección de la cuenta, la tarjeta se redibuja igual.
   return { ruta: destino, url: urlImagen(config.pages.baseUrl, post.id), hash: hashImagen(post, version), version, estilo: estiloVisual(config, logoUrl), renderizada: new Date().toISOString() };
 }
@@ -252,10 +244,7 @@ export function datosDeFrase(post, config, { logoUrl }) {
 }
 
 export function construirHtmlFrase(post, config, { plantilla, baseHref, logoUrl }) {
-  const json = JSON.stringify(datosDeFrase(post, config, { logoUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeFrase(post, config, { logoUrl }));
 }
 
 // Mismo resultado que renderizarPost (ruta, url, hash, version, estilo, renderizada): la pieza se publica como imagen única.
@@ -267,24 +256,7 @@ export async function renderizarFrase(post, { config, navegador, raiz = process.
   const baseHref = pathToFileURL(path.resolve(raiz) + path.sep).href;
   const html = construirHtmlFrase(post, config, { plantilla, baseHref, logoUrl });
   const estilo = estiloVisual(config, logoUrl, { formato: "frase" });
-  const dirTemp = path.join(raiz, "temp", "render");
-  fs.mkdirSync(dirTemp, { recursive: true });
-  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
-  fs.writeFileSync(rutaHtml, html);
-  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  try {
-    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
-    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
-    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
-    if (noCabe) throw errorTextoNoCabe(noCabe);
-    const png = await page.screenshot({ type: "png", fullPage: false });
-    const rutaSalida = path.join(raiz, destino);
-    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
-    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
-  } finally {
-    await page.close();
-    fs.rmSync(rutaHtml, { force: true });
-  }
+  await capturarHtml({ html, id: post.id, navegador, raiz, destino });
   return { ruta: destino, url: urlImagen(config.pages.baseUrl, post.id), hash: hashImagen(post, version), version, estilo, renderizada: new Date().toISOString() };
 }
 
@@ -318,10 +290,7 @@ export function datosDeGlosa(post, config, { logoUrl, personajeUrl }) {
 }
 
 export function construirHtmlGlosa(post, config, { plantilla, baseHref, logoUrl, personajeUrl }) {
-  const json = JSON.stringify(datosDeGlosa(post, config, { logoUrl, personajeUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeGlosa(post, config, { logoUrl, personajeUrl }));
 }
 
 export async function renderizarGlosa(post, { config, navegador, raiz = process.cwd(), destino = rutaImagen(post.id) }) {
@@ -335,24 +304,7 @@ export async function renderizarGlosa(post, { config, navegador, raiz = process.
   const personajeHuella = huellaPersonaje(config, raiz);
   const baseHref = pathToFileURL(path.resolve(raiz) + path.sep).href;
   const html = construirHtmlGlosa(post, config, { plantilla, baseHref, logoUrl, personajeUrl });
-  const dirTemp = path.join(raiz, "temp", "render");
-  fs.mkdirSync(dirTemp, { recursive: true });
-  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
-  fs.writeFileSync(rutaHtml, html);
-  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  try {
-    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
-    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
-    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
-    if (noCabe) throw errorTextoNoCabe(noCabe);
-    const png = await page.screenshot({ type: "png", fullPage: false });
-    const rutaSalida = path.join(raiz, destino);
-    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
-    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
-  } finally {
-    await page.close();
-    fs.rmSync(rutaHtml, { force: true });
-  }
+  await capturarHtml({ html, id: post.id, navegador, raiz, destino });
   return { ruta: destino, url: urlImagen(config.pages.baseUrl, post.id), hash: hashImagen(post, version), version, estilo: estiloGlosa(config, { logoUrl, personajeUrl, personajeHuella }), renderizada: new Date().toISOString() };
 }
 
@@ -402,14 +354,14 @@ export function datosDeEscrita(post, config, { logoUrl }) {
     firma: glosa ? `— ${[p.nombre || "La Garza", p.cargo].filter(Boolean).join(", ")}` : "",
     fotoUrl: foto ? String(foto.ruta).replace(/\\/g, "/") : null,
     pie: glosa ? [sobre, credito].filter(Boolean).join(" · ") : credito,
+    // El pie por partes: la plantilla puede acortar «Sobre: …», nunca el crédito de la foto.
+    sobre: glosa ? sobre : "",
+    credito,
   };
 }
 
 export function construirHtmlEscrita(post, config, { plantilla, baseHref, logoUrl }) {
-  const json = JSON.stringify(datosDeEscrita(post, config, { logoUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeEscrita(post, config, { logoUrl }));
 }
 
 // Mismo resultado que renderizarTarjeta. El sello de estilo es el que REGENERAR espera: el de la glosa para una glosa y
@@ -426,24 +378,7 @@ export async function renderizarEscrita(post, { config, navegador, raiz = proces
   const estilo = post.formato === "glosa"
     ? estiloGlosa(config, { logoUrl, personajeUrl: urlPersonaje(config, raiz), personajeHuella: huellaPersonaje(config, raiz) })
     : estiloVisual(config, logoUrl);
-  const dirTemp = path.join(raiz, "temp", "render");
-  fs.mkdirSync(dirTemp, { recursive: true });
-  const rutaHtml = path.join(dirTemp, `${post.id}.html`);
-  fs.writeFileSync(rutaHtml, html);
-  const page = await navegador.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-  try {
-    await page.goto(pathToFileURL(rutaHtml).href, { waitUntil: "load" });
-    await page.waitForSelector('body[data-listo="1"]', { timeout: 15000 });
-    const noCabe = await page.evaluate(() => document.body.dataset.error || "");
-    if (noCabe) throw errorTextoNoCabe(noCabe, MENSAJES_NO_CABE_ESCRITA[noCabe]);
-    const png = await page.screenshot({ type: "png", fullPage: false });
-    const rutaSalida = path.join(raiz, destino);
-    fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
-    await sharp(png).jpeg({ quality: 88, progressive: true, mozjpeg: true }).toFile(rutaSalida);
-  } finally {
-    await page.close();
-    fs.rmSync(rutaHtml, { force: true });
-  }
+  await capturarHtml({ html, id: post.id, navegador, raiz, destino, mensajes: MENSAJES_NO_CABE_ESCRITA });
   return { ruta: destino, url: urlImagen(config.pages.baseUrl, post.id), hash: hashImagen(post, version), version, estilo, renderizada: new Date().toISOString() };
 }
 
@@ -481,10 +416,7 @@ export function datosDeDiapositiva(post, config, indice, { logoUrl, ilustracionU
 }
 
 export function construirHtmlCarrusel(post, config, indice, { plantilla, baseHref, logoUrl, ilustracionUrl = null }) {
-  const json = JSON.stringify(datosDeDiapositiva(post, config, indice, { logoUrl, ilustracionUrl })).replace(/<\//g, "<\\/");
-  return plantilla
-    .replace("__BASE__", () => baseHref)
-    .replace(/<script id="datos" type="application\/json">[\s\S]*?<\/script>/, () => `<script id="datos" type="application/json">${json}</script>`);
+  return inyectarDatos(plantilla, baseHref, datosDeDiapositiva(post, config, indice, { logoUrl, ilustracionUrl }));
 }
 
 // Huella del carrusel: cambia si cambian las diapositivas, la atribución, las fuentes o la plantilla.
