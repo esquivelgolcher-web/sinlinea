@@ -484,11 +484,13 @@ function tarjeta({ post, sha }) {
   }
   // Al cambiar de plantilla: el dato solo se muestra para "dato", y la escena solo para "foto". Pasar a foto con una
   // escena escrita enciende la ilustración (REGENERAR la pide a Gemini); pasar a dato o titular la apaga.
+  // Sin selector (una sola plantilla, p. ej. «escrita»), la escena y la casilla de la ilustración de IA se ven solo si
+  // la pieza es de foto.
   const mostrarPlantilla = (alCambiar = false) => {
-    if (!conPlantillas) return;
-    const p = campos.plantilla.value;
-    camposDato.style.display = p === "dato" ? "" : "none";
+    const p = conPlantillas ? campos.plantilla.value : plantillaDe(post);
     for (const n of cuerpo.querySelectorAll(".solo-foto")) n.style.display = p === "foto" ? "" : "none";
+    if (!conPlantillas) return;
+    camposDato.style.display = p === "dato" ? "" : "none";
     if (alCambiar) campos.usar.checked = p === "foto" && Boolean(campos.escena.value.trim());
     const e = p === "dato" ? erroresDeDato(datoDelCampo()) : [];
     avisoDato.textContent = e.length ? e[0] : "La cifra se comprueba contra el texto de la noticia al generar; si la cambias, que siga siendo la del artículo.";
@@ -513,8 +515,8 @@ function tarjeta({ post, sha }) {
     campos.plantilla.addEventListener("change", () => { mostrarPlantilla(true); recordarBorrador(); });
     campos.datoCifra.addEventListener("input", () => mostrarPlantilla());
     campos.datoFrase.addEventListener("input", () => mostrarPlantilla());
-    mostrarPlantilla();
   }
+  mostrarPlantilla();
 
   campos.titular.addEventListener("input", actualizarContador);
   campos.bajada.addEventListener("input", actualizarContador);

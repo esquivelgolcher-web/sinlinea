@@ -22,7 +22,7 @@ const leerPost = (raiz, id) => JSON.parse(fs.readFileSync(path.join(raiz, "posts
 const id = (s) => base0.id.slice(0, -4) + s;
 const escena = { descripcion: "Fachada de la Asamblea Nacional al atardecer", usar: true, ruta: "public/ilus/x.jpg", hashDescripcion: "h", proveedor: null, modelo: null, generada: iso, error: null };
 
-async function montar(prefijo) {
+async function montar(prefijo, { plantillasSl = ["foto", "dato", "titular"], extra = [] } = {}) {
   const raiz = raizConCuentas({ cuentas: ["sinlinea", "prueba"], global: { pages: { baseUrl: "https://prueba.github.io/sinlinea" } }, prefijo });
   for (const d of ["templates", "panel", "src/lib", "public/img"]) fs.mkdirSync(path.join(raiz, d), { recursive: true });
   for (const t of ["templates/post.html", "templates/tarjeta.html"]) fs.copyFileSync(t, path.join(raiz, t));
@@ -30,11 +30,12 @@ async function montar(prefijo) {
   for (const f of fs.readdirSync("src/lib")) fs.copyFileSync(path.join("src/lib", f), path.join(raiz, "src/lib", f));
   const rutaSl = path.join(raiz, "cuentas/sinlinea/config.json");
   const cfgSl = JSON.parse(fs.readFileSync(rutaSl, "utf8"));
-  fs.writeFileSync(rutaSl, JSON.stringify({ ...cfgSl, marca: { ...cfgSl.marca, plantillas: ["foto", "dato", "titular"] } }, null, 2) + "\n");
+  fs.writeFileSync(rutaSl, JSON.stringify({ ...cfgSl, marca: { ...cfgSl.marca, plantillas: plantillasSl } }, null, 2) + "\n");
   const posts = [
     conImagen({ ...base0, id: id("c001"), cuenta: "sinlinea", titular: "Asamblea debate reforma de circuitos", plantilla: "foto", ilustracion: escena }),
     conImagen({ ...base0, id: id("c002"), cuenta: "sinlinea", titular: "47% de hogares comió menos de 3 veces al día", plantilla: "dato", dato: { cifra: "47%", frase: "de los hogares comió menos de 3 veces al día" }, ilustracion: { ...escena, usar: false, ruta: null } }),
     conImagen({ ...base0, id: id("c003"), cuenta: "prueba", titular: "Borrador de una cuenta sin plantillas", ilustracion: escena }),
+    ...extra,
   ];
   for (const p of posts) fs.writeFileSync(path.join(raiz, "posts", `${p.id}.json`), JSON.stringify(p, null, 2));
   const servidor = crearServidor({ raiz });
@@ -122,6 +123,24 @@ test("(plantillas) una cuenta sin plantillas declaradas no ve el selector", asyn
     await t.waitFor();
     assert.equal(await t.locator("select.plantilla").count(), 0);
     assert.equal(await visible(t.locator("label.solo-foto").first()), true, "la escena sigue ahí, como siempre");
+  } finally {
+    await page.close();
+    servidor.close();
+  }
+});
+
+test("(plantillas) una pieza «escrita» (cuenta con esa sola plantilla) no ofrece escena ni ilustración de IA", async () => {
+  const escrita = conImagen({ ...base0, id: id("c004"), cuenta: "sinlinea", titular: "Ministerios alquilan camionetas", plantilla: "escrita", foto: { ruta: "fotos/c004.jpg", origen: "https://a/f.jpg", medio: "La Prensa" }, ilustracion: { ...escena, usar: false, ruta: null } });
+  const { servidor, base } = await montar("panel-plantillas-escrita-", { plantillasSl: ["escrita"], extra: [escrita] });
+  const page = await navegador.newPage();
+  try {
+    await abrirCuenta(page, base, "sinlinea");
+    const t = page.locator(`.tarjeta[data-id="${id("c004")}"]`);
+    await t.waitFor();
+    assert.equal(await t.locator("select.plantilla").count(), 0, "una sola plantilla: sin selector");
+    const solos = t.locator(".solo-foto");
+    assert.equal(await solos.count(), 2);
+    for (let i = 0; i < 2; i++) assert.equal(await visible(solos.nth(i)), false, await describir(solos.nth(i)));
   } finally {
     await page.close();
     servidor.close();
