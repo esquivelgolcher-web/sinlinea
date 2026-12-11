@@ -161,3 +161,17 @@ test("(agenda) C1: aplicarResultadoAgenda — la verdad manda: publicado pone In
   const yaPub = aplicarResultadoAgenda(pub, entrada, { estado: "incierto", motivo: "x" }, a(130));
   assert.equal(yaPub, pub);
 });
+
+// M-b (re-revisión): con Instagram incierto y más de 2 h pasada su hora ya no hay nada que esperar: el mensaje pide decidir.
+test("(agenda) M-b: retirar un agendado incierto más de 2 h después de su hora pide «decide primero el incierto de Instagram»; dentro del plazo, «pudo salir ya»", () => {
+  const p = marcarDestinoIncierto(agendado(), "instagram", { motivo: "sin evidencia" }, iso);
+  const sinIg = (cuando) => aprobarDestinos(p, "2026-12-11T14:30:00-05:00", { versiones: { facebook: versiones.facebook }, imagenSha: "sha" }, cuando);
+  const conIg = (cuando) => aprobarDestinos(p, "2026-12-11T14:30:00-05:00", { versiones, imagenSha: "sha" }, cuando);
+  const omitir = (cuando) => omitirDestino(p, "instagram", cuando);
+  for (const accion of [sinIg, conIg, omitir]) {
+    assert.throws(() => accion(a(121)), (e) => /decide primero el incierto de Instagram/.test(e.message) && !/espera a que se confirme/.test(e.message), accion.name);
+    assert.throws(() => accion(a(60)), /pudo salir ya; espera a que se confirme/, accion.name);
+  }
+  // Un pendiente agendado (no incierto) pasado el plazo sigue diciendo que se espere la confirmación.
+  assert.throws(() => quitarDeColaDestinos(agendado(), a(300)), /pudo salir ya; espera a que se confirme/);
+});

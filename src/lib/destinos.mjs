@@ -34,14 +34,21 @@ function horaCorta(hora) {
 }
 const errorPudoSalir = (intento, extra = "") =>
   new Error(`Instagram está agendado en Blotato para ${horaCorta(intento?.hora)}: pudo salir ya; espera a que se confirme${extra}`);
+// Instagram incierto y pasado el plazo de confirmación: ya no hay nada que esperar; decide el operador.
+const errorDecidirIncierto = (intento) =>
+  new Error(`Instagram está incierto (agendado en Blotato para ${horaCorta(intento?.hora)}, sin confirmación pasadas 2 h): decide primero el incierto de Instagram`);
 
 // Una acción del operador que quita un intento agendado (o que pudo agendarse) de su destino lo guarda aquí: Blotato lo
 // publicaría igual a su hora. PUBLICAR cancela la agenda y quita la entrada; si no puede (ya pasó la hora), anota el
 // resultado (`resultado`) y la entrada se conserva como constancia. Si a la agenda le faltan menos de 2 min (o ya pasó su
 // hora) no se puede retirar: pudo salir ya y hay que esperar a que PUBLICAR lo confirme.
-function retirarAgenda(post, intento, ahoraIso) {
+// `estado`: el del destino que tenía el intento (con un incierto pasado el plazo, el mensaje pide decidirlo).
+function retirarAgenda(post, intento, ahoraIso, estado = "pendiente") {
   if (!esAgenda(intento)) return post;
-  if (agendaPudoSalir(intento, ahoraIso)) throw errorPudoSalir(intento);
+  if (agendaPudoSalir(intento, ahoraIso)) {
+    if (estado === "incierto" && Date.parse(ahoraIso) >= Date.parse(intento.hora) + PLAZO_CONFIRMAR_AGENDA_MS) throw errorDecidirIncierto(intento);
+    throw errorPudoSalir(intento);
+  }
   return { ...post, agendasRetiradas: [...(post.agendasRetiradas || []), { ...clon(intento), retirada: ahoraIso }] };
 }
 // Una agenda retirada bloquea el envío y la agenda de Instagram de su pieza mientras: no tenga resultado (PUBLICAR aún no
@@ -229,7 +236,7 @@ export function aprobarDestinos(post, isoHora, { versiones = {}, imagenHash = po
   for (const [red, d] of Object.entries(anteriores)) {
     if (!esAgenda(d.intento)) continue;
     if (d.estado === "pendiente" && d.intento.fase === "agendado" && destinos[red]?.estado === "pendiente") destinos[red] = { ...destinos[red], intento: d.intento };
-    else conAgendas = retirarAgenda(conAgendas, d.intento, ahoraIso);
+    else conAgendas = retirarAgenda(conAgendas, d.intento, ahoraIso, d.estado);
   }
   return sincronizarLegado({ ...conAgendas, estado: "programado", programado: isoHora, error: null, destinos, actualizado: ahoraIso }, ahoraIso);
 }
@@ -261,7 +268,7 @@ export function omitirDestino(post, red, ahoraIso, { por = "operador" } = {}) {
   if (d.estado === "omitido") return post;
   const restantes = activos(destinosDe(post)).filter(([r]) => r !== red);
   if (!restantes.length) throw new Error(`${nombreRed(red)} es el último destino de la pieza: usa "Quitar de la cola" en su lugar`);
-  return conDestino(retirarAgenda(post, d.intento, ahoraIso), red, { ...d, estado: "omitido", omitido: { fecha: ahoraIso, por }, intento: null }, ahoraIso);
+  return conDestino(retirarAgenda(post, d.intento, ahoraIso, d.estado), red, { ...d, estado: "omitido", omitido: { fecha: ahoraIso, por }, intento: null }, ahoraIso);
 }
 
 // Reintentar solo los destinos en error; publicados, omitidos e inciertos no cambian.
