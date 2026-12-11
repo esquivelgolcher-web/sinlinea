@@ -15,15 +15,44 @@ export const FASES_AGENDA = ["agendando", "agendado"];
 export const FASES_INTENTO = ["reservado", "contenedor", "enviando", ...FASES_AGENDA];
 export const esAgenda = (intento) => Boolean(intento && FASES_AGENDA.includes(intento.fase));
 
+// Márgenes de la agenda (los usa también PUBLICAR): a menos de MARGEN_AGENDA_MS de su hora ya no se cancela (Blotato pudo
+// empezar a publicarla); pasado PLAZO_CONFIRMAR_AGENDA_MS desde la hora sin evidencia, el agendado queda incierto.
+export const MARGEN_AGENDA_MS = 2 * 60 * 1000;
+export const PLAZO_CONFIRMAR_AGENDA_MS = 2 * 60 * 60 * 1000;
+
+// Un intento de agenda pudo salir ya si su hora llegó o falta menos del margen (sin hora legible, también: nunca dos veces).
+export function agendaPudoSalir(intento, ahoraIso) {
+  if (!esAgenda(intento)) return false;
+  const h = Date.parse(intento.hora);
+  return Number.isNaN(h) || Date.parse(ahoraIso) >= h - MARGEN_AGENDA_MS;
+}
+function horaCorta(hora) {
+  const t = Date.parse(hora);
+  if (Number.isNaN(t)) return "una hora desconocida";
+  try { return `las ${new Date(t).toLocaleTimeString("es-PA", { timeZone: "America/Panama", hour: "2-digit", minute: "2-digit", hour12: false })} (hora de Panamá)`; }
+  catch { return new Date(t).toISOString(); }
+}
+const errorPudoSalir = (intento, extra = "") =>
+  new Error(`Instagram está agendado en Blotato para ${horaCorta(intento?.hora)}: pudo salir ya; espera a que se confirme${extra}`);
+
 // Una acción del operador que quita un intento agendado (o que pudo agendarse) de su destino lo guarda aquí: Blotato lo
 // publicaría igual a su hora. PUBLICAR cancela la agenda y quita la entrada; si no puede (ya pasó la hora), anota el
-// resultado (`resultado`) y la entrada se conserva como constancia. Mientras quede alguna sin resolver, PUBLICAR no
-// envía ni agenda esa pieza en Instagram (nunca dos veces).
+// resultado (`resultado`) y la entrada se conserva como constancia. Si a la agenda le faltan menos de 2 min (o ya pasó su
+// hora) no se puede retirar: pudo salir ya y hay que esperar a que PUBLICAR lo confirme.
 function retirarAgenda(post, intento, ahoraIso) {
   if (!esAgenda(intento)) return post;
+  if (agendaPudoSalir(intento, ahoraIso)) throw errorPudoSalir(intento);
   return { ...post, agendasRetiradas: [...(post.agendasRetiradas || []), { ...clon(intento), retirada: ahoraIso }] };
 }
-export const agendasPendientes = (post) => (Array.isArray(post?.agendasRetiradas) ? post.agendasRetiradas.filter((a) => a && !a.resultado) : []);
+// Una agenda retirada bloquea el envío y la agenda de Instagram de su pieza mientras: no tenga resultado (PUBLICAR aún no
+// la canceló ni la comprobó), su resultado sea «publicado» sin aplicar al destino, o sea «incierto» sin decisión del
+// operador (decidirIncierto). Nunca dos veces.
+export const agendaRetiradaBloquea = (a) => Boolean(a) && (!a.resultado
+  || (a.resultado.estado === "publicado" && !a.resultado.aplicado)
+  || (a.resultado.estado === "incierto" && !a.resultado.decidido));
+export const agendasPendientes = (post) => (Array.isArray(post?.agendasRetiradas) ? post.agendasRetiradas.filter(agendaRetiradaBloquea) : []);
+// Las que PUBLICAR todavía debe cancelar o comprobar en Blotato.
+export const agendasSinResolver = (post) => (Array.isArray(post?.agendasRetiradas) ? post.agendasRetiradas.filter((a) => a && !a.resultado) : []);
 export const DECISIONES_INCIERTO = ["publicado", "pendiente", "omitido"];
 export const ID_MANUAL = "manual";
 
@@ -297,12 +326,44 @@ export function decidirIncierto(post, red, decision, datos = {}, ahoraIso) {
   const d = destinoDe(post, red);
   if (d.estado !== "incierto") throw new Error(`${nombreRed(red)} no está en estado incierto`);
   if (!DECISIONES_INCIERTO.includes(decision)) throw new Error(`Decisión desconocida: ${decision} (${DECISIONES_INCIERTO.join(", ")})`);
-  if (decision === "publicado") return marcarDestinoPublicado(post, red, { id: datos.id || ID_MANUAL, idPublicacion: datos.idPublicacion ?? null, permalink: datos.permalink || "" }, ahoraIso);
-  // Un agendado incierto cuya hora aún no llegó pudo quedar en la agenda de Blotato: se retira (PUBLICAR la cancela antes
-  // de volver a enviar o agendar nada).
-  const base = esAgenda(d.intento) && Date.parse(d.intento.hora) > Date.parse(ahoraIso) ? retirarAgenda(post, d.intento, ahoraIso) : post;
+  // La decisión del operador resuelve también las agendas retiradas inciertas de esta pieza (dejan de bloquear Instagram).
+  const decididas = conAgendasDecididas(post, decision, ahoraIso);
+  if (decision === "publicado") return marcarDestinoPublicado(decididas, red, { id: datos.id || ID_MANUAL, idPublicacion: datos.idPublicacion ?? null, permalink: datos.permalink || "" }, ahoraIso);
+  // Un agendado incierto: desde 2 min antes de su hora hasta que pasa el plazo de confirmación (2 h) pudo salir y PUBLICAR
+  // aún lo busca; volverlo a pendiente u omitirlo ahí podría publicarlo dos veces. Antes, se retira (PUBLICAR cancela la
+  // agenda antes de volver a enviar o agendar nada); después, decide el operador.
+  if (esAgenda(d.intento)) {
+    const h = Date.parse(d.intento.hora);
+    if (agendaPudoSalir(d.intento, ahoraIso) && !(Date.parse(ahoraIso) >= h + PLAZO_CONFIRMAR_AGENDA_MS)) throw errorPudoSalir(d.intento, " (o marca que ya salió)");
+  }
+  const base = esAgenda(d.intento) && !agendaPudoSalir(d.intento, ahoraIso) ? retirarAgenda(decididas, d.intento, ahoraIso) : decididas;
   if (decision === "omitido") return conDestino(base, red, { ...d, estado: "omitido", omitido: { fecha: ahoraIso, por: datos.por || "operador" }, intento: null, ultimoIntento: d.intento }, ahoraIso);
   return conDestino(base, red, { ...d, estado: "pendiente", intento: null, ultimoIntento: d.intento }, ahoraIso);
+}
+
+function conAgendasDecididas(post, decision, ahoraIso) {
+  if (!Array.isArray(post.agendasRetiradas) || !post.agendasRetiradas.some((a) => a?.resultado?.estado === "incierto" && !a.resultado.decidido)) return post;
+  const agendasRetiradas = post.agendasRetiradas.map((a) => (a?.resultado?.estado === "incierto" && !a.resultado.decidido
+    ? { ...a, resultado: { ...a.resultado, decidido: { decision, fecha: ahoraIso } } } : a));
+  return { ...post, agendasRetiradas };
+}
+
+// Resultado de una agenda retirada que PUBLICAR no pudo cancelar: la verdad manda sobre lo que el operador hizo después.
+// «publicado»: el destino Instagram pasa a publicado con su enlace, sea cual sea su estado (pendiente, omitido, en error o
+// sin destino porque la pieza volvió a borrador); la pieza queda publicada si no le quedan otros destinos pendientes.
+// «incierto»: el destino Instagram pasa a incierto con el intento retirado como evidencia (decide el operador). Un
+// publicado no se toca. La pieza sin hora toma la de la agenda.
+export function aplicarResultadoAgenda(post, entrada, { estado, url = "", motivo = "" }, ahoraIso) {
+  if (!["publicado", "incierto"].includes(estado)) throw new Error(`Resultado de agenda desconocido: ${estado}`);
+  const destinos = destinosDe(post);
+  const d = destinos.instagram;
+  if (d?.estado === "publicado") return post;
+  const previo = d || { texto: null, aprobado: null, estado: "pendiente", publicacion: null, error: null, intento: null, omitido: null, espera: null };
+  const { retirada: _retirada, resultado: _resultado, ...intento } = clon(entrada);
+  const nuevo = estado === "publicado"
+    ? { ...previo, estado: "publicado", publicacion: { id: String(entrada.contenedorId || "blotato"), idPublicacion: null, permalink: String(url || ""), fecha: ahoraIso }, error: null, intento: null, espera: null, omitido: null }
+    : { ...previo, estado: "incierto", error: null, espera: null, omitido: null, intento: { ...intento, actualizado: ahoraIso, incierto: { motivo: String(motivo), fecha: ahoraIso } } };
+  return sincronizarLegado({ ...post, programado: post.programado || entrada.hora, destinos: { ...destinos, instagram: nuevo }, actualizado: ahoraIso }, ahoraIso);
 }
 
 // Lo aprobado no cambia solo: se detecta y el operador decide.

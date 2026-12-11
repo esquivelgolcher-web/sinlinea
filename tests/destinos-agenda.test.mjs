@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   FASES_INTENTO, FASES_AGENDA, esAgenda, aprobarDestinos, quitarDeColaDestinos, omitirDestino, decidirIncierto, reservarDestino, avanzarIntento,
-  marcarDestinoIncierto, destinosDe, agendasPendientes,
+  marcarDestinoIncierto, destinosDe, agendasPendientes, agendasSinResolver, aplicarResultadoAgenda, agendaPudoSalir,
 } from "../src/lib/destinos.mjs";
 import { validarPost } from "../src/lib/posts.mjs";
 import { hashImagen, descartar } from "../src/lib/estados.mjs";
@@ -80,4 +80,84 @@ test("(agenda) un agendado incierto (sin respuesta al agendar): aprobar de nuevo
     assert.equal(despues.agendasRetiradas, undefined, `${decision} tras la hora: Blotato ya no la publicará`);
   }
   assert.equal(decidirIncierto(p, "instagram", "publicado", { permalink: "https://www.instagram.com/p/x/" }, iso).agendasRetiradas, undefined);
+});
+
+// C1 (revisión): a 2 min o menos de su hora, o pasada, Blotato pudo publicarla ya. Retirarla entonces (quitar de la cola,
+// omitir, aprobar sin Instagram, decidir el incierto) dejaba la pieza libre para volver a enviarla: dos publicaciones.
+const a = (min) => new Date(Date.parse(HORA) + min * 60000).toISOString();
+
+test("(agenda) C1: a 2 min o menos de su hora, o pasada, un agendado no se retira: quitar de la cola, omitir y aprobar sin Instagram lanzan «pudo salir ya; espera a que se confirme»", () => {
+  for (const cuando of [a(-2), a(-1), a(0), a(1), a(60), a(600)]) {
+    assert.equal(agendaPudoSalir(agendado().destinos.instagram.intento, cuando), true, cuando);
+    assert.throws(() => quitarDeColaDestinos(agendado(), cuando), /pudo salir ya; espera a que se confirme/, `quitar ${cuando}`);
+    assert.throws(() => omitirDestino(agendado(), "instagram", cuando), /pudo salir ya/, `omitir ${cuando}`);
+    assert.throws(() => aprobarDestinos(agendado(), "2026-12-11T14:30:00-05:00", { versiones: { facebook: versiones.facebook }, imagenSha: "sha" }, cuando), /pudo salir ya/, `aprobar sin IG ${cuando}`);
+  }
+  // Con más de 2 min por delante sí (PUBLICAR la cancela).
+  assert.equal(agendaPudoSalir(agendado().destinos.instagram.intento, a(-3)), false);
+  assert.equal(quitarDeColaDestinos(agendado(), a(-3)).agendasRetiradas.length, 1);
+  assert.equal(omitirDestino(agendado(), "instagram", a(-3)).agendasRetiradas.length, 1);
+  // Aprobar de nuevo con Instagram conserva el agendado en su destino (no lo retira): se puede siempre.
+  const otra = aprobarDestinos(agendado(), "2026-12-11T14:30:00-05:00", { versiones, imagenSha: "sha" }, a(1));
+  assert.equal(otra.destinos.instagram.intento.fase, "agendado");
+  // Omitir Facebook (sin agenda) no se ve afectado.
+  assert.equal(omitirDestino(agendado(), "facebook", a(1)).destinos.facebook.estado, "omitido");
+});
+
+test("(agenda) C1: decidir un agendado incierto como pendiente u omitido entre 2 min antes de su hora y 2 h después lanza; publicado siempre se puede", () => {
+  const p = marcarDestinoIncierto(agendado(), "instagram", { motivo: "sin respuesta" }, iso);
+  for (const cuando of [a(-1), a(5), a(119)]) {
+    for (const decision of ["pendiente", "omitido"]) assert.throws(() => decidirIncierto(p, "instagram", decision, {}, cuando), /pudo salir ya/, `${decision} ${cuando}`);
+    assert.equal(decidirIncierto(p, "instagram", "publicado", { permalink: "https://www.instagram.com/p/x/" }, cuando).destinos.instagram.estado, "publicado");
+  }
+  assert.equal(decidirIncierto(p, "instagram", "pendiente", {}, a(120)).destinos.instagram.estado, "pendiente", "pasado el plazo de confirmación decide el operador");
+  assert.equal(decidirIncierto(p, "instagram", "pendiente", {}, a(-3)).agendasRetiradas.length, 1, "antes de la hora se retira");
+});
+
+test("(agenda) C1: agendasPendientes sigue bloqueando con una retirada publicada sin aplicar o incierta sin decidir; decidir el incierto la libera", () => {
+  const e = (resultado) => ({ n: 1, fase: "agendado", inicio: iso, contenedorId: "ps-1", hora: HORA, retirada: iso, ...(resultado ? { resultado } : {}) });
+  const con = (...lista) => ({ ...agendado(), agendasRetiradas: lista });
+  assert.equal(agendasPendientes(con(e())).length, 1, "sin resultado");
+  assert.equal(agendasPendientes(con(e({ estado: "publicado", url: "u", fecha: iso }))).length, 1, "publicado sin aplicar");
+  assert.equal(agendasPendientes(con(e({ estado: "publicado", url: "u", fecha: iso, aplicado: true }))).length, 0);
+  assert.equal(agendasPendientes(con(e({ estado: "incierto", url: null, fecha: iso }))).length, 1, "incierto sin decidir");
+  assert.equal(agendasSinResolver(con(e({ estado: "incierto", url: null, fecha: iso }), e())).length, 1, "PUBLICAR solo cancela o comprueba las que no tienen resultado");
+  // El operador decide el destino incierto (tras el plazo): la retirada incierta queda decidida y deja de bloquear.
+  const p = marcarDestinoIncierto(con(e({ estado: "incierto", url: null, fecha: iso })), "instagram", { motivo: "x" }, iso);
+  const decidido = decidirIncierto(p, "instagram", "pendiente", {}, a(180));
+  assert.equal(agendasPendientes(decidido).length, 0);
+  assert.equal(decidido.agendasRetiradas[0].resultado.decidido.decision, "pendiente");
+  assert.doesNotThrow(() => validarPost(decidido));
+});
+
+test("(agenda) C1: aplicarResultadoAgenda — la verdad manda: publicado pone Instagram en publicado con su enlace (en borrador, omitido o pendiente); incierto lo deja incierto con el intento retirado", () => {
+  const entrada = { ...agendado().destinos.instagram.intento, retirada: iso, resultado: { estado: "publicado", url: "https://www.instagram.com/p/X/", fecha: iso } };
+  // Pieza devuelta a borrador (sin destinos).
+  const borrador = quitarDeColaDestinos(agendado({ redes: { instagram: versiones.instagram } }), iso);
+  const pub = aplicarResultadoAgenda(borrador, entrada, { estado: "publicado", url: "https://www.instagram.com/p/X/" }, a(10));
+  assert.equal(pub.estado, "publicado");
+  assert.equal(pub.destinos.instagram.publicacion.permalink, "https://www.instagram.com/p/X/");
+  assert.equal(pub.destinos.instagram.publicacion.id, "ps-1");
+  assert.equal(pub.publicacion.permalink, "https://www.instagram.com/p/X/");
+  assert.equal(Date.parse(pub.programado), Date.parse(HORA), "sin hora, toma la de la agenda");
+  assert.doesNotThrow(() => validarPost(pub));
+  // Omitido por el operador antes de la hora: igual sale publicado. Facebook sigue pendiente → la pieza sigue programada.
+  const omitido = omitirDestino(agendado(), "instagram", iso);
+  const pub2 = aplicarResultadoAgenda(omitido, entrada, { estado: "publicado", url: "https://www.instagram.com/p/X/" }, a(10));
+  assert.equal(pub2.destinos.instagram.estado, "publicado");
+  assert.equal(pub2.destinos.instagram.omitido, null);
+  assert.equal(pub2.estado, "programado", "Facebook sigue pendiente");
+  // Re-aprobado (Instagram pendiente sin intento): publicado; y con solo Instagram, la pieza queda publicada.
+  const re = aprobarDestinos(borrador, "2026-12-11T14:30:00-05:00", { versiones: { instagram: versiones.instagram }, imagenSha: "sha" }, iso);
+  assert.equal(aplicarResultadoAgenda(re, entrada, { estado: "publicado", url: "u" }, a(10)).estado, "publicado");
+  // Incierto: el destino queda incierto con el intento retirado (sin la marca de retirada) y su motivo.
+  const inc = aplicarResultadoAgenda(re, entrada, { estado: "incierto", motivo: "sin evidencia" }, a(130));
+  assert.equal(inc.destinos.instagram.estado, "incierto");
+  assert.equal(inc.destinos.instagram.intento.contenedorId, "ps-1");
+  assert.equal(inc.destinos.instagram.intento.retirada, undefined);
+  assert.equal(inc.destinos.instagram.intento.incierto.motivo, "sin evidencia");
+  assert.doesNotThrow(() => validarPost(inc));
+  // Un publicado no se toca.
+  const yaPub = aplicarResultadoAgenda(pub, entrada, { estado: "incierto", motivo: "x" }, a(130));
+  assert.equal(yaPub, pub);
 });
