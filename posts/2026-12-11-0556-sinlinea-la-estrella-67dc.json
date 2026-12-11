@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-11T11:14:11.668Z",
         "actualizado": "2026-12-11T11:14:11.668Z",
-        "contenedorId": null,
+        "contenedorId": "7c632d0a-4bef-4a9d-8dd2-5ca975612f69",
         "via": "blotato",
         "hora": "2026-12-11T12:00:00.000Z",
         "huella": "dcda4a9b22fcd159",
@@ -76,7 +76,11 @@
         "extracto": "Cuatro veces la Asamblea ha dejado morir un proyecto para quitarle sus bienes a quienes se enriquecen con el narcotráfic"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Corrupción)",
+        "fecha": "2026-12-11T11:14:11.668Z"
+      }
     }
   }
 }
