@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-11-0616-sinlinea-glosa-7d67",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "formato": "glosa",
+  "glosa": {
+    "versos": [
+      "Cuatro veces fue negada",
+      "la ley que quita el botín;",
+      "que siga el crimen sin fin,",
+      "¿quinta será la jugada?"
+    ],
+    "esquema": "ABBA",
+    "sobre": {
+      "id": "2026-12-11-0556-sinlinea-la-estrella-67dc",
+      "titular": "Procurador pide retomar ley de extinción de dominio"
+    }
+  },
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/procurador-pide-retomar-la-extincion-de-dominio-tras-cuatro-intentos-fallidos-en-la-asamblea-BJ27951167",
+    "titulo": "Procurador pide retomar la extinción de dominio tras cuatro intentos fallidos en la Asamblea",
+    "publicado": "2026-12-11T03:00:00.000Z"
+  },
+  "foto": {
+    "ruta": "fotos/2026-12-11-0556-sinlinea-la-estrella-67dc.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/1c0/1203d802/none/199516884/PCMS/img-20261210-092226_181-15238409_20261210164337.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Cuatro veces fue negada",
+  "bajada": "Sobre: Procurador pide retomar ley de extinción de dominio",
+  "caption": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurador pide retomar ley de extinción de dominio · La Estrella de Panamá\n\nFoto: La Estrella de Panamá\n\n#Panamá #Glosa #LaGarzaMaría",
+  "hashtags": [
+    "#Panamá",
+    "#Glosa",
+    "#LaGarzaMaría"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-11-0616-sinlinea-glosa-7d67.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-11-0616-sinlinea-glosa-7d67.jpg",
+    "hash": "a0f7ba674d706335",
+    "version": 1,
+    "estilo": "c0f9fa47ce7812dd",
+    "renderizada": "2026-12-11T11:18:13.281Z"
+  },
+  "ilustracion": null,
+  "programado": "2026-12-11T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-11T11:16:29.468Z",
+  "actualizado": "2026-12-11T11:16:29.468Z",
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-11T11:16:29.468Z"
+  }
+}
