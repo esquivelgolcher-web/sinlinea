@@ -7,7 +7,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { cargarConfiguracion, cargarGlobal, cargarCuenta, configDeCuenta } from "./lib/config.mjs";
 import { leerPosts, escribirPost, CUENTA_LEGADO } from "./lib/posts.mjs";
-import { marcarError, imagenDesactualizada, vencerAutomatico } from "./lib/estados.mjs";
+import { marcarError, imagenDesactualizada, vencerAutomatico, hashTexto } from "./lib/estados.mjs";
 import { crearClienteInstagram } from "./lib/instagram.mjs";
 import { crearClienteBlotato } from "./lib/blotato.mjs";
 import { crearClienteFacebook } from "./lib/facebook.mjs";
@@ -20,12 +20,12 @@ const mismaLista = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? n
 // Campos extra del destino o de su intento que destinos.mjs no gestiona (la marca de vía, la nota del caption).
 const conCampoDestino = (post, red, campos) => ({ ...post, destinos: { ...destinosDe(post), [red]: { ...destinosDe(post)[red], ...campos } } });
 const conIntento = (post, red, campos) => conCampoDestino(post, red, { intento: { ...destinosDe(post)[red].intento, ...campos } });
-import { claveDia } from "./lib/fechas.mjs";
+import { claveDia, horaMinutoDeIso } from "./lib/fechas.mjs";
 import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, origenDeSecretos, describirCredenciales, viaInstagram, nombreClaveBlotato } from "./lib/secretos.mjs";
 import { todasFallaron, anotarFallos, resumirResultados } from "./lib/corrida.mjs";
 import {
   REDES, NOMBRES_RED, destinosDe, reservarDestino, avanzarIntento, marcarDestinoPublicado, marcarDestinoError, marcarDestinoIncierto,
-  decidirIncierto, marcarEspera,
+  decidirIncierto, marcarEspera, esAgenda, agendasPendientes, sincronizarLegado,
 } from "./lib/destinos.mjs";
 import { descargarHuella } from "./lib/huella.mjs";
 import { proponerVersion, medirVersion } from "./lib/versiones.mjs";
@@ -142,6 +142,7 @@ export const PLAZO_EN_CURSO_BLOTATO_MS = 2 * 60 * 60 * 1000;
 async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora }) {
   const incierto = destino.estado === "incierto";
   if (!cid) {
+    if (esAgenda(intento) && incierto) return { resultado: "incierto", motivo: "sin evidencia: se pidió a Blotato agendarlo y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y la agenda de Blotato y decide en el panel" };
     if (intento.fase === "enviando" && incierto) return { resultado: "incierto", motivo: "sin evidencia: se envió a Blotato y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y decide en el panel" };
     return { resultado: "pendiente", reanudarCon: null };
   }
@@ -149,6 +150,12 @@ async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora 
   if (e.estado === "PUBLISHED") return { resultado: "publicado", publicacion: { id: cid, permalink: e.permalink || "" } };
   if (incierto) {
     if (e.estado === "ERROR") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${e.detalle || "sin detalle"}` };
+    // Un agendado: su id puede no resolverse nunca en GET /posts/{id}; se busca la publicación en la lista de Blotato.
+    if (esAgenda(intento) && intento.hora && typeof cliente.buscarPublicado === "function") {
+      const b = await cliente.buscarPublicado({ hora: intento.hora, texto: intento.extracto || "" });
+      if (b?.estado === "publicado") return { resultado: "publicado", publicacion: { id: cid, permalink: b.url || "" } };
+      if (b?.estado === "fallido") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${b.mensaje || "sin detalle"}` };
+    }
     return { resultado: "incierto", motivo: `Blotato aún no confirma la publicación ${cid} (${e.detalle || "sin detalle"}); se vuelve a comprobar en la próxima corrida o decide en el panel` };
   }
   if (e.estado === "EN_CURSO") {
@@ -161,7 +168,28 @@ async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora 
   return { resultado: "pendiente", reanudarCon: null };
 }
 
-export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = new Date(), ig = null, clientes = {}, persistencia = null, leerConfigActual = null, huellaImagenDe = null, log = console, dryRun = false }) {
+// Agenda en Blotato (docs/superpowers/specs/2026-12-11-blotato-agenda-design.md). Solo cuentas con instagram.via =
+// "blotato" y un cliente que sabe agendar. Un programado cuya hora aún no llegó (con más de MARGEN_AGENDA_MS por delante
+// y dentro de HORIZONTE_AGENDA_MS) se agenda en Blotato con scheduledTime = su hora: Blotato lo publica a la hora exacta
+// aunque GitHub no corra el publicador. El agendado vive en el intento del destino Instagram (fase "agendado") con
+// { via, contenedorId: postSubmissionId, hora, huella, agendaId, extracto }; el destino sigue pendiente y el post sigue
+// programado. Cada corrida lo vigila: si el operador lo cambió, lo cancela (DELETE 204) y lo agenda de nuevo; pasada la
+// hora confirma publicado / fallido / incierto. Nunca se crea otro envío del mismo post sin una cancelación confirmada.
+export const MARGEN_AGENDA_MS = 2 * 60 * 1000;
+export const ESPERA_CONFIRMAR_AGENDA_MS = 5 * 60 * 1000;
+export const PLAZO_INCIERTO_AGENDA_MS = 2 * 60 * 60 * 1000;
+export const HORIZONTE_AGENDA_MS = 7 * 24 * 60 * 60 * 1000;
+const LARGO_EXTRACTO = 120;
+const METODOS_AGENDA = ["agendarPublicacion", "buscarAgenda", "cancelarAgenda", "buscarPublicado", "estadoContenedor"];
+export const puedeAgendar = (cliente) => cliente?.envioEnUnPaso === true && METODOS_AGENDA.every((m) => typeof cliente[m] === "function");
+
+// Huella de lo agendado: el texto final del caption y las imágenes (URL y receta, en orden). Si cambia, se re-agenda.
+export function huellaAgenda(post, texto) {
+  return hashTexto(JSON.stringify({ texto: String(texto ?? ""), imagenes: imagenesDe(post).map((i) => [i.url ?? null, i.hash ?? null]) }));
+}
+const textoInstagramDe = (post) => destinosDe(post).instagram?.texto ?? proponerVersion(post, "instagram").texto;
+
+export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = new Date(), ig = null, clientes = {}, persistencia = null, leerConfigActual = null, huellaImagenDe = null, clienteAgenda = null, log = console, dryRun = false }) {
   if (/CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
   const dir = path.join(raiz, "posts");
   const iso = ahora.toISOString();
@@ -169,8 +197,18 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   const resumen = { publicados: [], errores: [], pospuestos: [], inciertos: [], destinos: {} };
   const persist = persistencia || persistenciaLocal();
   const todosClientes = { ...clientes, instagram: clientes.instagram ?? ig ?? null };
-  const programados = leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO })
-    .filter((p) => p.cuenta === cuenta && p.estado === "programado" && Date.parse(p.programado) <= ahora.getTime())
+  const leerDeCuenta = () => leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO }).filter((p) => p.cuenta === cuenta);
+  const encendidos = pausaGeneral(config) ? [] : destinosEncendidos(config);
+  // Agenda en Blotato: antes que nada se vigilan los agendados (también con la cuenta en pausa o apagada: se cancelan).
+  const viaBlotato = viaInstagram(config) === "blotato";
+  if (viaBlotato) {
+    const v = await vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, dryRun, resumen, apagado: !encendidos.includes("instagram"), leerDeCuenta,
+      obtenerCliente: async () => todosClientes.instagram || (clienteAgenda ? clienteAgenda() : null) });
+    if (v?.abortar) { log.warn(`Cuenta ${cuenta}: ${v.abortar}; no se publica ni se agenda nada en esta corrida.`); return { ...resumen, motivo: "persistencia" }; }
+  }
+  const deCuenta = leerDeCuenta();
+  const programados = deCuenta
+    .filter((p) => p.estado === "programado" && Date.parse(p.programado) <= ahora.getTime())
     .sort((a, b) => Date.parse(a.programado) - Date.parse(b.programado));
   // Los vencidos (automáticos con más de 3 h de retraso) se descartan más abajo, tras las comprobaciones de pausa y destinos.
   let listos = programados;
@@ -178,11 +216,19 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     log.info(`Cuenta ${cuenta}: pausa general (automatico.pausa); ${listos.length} programado(s) quedan en cola en todas las redes.`);
     return { ...resumen, motivo: "pausa-general", pospuestos: listos.map((p) => p.id) };
   }
-  const encendidos = destinosEncendidos(config);
   if (!encendidos.length) {
     log.info(`Cuenta ${cuenta}: publicación automática desactivada en todas las redes; ${listos.length} programado(s) quedan en cola.`);
     return { ...resumen, motivo: "publicar-desactivado", pospuestos: listos.map((p) => p.id) };
   }
+  // Por agendar en Blotato: programados con la hora por llegar (más de 2 min y como mucho 7 días), su destino Instagram
+  // pendiente sin intento y ninguna agenda retirada sin resolver (nunca dos agendas de la misma pieza).
+  const agenda = viaBlotato && encendidos.includes("instagram") && puedeAgendar(todosClientes.instagram);
+  const porAgendar = agenda ? deCuenta.filter((p) => {
+    const t = Date.parse(p.programado);
+    const d = destinosDe(p).instagram;
+    return p.estado === "programado" && t > ahora.getTime() + MARGEN_AGENDA_MS && t <= ahora.getTime() + HORIZONTE_AGENDA_MS
+      && d?.estado === "pendiente" && !d.intento && !agendasPendientes(p).length;
+  }).sort((a, b) => Date.parse(a.programado) - Date.parse(b.programado)) : [];
   // Freno de noticia vieja: un automático que no salió a su hora ya no es noticia; se descarta con motivo, no sale tarde.
   for (const p of programados.filter((x) => vencidoAutomatico(x, ahora))) {
     const horas = ((ahora.getTime() - Date.parse(p.programado)) / 3600000).toFixed(1);
@@ -192,7 +238,7 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     if (!dryRun) escribirPost(dir, vencerAutomatico(p, iso));
     resumen.descartados = [...(resumen.descartados || []), p.id];
   }
-  listos = programados.filter((p) => !vencidoAutomatico(p, ahora));
+  listos = [...programados.filter((p) => !vencidoAutomatico(p, ahora)), ...porAgendar];
   // Por Blotato no hay token de Meta que vigilar.
   if (encendidos.includes("instagram") && viaInstagram(config) !== "blotato") avisarToken(raiz, ahora, config, log);
   if (!listos.length) { log.info("Nada que publicar."); return resumen; }
@@ -255,6 +301,8 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     if (abortar) { resumen.pospuestos.push(inicial.id); continue; }
     let post = inicial;
     const ruta = `posts/${post.id}.json`;
+    // Hora aún por llegar: solo se agenda (Instagram por Blotato); lo demás espera a su hora.
+    const agendar = Date.parse(post.programado) > ahora.getTime();
     // Perfil editorial: el reel no tiene adaptador de publicación; se revisa en el panel y espera sin enviarse.
     if (!esPublicable(formatoDe(post))) {
       log.warn(`${post.id}: formato ${formatoDe(post)} sin adaptador de publicación; la pieza espera sin enviarse a ninguna red.`);
@@ -269,7 +317,13 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       resumen.pospuestos.push(post.id);
       continue;
     }
-    const redes = REDES.filter((red) => ["pendiente", "incierto"].includes(destinosDe(post)[red]?.estado));
+    // Un Instagram agendado en Blotato lo vigila vigilarAgendas; con una agenda retirada sin resolver, Instagram espera.
+    const redes = agendar ? ["instagram"] : REDES.filter((red) => {
+      const d = destinosDe(post)[red];
+      if (!["pendiente", "incierto"].includes(d?.estado)) return false;
+      if (red === "instagram" && ((d.estado === "pendiente" && esAgenda(d.intento)) || agendasPendientes(post).length)) return false;
+      return true;
+    });
     if (!redes.length) { resumen.pospuestos.push(post.id); continue; }
     const estadoDestinos = {};
     resumen.destinos[post.id] = estadoDestinos;
@@ -284,6 +338,12 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     // Todas las imágenes que se publican (la del post o cada diapositiva) deben ser públicas.
     let imagenNoPublica = null;
     if (ci) for (const img of imagenesDe(post)) { if (!(await ci.imagenPublica(img.url))) { imagenNoPublica = img.url; break; } }
+    if (imagenNoPublica && agendar) {
+      // Aún no es su hora: se agenda cuando la imagen sea pública, sin contar esperas.
+      log.info(`${post.id}: la imagen ${imagenNoPublica} aún no es pública; se agenda en una corrida posterior.`);
+      resumen.pospuestos.push(post.id);
+      continue;
+    }
     if (imagenNoPublica) {
       const esperas = (post.esperasImagen || 0) + 1;
       if (esperas >= MAX_ESPERAS_IMAGEN) {
@@ -524,7 +584,7 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
         log.warn(`Cuota de ${NOMBRES_RED[red]} agotada (${cuotas[red].usados}/${cuotas[red].limite}); ${post.id} espera.`);
         continue;
       }
-      if (dryRun) { log.info(`[dry-run] Publicaría ${post.id} en ${NOMBRES_RED[red]}: ${post.titular}`); estadoDestinos[red] = "dry-run"; continue; }
+      if (dryRun) { log.info(`[dry-run] ${agendar ? `Agendaría en Blotato para ${horaLocal(post.programado, config)}` : "Publicaría"} ${post.id} en ${NOMBRES_RED[red]}: ${post.titular}`); estadoDestinos[red] = "dry-run"; continue; }
 
       // RESERVA: sincronizar, releer y revalidar, escribir el intento y subirlo. Sin reserva remota no hay envío.
       const s = await persist.sincronizar();
@@ -537,7 +597,10 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       const releido = leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO, log: { warn: () => {} } }).find((x) => x.id === post.id) || null;
       const configActual = leerConfigActual ? leerConfigActual() : leerConfigDeDisco(raiz, config);
       const dr = releido ? destinosDe(releido)[red] : null;
-      const sigueListo = releido && releido.estado === "programado" && Date.parse(releido.programado) <= ahora.getTime()
+      const horaOk = releido && (agendar
+        ? Date.parse(releido.programado) === Date.parse(post.programado) && Date.parse(releido.programado) > ahora.getTime() + MARGEN_AGENDA_MS && !dr?.intento && !agendasPendientes(releido).length
+        : Date.parse(releido.programado) <= ahora.getTime());
+      const sigueListo = releido && releido.estado === "programado" && horaOk
         && dr && dr.estado === "pendiente" && (dr.texto ?? null) === (dPend.texto ?? null)
         && (dr.aprobado?.imagenHash ?? null) === (dPend.aprobado?.imagenHash ?? null) && (dr.aprobado?.imagenSha ?? null) === (dPend.aprobado?.imagenSha ?? null)
         && mismaLista(dr.aprobado?.imagenesSha, dPend.aprobado?.imagenesSha) && mismaLista(imagenesDe(releido).map((i) => i.url), imagenesDe(post).map((i) => i.url))
@@ -550,6 +613,13 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
         continue;
       }
       post = inicial.esperasImagen ? { ...releido, esperasImagen: 0 } : releido;
+      if (agendar) {
+        const r = await agendarEnBlotato({ post, red, cliente, texto, n: (dPend.intentosPrevios || 0) + 1 });
+        post = r.post;
+        if (r.abortar) { abortar = r.abortar; estadoDestinos[red] = "persistencia"; log.warn(`${post.id}: ${abortar}; no se agenda ${NOMBRES_RED[red]} ni se publica el resto de esta corrida.`); break; }
+        estadoDestinos[red] = r.estado;
+        continue;
+      }
       post = reservarDestino(post, red, { n: (dPend.intentosPrevios || 0) + 1 }, iso);
       const g = await guardarPost(`reserva (${cuenta}): ${post.id} → ${NOMBRES_RED[red]}`);
       if (!g.ok) {
@@ -592,11 +662,241 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     if (post.estado === "publicado") resumen.publicados.push(post.id);
     else if (post.estado === "error") resumen.errores.push(post.id);
     else if (Object.values(estadoDestinos).includes("incierto")) resumen.inciertos.push(post.id);
+    else if (Object.values(estadoDestinos).includes("agendado")) resumen.agendados = [...(resumen.agendados || []), post.id];
     else resumen.pospuestos.push(post.id);
     if (abortar) break;
   }
   if (abortar) resumen.motivo = "persistencia";
+  for (const k of ["publicados", "errores", "inciertos", "pospuestos", "agendados"]) if (resumen[k]) resumen[k] = [...new Set(resumen[k])];
   return resumen;
+
+  // Agenda la pieza en Blotato: reserva y fase «agendando» al remoto ANTES del POST (sin ella no se agenda), y el
+  // postSubmissionId (fase «agendado») en cuanto llega. Un corte de red o un 5xx tras el POST deja el destino incierto
+  // sin id: nunca se repite (vigilarAgendas lo busca en la agenda de Blotato). Un rechazo claro (4xx) es error de destino.
+  async function agendarEnBlotato({ post: original, red, cliente, texto, n }) {
+    let post = original;
+    const ruta = `posts/${post.id}.json`;
+    const guardar = async (mensaje) => { escribirPost(dir, post); return persist.guardar([ruta], mensaje); };
+    const hora = new Date(Date.parse(post.programado)).toISOString();
+    post = reservarDestino(post, red, { n }, iso);
+    post = conIntento(avanzarIntento(post, red, { fase: "agendando" }, iso), red, {
+      via: "blotato", hora, huella: huellaAgenda(post, texto), agendaId: null, extracto: String(texto).slice(0, LARGO_EXTRACTO),
+    });
+    const g = await guardar(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} agendando`);
+    if (!g.ok) {
+      await persist.descartarLocal();
+      return { post: original, abortar: `no se pudo subir la fase «agendando» (${g.motivo || "sin detalle"})` };
+    }
+    let estado;
+    try {
+      const a = await cliente.agendarPublicacion({ imageUrls: imagenesDe(post).map((i) => i.url), texto, hora });
+      post = avanzarIntento(post, red, { fase: "agendado", contenedorId: a.postSubmissionId }, iso);
+      const nota = typeof cliente.notaCaption === "function" ? cliente.notaCaption(texto) : null;
+      post = conCampoDestino(post, red, { nota: nota ? { mensaje: nota, fecha: iso } : null });
+      const g2 = await guardar(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} agendado (${a.postSubmissionId})`);
+      if (!g2.ok) log.warn(`${post.id}: no se pudo subir el id de seguimiento ${a.postSubmissionId} del agendado (${g2.motivo || "sin detalle"}); se guarda al final de la pieza.`);
+      // Id de la agenda (para cancelarla si el operador cambia la pieza); si no se encuentra ahora, se busca al cancelar.
+      let agendaId = null;
+      try { agendaId = await cliente.buscarAgenda({ hora }); }
+      catch (err) { log.warn(`${post.id}: no se pudo leer la agenda de Blotato (${ocultarSecretos(err.message)}); se busca cuando haga falta.`); }
+      post = conIntento(post, red, { agendaId });
+      estado = "agendado";
+      log.info(`Agendado ${post.id} en Blotato para ${horaLocal(hora, config)}`);
+    } catch (err) {
+      const mensaje = ocultarSecretos(err.message);
+      if (esIncierto(err)) {
+        post = marcarDestinoIncierto(post, red, { motivo: `${mensaje}: pudo quedar agendado en Blotato; no se repite (se busca en su agenda en la próxima corrida, o decide en el panel)` }, iso);
+        estado = "incierto";
+        log.warn(`${post.id}: resultado incierto al agendar en ${NOMBRES_RED[red]} (${mensaje}).`);
+      } else {
+        post = marcarDestinoError(post, red, { mensaje }, iso);
+        estado = "error";
+        log.warn(`Blotato rechazó el agendado de ${post.id}: ${mensaje}`);
+      }
+    }
+    await guardar(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} ${estado}`);
+    return { post, estado };
+  }
+}
+
+// Hora de la pieza en la zona de la cuenta, para los avisos: «2026-12-11 12:00 (hora de Panamá)».
+function horaLocal(hora, config) {
+  const zona = config.zonaHoraria || "America/Panama";
+  return `${claveDia(new Date(hora), zona)} ${horaMinutoDeIso(hora, zona)} (${zona === "America/Panama" ? "hora de Panamá" : zona})`;
+}
+
+// Vigila los agendados de la cuenta (destino Instagram en fase agendando/agendado y agendas retiradas por el operador).
+// Solo llama a la API si hay algo que hacer: cancelar (la pieza cambió, se retiró o la cuenta se apagó, y la hora aún no
+// llegó con margen), confirmar (pasada la hora + 5 min) o recuperar un agendado incierto (sin respuesta al agendar).
+//   Cancelada (204) → el destino vuelve a pendiente sin intento (si sigue programado, se agenda de nuevo en la misma
+//   corrida) o la agenda retirada se quita. No existe / no se encuentra → no se re-agenda: se marca sinAgenda y se
+//   comprueba pasada la hora. Error → se deja como está (se reintenta en la próxima corrida).
+// Devuelve { abortar } si no pudo sincronizar con el remoto antes de tocar nada.
+async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, dryRun, resumen, apagado, leerDeCuenta, obtenerCliente }) {
+  const t = ahora.getTime();
+  const horaDe = (it) => Date.parse(it?.hora);
+  function accion(it, cancelar) {
+    const h = horaDe(it);
+    if (Number.isNaN(h)) return null;
+    if (cancelar && !it.sinAgenda && t < h - MARGEN_AGENDA_MS) return "cancelar";
+    if (t >= h + ESPERA_CONFIRMAR_AGENDA_MS) return "comprobar";
+    return null;
+  }
+  // Motivo por el que el agendado del destino debe cancelarse (null si nada cambió).
+  function motivoCambio(post, it) {
+    if (apagado) return "la publicación en Instagram está en pausa o apagada";
+    if (post.estado !== "programado") return `la pieza ya no está programada (${post.estado})`;
+    if (Date.parse(post.programado) !== horaDe(it)) return `cambió la hora (ahora ${horaLocal(post.programado, config)})`;
+    if (huellaAgenda(post, textoInstagramDe(post)) !== it.huella) return "cambió el texto o la imagen";
+    // La pieza cambió de modo que su imagen hay que volver a dibujarla (p. ej. el titular): Blotato publicaría la vieja.
+    if (imagenDesactualizada(post)) return "su imagen está por volver a dibujarse";
+    return null;
+  }
+  function tareas(post) {
+    const lista = [];
+    for (const it of agendasPendientes(post)) { const a = accion(it, true); if (a) lista.push(a); }
+    const d = destinosDe(post).instagram;
+    if (d && esAgenda(d.intento)) {
+      const it = d.intento;
+      if (d.estado === "pendiente" && it.fase === "agendando") lista.push("interrumpido");
+      else if (d.estado === "incierto" && it.fase === "agendando" && !it.contenedorId) { if (t < horaDe(it) - MARGEN_AGENDA_MS) lista.push("recuperar"); }
+      else if (d.estado === "pendiente" && it.fase === "agendado") { const a = accion(it, Boolean(motivoCambio(post, it))); if (a) lista.push(a); }
+    }
+    return lista;
+  }
+  const conTareas = () => leerDeCuenta().filter((p) => tareas(p).length);
+  const pendientes = conTareas();
+  if (!pendientes.length) return null;
+  if (dryRun) { for (const p of pendientes) log.info(`[dry-run] ${p.id}: agenda de Blotato por vigilar (${tareas(p).join(", ")}); no se toca.`); return null; }
+  let cliente = null;
+  try { cliente = await obtenerCliente(); }
+  catch (err) { log.warn(`Cuenta ${cuenta}: no se pudo crear el cliente de Blotato para vigilar la agenda (${ocultarSecretos(err.message)}); se reintenta en la próxima corrida.`); return null; }
+  if (!puedeAgendar(cliente)) { log.warn(`Cuenta ${cuenta}: hay agendados en Blotato por vigilar pero no hay un cliente de Blotato que sepa hacerlo; se reintenta en la próxima corrida.`); return null; }
+  const s = await persist.sincronizar();
+  if (!s.ok) return { abortar: s.conflicto ? `conflicto al sincronizar (${(s.archivos || []).join(", ") || "archivos"})` : `sincronización fallida (${s.motivo || "sin detalle"})` };
+
+  const anotar = (k, id) => { resumen[k] = [...(resumen[k] || []), id]; };
+  async function cancelar(it) {
+    const id = it.agendaId || await cliente.buscarAgenda({ hora: it.hora });
+    if (!id) return { resultado: "no-existe", id: null };
+    return { resultado: await cliente.cancelarAgenda(id), id: String(id) };
+  }
+  async function evidencia(it, texto) {
+    if (it.contenedorId) {
+      const e = await cliente.estadoContenedor(it.contenedorId);
+      if (e.estado === "PUBLISHED") return { estado: "publicado", url: e.permalink || "" };
+      if (e.estado === "ERROR") return { estado: "fallido", mensaje: e.detalle || "sin detalle" };
+    }
+    return cliente.buscarPublicado({ hora: it.hora, texto: it.extracto || texto });
+  }
+
+  // Tras sincronizar se relee: lo que el operador cambió entre medias cuenta.
+  for (const inicial of conTareas()) {
+    let post = inicial;
+    const ruta = `posts/${post.id}.json`;
+    const guardar = async (mensaje) => {
+      escribirPost(dir, post);
+      const g = await persist.guardar([ruta], mensaje);
+      if (!g.ok) log.warn(`${post.id}: no se pudo subir «${mensaje}» al remoto (${g.motivo || "sin detalle"}).`);
+      return g;
+    };
+    try {
+      // 1. Agendas retiradas por el operador: se cancelan; pasada la hora, se comprueba si salieron.
+      const retiradas = Array.isArray(post.agendasRetiradas) ? post.agendasRetiradas.map((a) => ({ ...a })) : [];
+      let cambio = false;
+      let motivoIncierto = null;
+      for (let i = 0; i < retiradas.length; i++) {
+        const it = retiradas[i];
+        if (!it || it.resultado) continue;
+        const a = accion(it, true);
+        if (a === "cancelar") {
+          const r = await cancelar(it);
+          cambio = true;
+          if (r.resultado === "cancelada") { retiradas[i] = null; log.info(`${post.id}: agenda de Blotato ${r.id} cancelada (el operador retiró la pieza de Instagram).`); }
+          else { retiradas[i] = { ...it, sinAgenda: true }; log.warn(`${post.id}: no se pudo cancelar la agenda retirada en Blotato (no la encuentra); se comprueba pasada su hora (${horaLocal(it.hora, config)}).`); }
+        } else if (a === "comprobar") {
+          const b = await evidencia(it, "");
+          if (b?.estado === "fallido") { retiradas[i] = null; cambio = true; log.info(`${post.id}: la agenda retirada no se publicó (Blotato: ${b.mensaje}).`); }
+          else if (b?.estado === "publicado" || t >= horaDe(it) + PLAZO_INCIERTO_AGENDA_MS) {
+            const publicado = b?.estado === "publicado";
+            motivoIncierto = publicado
+              ? `Blotato publicó la versión agendada que se había retirado (${b.url || it.contenedorId || "sin enlace"}); compruébalo en Instagram y decide`
+              : `no se pudo cancelar ni confirmar la versión agendada que se había retirado (${it.contenedorId || "sin id"}); comprueba Instagram y decide`;
+            retiradas[i] = { ...it, resultado: { estado: publicado ? "publicado" : "incierto", url: publicado ? (b.url || null) : null, fecha: iso } };
+            cambio = true;
+            log.warn(`${post.id}: ${motivoIncierto}.`);
+          }
+        }
+      }
+      if (cambio) {
+        const quedan = retiradas.filter(Boolean);
+        const { agendasRetiradas: _viejas, ...sin } = post;
+        post = quedan.length ? { ...sin, agendasRetiradas: quedan, actualizado: iso } : { ...sin, actualizado: iso };
+        // Si la pieza volvió a la cola con Instagram pendiente, no se envía sola: decide el operador.
+        const d = destinosDe(post).instagram;
+        if (motivoIncierto && d?.estado === "pendiente" && !esAgenda(d.intento)) { post = marcarDestinoIncierto(post, "instagram", { motivo: motivoIncierto }, iso); anotar("inciertos", post.id); }
+        await guardar(`agenda (${cuenta}): ${post.id} → agendas retiradas de Blotato revisadas`);
+      }
+
+      // 2. El agendado del destino Instagram.
+      let d = destinosDe(post).instagram;
+      if (!d || !esAgenda(d.intento)) continue;
+      if (d.estado === "pendiente" && d.intento.fase === "agendando") {
+        post = marcarDestinoIncierto(post, "instagram", { motivo: "la corrida anterior se interrumpió tras pedir el agendado a Blotato sin registrar el resultado; no se repite" }, iso);
+        await guardar(`publicar (${cuenta}): ${post.id} Instagram incierto tras una corrida interrumpida (agendando)`);
+        d = destinosDe(post).instagram;
+      }
+      const it = d.intento;
+      const h = horaDe(it);
+      if (d.estado === "incierto" && it.fase === "agendando" && !it.contenedorId) {
+        if (!(t < h - MARGEN_AGENDA_MS)) { anotar("inciertos", post.id); continue; }
+        const id = await cliente.buscarAgenda({ hora: it.hora });
+        if (!id) { anotar("inciertos", post.id); log.warn(`${post.id}: el agendado sigue incierto (no aparece en la agenda de Blotato); no se repite.`); continue; }
+        const { incierto: _incierto, ...limpio } = it;
+        post = sincronizarLegado({ ...post, destinos: { ...destinosDe(post), instagram: { ...d, estado: "pendiente", intento: { ...limpio, fase: "agendado", agendaId: String(id), actualizado: iso } } }, actualizado: iso }, iso);
+        await guardar(`agenda (${cuenta}): ${post.id} → Instagram agendado (encontrado en la agenda de Blotato)`);
+        log.info(`${post.id}: el agendado incierto está en la agenda de Blotato (${id}); vuelve a agendado.`);
+        d = destinosDe(post).instagram;
+      }
+      if (d.estado !== "pendiente" || d.intento?.fase !== "agendado") continue;
+      const motivo = motivoCambio(post, d.intento);
+      const a = accion(d.intento, Boolean(motivo));
+      if (a === "cancelar") {
+        const r = await cancelar(d.intento);
+        if (r.resultado === "cancelada") {
+          post = sincronizarLegado({ ...conCampoDestino(post, "instagram", { intento: null, espera: null }), actualizado: iso }, iso);
+          await guardar(`agenda (${cuenta}): ${post.id} → agenda de Instagram cancelada en Blotato`);
+          const vuelve = post.estado === "programado" && !apagado;
+          log[apagado ? "warn" : "info"](`${post.id}: agenda de Blotato ${r.id} cancelada porque ${motivo}; ${vuelve ? "se agenda de nuevo" : "Instagram vuelve a pendiente"}.`);
+        } else {
+          post = sincronizarLegado({ ...conIntento(post, "instagram", { sinAgenda: true, actualizado: iso }), actualizado: iso }, iso);
+          await guardar(`agenda (${cuenta}): ${post.id} → Instagram: la agenda de Blotato no se pudo cancelar`);
+          log.warn(`${post.id}: ${motivo}, pero Blotato no encuentra su agenda para cancelarla; no se agenda de nuevo y se comprueba pasada su hora (${horaLocal(it.hora, config)}).`);
+        }
+      } else if (a === "comprobar") {
+        const b = await evidencia(d.intento, textoInstagramDe(post));
+        if (b?.estado === "publicado") {
+          post = marcarDestinoPublicado(post, "instagram", { id: d.intento.contenedorId || "blotato", permalink: b.url || "" }, iso);
+          await guardar(`publicar (${cuenta}): ${post.id} Instagram publicado (agenda de Blotato)`);
+          anotar("publicados", post.id);
+          log.info(`Publicado ${post.id} en Instagram por la agenda de Blotato: ${b.url || d.intento.contenedorId}`);
+        } else if (b?.estado === "fallido") {
+          post = marcarDestinoError(post, "instagram", { mensaje: ocultarSecretos(`Blotato no pudo publicar en Instagram: ${b.mensaje || "sin detalle"}`) }, iso);
+          await guardar(`publicar (${cuenta}): ${post.id} Instagram error (agenda de Blotato)`);
+          anotar("errores", post.id);
+          log.warn(`${post.id}: Blotato no pudo publicar el agendado en Instagram (${b.mensaje}).`);
+        } else if (t >= h + PLAZO_INCIERTO_AGENDA_MS) {
+          post = marcarDestinoIncierto(post, "instagram", { motivo: `Blotato no confirma la publicación agendada ${d.intento.contenedorId || "(sin id)"} para ${horaLocal(it.hora, config)} ni aparece en su lista de publicaciones 2 h después; comprueba la cuenta de Instagram y decide en el panel (no se reenvía solo)` }, iso);
+          await guardar(`publicar (${cuenta}): ${post.id} Instagram incierto (agenda de Blotato sin confirmar)`);
+          anotar("inciertos", post.id);
+          log.warn(`${post.id}: el agendado en Blotato no se confirma 2 h después de su hora; queda incierto para el operador.`);
+        }
+      }
+    } catch (err) {
+      log.warn(`${post.id}: no se pudo vigilar su agenda en Blotato (${ocultarSecretos(err.message)}); se deja como está y se reintenta en la próxima corrida.`);
+    }
+  }
+  return null;
 }
 
 // Cliente de Instagram de una cuenta según su vía: Blotato (instagram.via = "blotato", solo con la clave de Blotato) o la
@@ -646,7 +946,10 @@ export async function publicarCuentas({ configuracion, raiz = process.cwd(), aho
         clientes[red] = await clientesDe(config, red, secretos);
       }
       const persistencia = persistenciaDe ? persistenciaDe(config) : null;
-      resultados[config.cuenta] = { ...(await ejecutarPublicar({ config, raiz, ahora, ig, clientes, persistencia, huellaImagenDe, log, dryRun })), credenciales };
+      // Con Instagram apagado o en pausa, el cliente de Blotato solo se crea si hay agendados que cancelar.
+      const clienteAgenda = !encendidos.includes("instagram") && viaInstagram(config) === "blotato"
+        ? async () => igDe(config, env ? leerSecretos(config, env, { porCuenta }) : null) : null;
+      resultados[config.cuenta] = { ...(await ejecutarPublicar({ config, raiz, ahora, ig, clientes, persistencia, huellaImagenDe, clienteAgenda, log, dryRun })), credenciales };
     } catch (err) {
       const mensaje = ocultarSecretos(err.message);
       resultados[config.cuenta] = { error: mensaje };
@@ -671,7 +974,7 @@ async function main() {
   };
   const persistenciaDe = () => (dryRun ? persistenciaLocal() : crearPersistenciaGit({ raiz: process.cwd(), log: console }));
   const r = await publicarCuentas({ configuracion, dryRun, igDe, clientesDe, persistenciaDe, soloCuenta, porCuenta, env: dryRun ? null : process.env });
-  console.log(`Listo: ${resumirResultados(r.resultados, (x) => `${x.publicados.length} publicados, ${x.errores.length} con error, ${(x.inciertos || []).length} inciertos, ${x.pospuestos.length} pospuestos`)}${dryRun ? " [dry-run]" : ""}.`);
+  console.log(`Listo: ${resumirResultados(r.resultados, (x) => `${x.publicados.length} publicados, ${(x.agendados || []).length} agendados, ${x.errores.length} con error, ${(x.inciertos || []).length} inciertos, ${x.pospuestos.length} pospuestos`)}${dryRun ? " [dry-run]" : ""}.`);
   anotarFallos(r.resultados, "PUBLICAR");
   if (todasFallaron(r.resultados)) process.exitCode = 1;
 }
