@@ -197,7 +197,7 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   const resumen = { publicados: [], errores: [], pospuestos: [], inciertos: [], destinos: {} };
   const persist = persistencia || persistenciaLocal();
   const todosClientes = { ...clientes, instagram: clientes.instagram ?? ig ?? null };
-  const leerDeCuenta = () => leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO }).filter((p) => p.cuenta === cuenta);
+  const leerDeCuenta = ({ callado = false } = {}) => leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO, ...(callado ? { log: { warn: () => {} } } : {}) }).filter((p) => p.cuenta === cuenta);
   const encendidos = pausaGeneral(config) ? [] : destinosEncendidos(config);
   // Agenda en Blotato: antes que nada se vigilan los agendados (también con la cuenta en pausa o apagada: se cancelan).
   const viaBlotato = viaInstagram(config) === "blotato";
@@ -684,7 +684,9 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     });
     const g = await guardar(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} agendando`);
     if (!g.ok) {
+      // No se agendó nada: la copia local vuelve a como estaba (un «agendando» local parecería una corrida interrumpida).
       await persist.descartarLocal();
+      escribirPost(dir, original);
       return { post: original, abortar: `no se pudo subir la fase «agendando» (${g.motivo || "sin detalle"})` };
     }
     let estado;
@@ -764,7 +766,8 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
     }
     return lista;
   }
-  const conTareas = () => leerDeCuenta().filter((p) => tareas(p).length);
+  // Lectura sin avisos: los posts ilegibles ya los avisa la lectura principal de PUBLICAR.
+  const conTareas = () => leerDeCuenta({ callado: true }).filter((p) => tareas(p).length);
   const pendientes = conTareas();
   if (!pendientes.length) return null;
   if (dryRun) { for (const p of pendientes) log.info(`[dry-run] ${p.id}: agenda de Blotato por vigilar (${tareas(p).join(", ")}); no se toca.`); return null; }

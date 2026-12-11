@@ -414,3 +414,22 @@ test("(agenda) el operador cambia el titular (la imagen queda por re-dibujar): s
   assert.equal(f2.posts().length, 1);
   assert.equal(leer(raiz, p.id).destinos.instagram.intento.contenedorId, "ps-img");
 });
+
+test("(agenda) si no se puede subir la fase «agendando», no se agenda nada, la corrida se detiene y la pieza queda como estaba; la siguiente la agenda", async () => {
+  const p = pieza("0a21");
+  const raiz = raizCon([p]);
+  const pers = persistenciaSimulada(raiz);
+  const guardar = pers.guardar;
+  pers.guardar = async (rutas, mensaje) => (/Instagram agendando$/.test(mensaje) ? { ok: false, motivo: "push rechazado" } : guardar(rutas, mensaje));
+  const f = blotatoFalso(rutasAgendar("NO"));
+  const r = await correr(raiz, f, { persistencia: pers });
+  assert.equal(f.posts().length, 0);
+  assert.equal(r.motivo, "persistencia");
+  const d = leer(raiz, p.id).destinos.instagram;
+  assert.equal(d.estado, "pendiente");
+  assert.equal(d.intento ?? null, null, "sin un «agendando» local que parezca una corrida interrumpida");
+  const f2 = blotatoFalso(rutasAgendar("ps-21"));
+  await correr(raiz, f2);
+  assert.equal(f2.posts().length, 1);
+  assert.equal(leer(raiz, p.id).destinos.instagram.intento.contenedorId, "ps-21");
+});
