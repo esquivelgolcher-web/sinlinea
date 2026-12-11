@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { aprobacionAutomaticaActiva, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS, franjasReservadasGlosa } from "../src/lib/autoaprobar.mjs";
+import { aprobacionAutomaticaActiva, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS, franjasReservadasGlosa, ventanaGeneracionHoras } from "../src/lib/autoaprobar.mjs";
 
 const FRANJAS_SL = ["07:00", "09:30", "12:00", "14:30", "17:00", "19:30"];
 const config = { cuenta: "sinlinea", zonaHoraria: "America/Panama", franjas: FRANJAS_SL, automatico: { generar: true, publicar: true, aprobar: true } };
@@ -121,6 +121,17 @@ test("franjasLibresProximas: solo las franjas libres de las próximas 3,5 horas"
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: ["2026-12-10T12:00:00.000Z"], ahora: panama("04:20") }), [], "la de 07:00 ya está programada");
   assert.deepEqual(franjasLibresProximas({ config: { ...config, franjas: [] }, ocupadas: [], ahora: panama("04:20") }), []);
   assert.deepEqual(franjasLibresProximas({ config, ocupadas: [], ahora: panama("13:20"), horas: 3 }), ["2026-12-10T14:30:00-05:00"]);
+});
+
+// generar.ventanaHoras (por cuenta) reemplaza a VENTANA_GENERACION_HORAS: Sin Línea usa 12 h porque GitHub corre Generar
+// pocas veces al día y Blotato publica cada pieza a su hora.
+test("ventanaGeneracionHoras y franjasLibresProximas: generar.ventanaHoras de la cuenta reemplaza a los 3,5 h", () => {
+  assert.equal(ventanaGeneracionHoras(config), VENTANA_GENERACION_HORAS);
+  const doce = { ...config, generar: { ventanaHoras: 12 } };
+  assert.equal(ventanaGeneracionHoras(doce), 12);
+  assert.deepEqual(franjasLibresProximas({ config: doce, ocupadas: [], ahora: panama("04:20") }),
+    ["07:00", "09:30", "12:00", "14:30"].map((h) => `2026-12-10T${h}:00-05:00`), "hasta las 16:20");
+  assert.deepEqual(franjasLibresProximas({ config: doce, ocupadas: [], ahora: panama("04:20"), horas: 3.5 }), ["2026-12-10T07:00:00-05:00"], "horas explícitas mandan");
 });
 
 // Franjas de la glosa (glosas.franjas): con la aprobación automática y las glosas activas, esas horas son solo de la

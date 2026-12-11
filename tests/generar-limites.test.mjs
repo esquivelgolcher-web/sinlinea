@@ -68,6 +68,12 @@ test("(límites) generar.ventanaPendientesHoras es opcional y debe ser un entero
   assert.throws(() => validarCuenta({ ...c, generar: { ...c.generar, ventanaPendientesHoras: 1000 } }, "sinlinea"), /ventanaPendientesHoras/);
 });
 
+test("(límites) generar.ventanaHoras es opcional y debe ser un número mayor que 0", () => {
+  const c = cargarCuenta(".", "sinlinea");
+  for (const v of [12, 3.5, 0.5]) assert.doesNotThrow(() => validarCuenta({ ...c, generar: { ...c.generar, ventanaHoras: v } }, "sinlinea"), String(v));
+  for (const v of [0, -1, "12", null, Infinity]) assert.throws(() => validarCuenta({ ...c, generar: { ...c.generar, ventanaHoras: v } }, "sinlinea"), /ventanaHoras/, String(v));
+});
+
 test("(límites) con ventanaPendientesHoras, los borradores viejos no bloquean: quien sube a mano no tiene que vaciar la bandeja", async () => {
   const raiz = raizTemporal();
   const config = cargarConfig(path.join(raiz, "config.json"));

@@ -132,6 +132,9 @@ function validarGenerar(g, archivo) {
   // Opcional: solo cuentan para ese tope los borradores creados en las últimas N horas. Para cuentas que se suben a
   // mano: el panel no sabe qué se subió, y un borrador de hace días no debe frenar los nuevos.
   if (g?.ventanaPendientesHoras !== undefined) exigir(Number.isInteger(g.ventanaPendientesHoras) && g.ventanaPendientesHoras >= 1 && g.ventanaPendientesHoras <= 720, "generar.ventanaPendientesHoras debe ser un entero entre 1 y 720", archivo);
+  // Opcional: ventana de generación de la cuenta con la aprobación automática (src/lib/autoaprobar.mjs), en horas; sin
+  // la clave, VENTANA_GENERACION_HORAS.
+  if (g?.ventanaHoras !== undefined) exigir(typeof g.ventanaHoras === "number" && Number.isFinite(g.ventanaHoras) && g.ventanaHoras > 0, "generar.ventanaHoras debe ser un número de horas mayor que 0", archivo);
 }
 
 export const LOGO_FORMA_POR_DEFECTO = LOGO_FORMAS[0];

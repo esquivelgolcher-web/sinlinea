@@ -37,7 +37,8 @@
     }
   ],
   "generar": {
-    "maxPorCorrida": 2,
+    "maxPorCorrida": 6,
+    "ventanaHoras": 12,
     "maxBorradoresPorDia": 6,
     "candidatosMax": 20,
     "diasSinRepetir": 3,

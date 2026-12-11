@@ -23,7 +23,7 @@ import { marcarError, renderOk, hashTexto } from "./lib/estados.mjs";
 import { abrirNavegador, renderizarPost, renderizarCarrusel, renderizarFrase, renderizarGlosa } from "./lib/render.mjs";
 import { claveDia } from "./lib/fechas.mjs";
 import { obtenerFotoDeNota, captionConCredito } from "./lib/fotos.mjs";
-import { aprobacionAutomaticaActiva, programable, programarAutomatico, franjasLibresProximas, VENTANA_GENERACION_HORAS } from "./lib/autoaprobar.mjs";
+import { aprobacionAutomaticaActiva, programable, programarAutomatico, franjasLibresProximas, ventanaGeneracionHoras } from "./lib/autoaprobar.mjs";
 import { franjasOcupadas } from "./lib/franjas.mjs";
 import { crearIlustrador, guardarIlustracion, sanearMensaje } from "./lib/ilustrador.mjs";
 
@@ -82,13 +82,13 @@ export async function ejecutarGenerar({ config, raiz = process.cwd(), ahora = ne
     return { creados: [], motivo: "pendientes" };
   }
   // Noticia fresca: con la aprobación automática se escribe cerca de su hora. Como mucho una pieza por franja libre de
-  // las próximas VENTANA_GENERACION_HORAS horas (sin las reservadas a la glosa, glosas.franjas); sin ninguna, no se llama
+  // las próximas horas de la ventana de la cuenta (generar.ventanaHoras o VENTANA_GENERACION_HORAS; sin las reservadas a la glosa, glosas.franjas); sin ninguna, no se llama
   // a Claude ni se marcan noticias como vistas.
   let libres = null;
   if (autoaprobar) {
     libres = franjasLibresProximas({ config, ocupadas: franjasOcupadas(posts), ahora });
     if (!libres.length) {
-      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${VENTANA_GENERACION_HORAS} h; no se genera (la noticia se escribe cerca de su hora).`);
+      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${ventanaGeneracionHoras(config)} h; no se genera (la noticia se escribe cerca de su hora).`);
       return { creados: [], motivo: "sin-franjas-proximas" };
     }
   }
@@ -336,7 +336,7 @@ export async function ejecutarGenerarGlosas({ config, raiz = process.cwd(), ahor
     // Con la aprobación automática, la glosa solo se escribe si le queda una franja cercana tras las noticias (ventana
     // de generación, src/lib/autoaprobar.mjs).
     if (aprobacionAutomaticaActiva(config) && !franjasLibresProximas({ config, ocupadas: [...franjasOcupadas(posts), ...ocupadas], ahora, tipo: "glosa" }).length) {
-      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${VENTANA_GENERACION_HORAS} h; no se escribe la glosa.`);
+      log.info(`Cuenta ${cuenta}: ninguna franja libre en las próximas ${ventanaGeneracionHoras(config)} h; no se escribe la glosa.`);
       return { creadas: [], motivo: "sin-franjas-proximas" };
     }
     const desde = ahora.getTime() - (g.horasVentana || 48) * 3600000;

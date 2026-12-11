@@ -52,9 +52,16 @@ export function programarAutomatico(post, { config, ocupadas = [], ahora }) {
 // 3,5 h: con la corrida a las :20 cada 3 horas, la de las 16:20 (Panamá) alcanza también la franja de 19:30.
 export const VENTANA_GENERACION_HORAS = 3.5;
 
-// Las franjas libres (en orden) que empiezan dentro de las próximas `horas` horas desde `ahora`, solo entre las que
-// corresponden a `tipo` ("glosa" o "pieza", ver franjasPara). `ocupadas` no se toca.
-export function franjasLibresProximas({ config, ocupadas = [], ahora, horas = VENTANA_GENERACION_HORAS, tipo = "pieza" }) {
+// Ventana de la cuenta: generar.ventanaHoras si la declara (Sin Línea: 12 h, porque GitHub corre Generar pocas veces al
+// día y Blotato publica cada pieza a su hora); si no, VENTANA_GENERACION_HORAS.
+export function ventanaGeneracionHoras(config) {
+  const v = config?.generar?.ventanaHoras;
+  return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : VENTANA_GENERACION_HORAS;
+}
+
+// Las franjas libres (en orden) que empiezan dentro de las próximas `horas` horas desde `ahora` (por defecto, la ventana
+// de la cuenta), solo entre las que corresponden a `tipo` ("glosa" o "pieza", ver franjasPara). `ocupadas` no se toca.
+export function franjasLibresProximas({ config, ocupadas = [], ahora, horas = ventanaGeneracionHoras(config), tipo = "pieza" }) {
   const franjas = franjasPara(config, tipo);
   const limite = ahora.getTime() + horas * 3600000;
   const tomadas = [...ocupadas];

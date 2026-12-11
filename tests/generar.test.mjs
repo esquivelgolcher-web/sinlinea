@@ -407,6 +407,20 @@ test("(ventana) una franja ya programada no cuenta: a las 04:20 con la de 07:00 
   assert.equal(r.motivo, "sin-franjas-proximas");
 });
 
+test("(ventana) generar.ventanaHoras de la cuenta: a las 04:20 con 12 h ve hasta las 16:20 (07:00, 09:30, 12:00, 14:30) y el aviso dice el valor real", async () => {
+  const raiz = raizTemporal();
+  const config = configAuto(raiz);
+  const doce = { ...config, generar: { ...config.generar, ventanaHoras: 12, maxPorCorrida: 6 }, glosas: { ...(config.glosas || {}), activo: false } };
+  const r = await ejecutarGenerar({ config: doce, raiz, ahora: enPanama("04:20"), fetchText, client: clientFalso([0, 1, 2, 3, 4]), render: renderEn10, log });
+  assert.ok(r.creados.length >= 2, `más de una pieza con 12 h (${r.creados.length})`);
+  assert.ok(r.creados.every((p) => Date.parse(p.programado) <= enPanama("16:20").getTime()));
+  const avisos = [];
+  const una = { ...doce, generar: { ...doce.generar, ventanaHoras: 1 } };
+  const nada = await ejecutarGenerar({ config: una, raiz: raizTemporal(), ahora: enPanama("22:20"), fetchText, client: clienteQueNoSeLlama, render: renderEn10, log: { ...log, info: (m) => avisos.push(m) } });
+  assert.equal(nada.motivo, "sin-franjas-proximas");
+  assert.ok(avisos.some((m) => /próximas 1 h/.test(m)), avisos.join("\n"));
+});
+
 test("(ventana) una cuenta sin aprobación automática genera como siempre, a cualquier hora", async () => {
   const raiz = raizTemporal();
   const r = await ejecutarGenerar({ config: configAuto(raiz, { generar: true, publicar: true }), raiz, ahora: enPanama("22:20"), fetchText, client: clientFalso([0, 1]), render: renderEn10, log });

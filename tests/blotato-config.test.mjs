@@ -14,11 +14,11 @@ const graph = (() => { const c = structuredClone(real); delete c.blotato; delete
 const blot = { ...structuredClone(graph), instagram: { ...graph.instagram, via: "blotato" }, blotato: { cuentaId: "76431", claveSecreto: "BLOTATO_API_KEY" } };
 const CLAVE = "blt_valor-de-la-clave==";
 
-test("(blotato) cuentas/sinlinea/config.json: Instagram sale por Blotato (cuenta 76431, secreto BLOTATO_API_KEY) y automatico.publicar sigue en false", () => {
+test("(blotato) cuentas/sinlinea/config.json: Instagram sale por Blotato (cuenta 76431, secreto BLOTATO_API_KEY) y automatico.publicar encendido (10-dic)", () => {
   const c = cargarCuenta(".", "sinlinea");
   assert.equal(c.instagram.via, "blotato");
   assert.deepEqual(c.blotato, { cuentaId: "76431", claveSecreto: "BLOTATO_API_KEY" });
-  assert.equal(c.automatico.publicar, false, "lo enciende el controlador tras una prueba real");
+  assert.equal(c.automatico.publicar, true, "encendida el 10-dic tras la prueba real");
   assert.equal(real.blotato.cuentaId, "76431", "la configuración efectiva lleva el bloque blotato");
   assert.equal(viaInstagram(real), "blotato");
   // Las demás cuentas no cambian: siguen por la Graph API.

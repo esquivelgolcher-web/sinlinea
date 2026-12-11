@@ -114,7 +114,8 @@ test("(M1) configDeCuenta produce la configuración efectiva con la forma de sie
   assert.equal(e.ilustraciones.rotulo, "", "(rótulo) vacío = sin rótulo en la imagen");
   assert.equal(e.fuentes.length, 2);
   assert.equal(e.franjas.length, 6);
-  assert.equal(e.generar.maxPorCorrida, 2);
+  assert.equal(e.generar.maxPorCorrida, 6);
+  assert.equal(e.generar.ventanaHoras, 12);
   assert.deepEqual(e.rutas, { carpeta: "cuentas/sinlinea", editorial: "cuentas/sinlinea/editorial.md", logo: "cuentas/sinlinea/logo.png", personaje: "cuentas/sinlinea/garza.png", datos: "data/sinlinea" });
   assert.equal(e.cuentas, undefined, "la efectiva no lleva la lista de cuentas");
   assert.doesNotThrow(() => validarConfig(e));
@@ -296,7 +297,9 @@ test("cuentas/sinlinea/config.json: los valores reales de Sin Línea", () => {
     assert.deepEqual(c.marca.plantillas, ["escrita"]);
     assert.equal(c.ilustraciones.activo, false);
     assert.equal(c.automatico.aprobar, true);
-    assert.equal(c.automatico.publicar, false);
+    assert.equal(c.automatico.publicar, true, "encendida el 10-dic (Instagram por Blotato)");
+    assert.equal(c.generar.ventanaHoras, 12, "Blotato agenda cada pieza: se genera para las próximas 12 h");
+    assert.equal(c.generar.maxPorCorrida, 6);
     assert.equal(c.glosas.activo, true);
     assert.equal(c.glosas.porDia, 2);
     assert.equal(c.glosas.diseno, "escrita");

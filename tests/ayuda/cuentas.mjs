@@ -37,6 +37,10 @@ export function raizConCuentas({ cuentas = [CUENTA_PRINCIPAL], global = {}, pref
       cfg.marca = { ...cfg.marca, plantillas: ["foto", "dato", "titular"] };
       // Las fixtures traen notas de hasta ~2 días: antigüedad máxima clásica (la real de Sin Línea es 12 h).
       cfg.generar = { ...cfg.generar, maxBorradoresPorDia: 12, maxHorasAntiguedad: 48 };
+      // Y con la ventana de generación clásica (3,5 h) y 2 piezas por corrida: la real de Sin Línea (12 h, 6 piezas, porque
+      // Blotato agenda cada pieza a su hora) tiene su propia prueba.
+      cfg.generar.maxPorCorrida = 2;
+      delete cfg.generar.ventanaHoras;
       delete cfg.ilustraciones.activo;
       if (cfg.glosas) { delete cfg.glosas.diseno; delete cfg.glosas.franjas; cfg.glosas = { ...cfg.glosas, activo: false, porDia: 1, personaje: { nombre: "La Garza María", cargo: "Comentarista del Palacio" } }; }
       fs.writeFileSync(rutaCfg, JSON.stringify(cfg, null, 2) + "\n");
