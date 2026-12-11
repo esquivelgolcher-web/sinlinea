@@ -200,7 +200,8 @@ export function huellaAgenda(post, texto) {
 const textoInstagramDe = (post) => destinosDe(post).instagram?.texto ?? proponerVersion(post, "instagram").texto;
 
 export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = new Date(), ig = null, clientes = {}, persistencia = null, leerConfigActual = null, huellaImagenDe = null, clienteAgenda = null, log = console, dryRun = false }) {
-  if (/CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
+  // Una cuenta archivada no publica ni agenda nada; solo se vigilan sus agendados en Blotato (ver más abajo).
+  if (!config.archivada && /CAMBIAR/.test(config.pages.baseUrl)) throw new Error("config.json: pages.baseUrl todavía tiene el valor CAMBIAR");
   const dir = path.join(raiz, "posts");
   const iso = ahora.toISOString();
   const cuenta = config.cuenta || CUENTA_LEGADO;
@@ -208,14 +209,24 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
   const persist = persistencia || persistenciaLocal();
   const todosClientes = { ...clientes, instagram: clientes.instagram ?? ig ?? null };
   const leerDeCuenta = ({ callado = false } = {}) => leerPosts(dir, { cuentaPorDefecto: config.cuentaPrincipal || CUENTA_LEGADO, ...(callado ? { log: { warn: () => {} } } : {}) }).filter((p) => p.cuenta === cuenta);
-  const encendidos = pausaGeneral(config) ? [] : destinosEncendidos(config);
-  // Agenda en Blotato: antes que nada se vigilan los agendados (también con la cuenta en pausa o apagada: se cancelan).
+  const encendidos = pausaGeneral(config) || config.archivada ? [] : destinosEncendidos(config);
+  // Agenda en Blotato: antes que nada se vigilan los agendados (también con la cuenta en pausa, apagada o archivada: los
+  // que no llegaron a su hora se cancelan; los pasados se confirman).
   const viaBlotato = viaInstagram(config) === "blotato";
+  if (!viaBlotato) {
+    // Agendados vivos de una cuenta que ya no publica por Blotato: nadie los vigila ni los cancela; Blotato los publicará.
+    const vivos = leerDeCuenta({ callado: true }).filter((p) => {
+      const d = destinosDe(p).instagram;
+      return (d && ["pendiente", "incierto"].includes(d.estado) && esAgenda(d.intento)) || agendasSinResolver(p).length;
+    });
+    if (vivos.length) log.warn(`Cuenta ${cuenta}: ${vivos.length} pieza(s) con agenda viva en Blotato (${vivos.map((p) => p.id).join(", ")}), pero la vía de Instagram de la cuenta ya no es Blotato (instagram.via = "${config.instagram?.via || "graph"}"): no se vigilan ni se cancelan y Blotato las publicará a su hora. Vuelve a poner instagram.via = "blotato" o cancélalas en Blotato y decide cada una en el panel.`);
+  }
   if (viaBlotato) {
     const v = await vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, dryRun, resumen, apagado: !encendidos.includes("instagram"), leerDeCuenta,
       obtenerCliente: async () => todosClientes.instagram || (clienteAgenda ? clienteAgenda() : null) });
     if (v?.abortar) { log.warn(`Cuenta ${cuenta}: ${v.abortar}; no se publica ni se agenda nada en esta corrida.`); return { ...resumen, motivo: "persistencia" }; }
   }
+  if (config.archivada) return { ...resumen, motivo: "archivada" };
   const deCuenta = leerDeCuenta();
   const programados = deCuenta
     .filter((p) => p.estado === "programado" && Date.parse(p.programado) <= ahora.getTime())
@@ -997,7 +1008,19 @@ export async function publicarCuentas({ configuracion, raiz = process.cwd(), aho
   }
   for (const config of configuracion.cuentas) {
     if (soloCuenta && config.cuenta !== soloCuenta) continue;
-    if (config.archivada) { resultados[config.cuenta] = { publicados: [], errores: [], pospuestos: [], motivo: "archivada" }; log.info(`Cuenta ${config.cuenta}: archivada, se omite (su cola se conserva).`); continue; }
+    if (config.archivada) {
+      // Archivada: no publica ni agenda; sus agendados en Blotato se siguen vigilando (o se avisa si su vía ya no es Blotato).
+      log.info(`Cuenta ${config.cuenta}: archivada, se omite (su cola se conserva; solo se vigilan sus agendados en Blotato).`);
+      let r = { publicados: [], errores: [], pospuestos: [], motivo: "archivada" };
+      try {
+        const clienteAgenda = viaInstagram(config) === "blotato" ? async () => igDe(config, env ? leerSecretos(config, env, { porCuenta }) : null) : null;
+        r = { ...r, ...(await ejecutarPublicar({ config, raiz, ahora, persistencia: persistenciaDe ? persistenciaDe(config) : null, clienteAgenda, log, dryRun })), motivo: "archivada" };
+      } catch (err) {
+        (log.error || log.warn)(`Cuenta ${config.cuenta}: no se pudieron vigilar sus agendados en Blotato (${ocultarSecretos(err.message)}).`);
+      }
+      resultados[config.cuenta] = r;
+      continue;
+    }
     if (!porCuenta && origenDeSecretos(config) === "entorno") {
       resultados[config.cuenta] = { publicados: [], errores: [], pospuestos: [], motivo: "entorno-requiere-job-por-cuenta" };
       log.warn(`Cuenta ${config.cuenta}: sus credenciales viven en el Environment cuenta-${config.cuenta}; solo se procesa en el job por cuenta (--cuenta ${config.cuenta} --por-cuenta). Se omite aquí y su cola se conserva.`);

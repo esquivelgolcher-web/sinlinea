@@ -13,11 +13,13 @@ import { comprobarEntorno, NOMBRES_ENTORNO } from "./lib/entornos.mjs";
 import { nombresSecretosEntorno } from "./lib/conexiones.mjs";
 
 // `soloMetricas`: solo las cuentas con metricas.recoger = true (recogida diaria de métricas); no mira automatico.*.
-export function cuentasActivas(configuracion, { soloCuenta = null, soloMetricas = false, redes = null } = {}) {
+// `agendasArchivadas` (solo el publicador, --agendas-archivadas): incluye las cuentas archivadas con Instagram por Blotato,
+// para seguir vigilando sus agendados (cancelar los que no llegaron a su hora, confirmar los pasados). No publican nada.
+export function cuentasActivas(configuracion, { soloCuenta = null, soloMetricas = false, redes = null, agendasArchivadas = false } = {}) {
   const entorno = [];
   const repositorio = [];
   for (const config of configuracion.cuentas) {
-    if (config.archivada) continue;
+    if (config.archivada && !(agendasArchivadas && viaInstagram(config) === "blotato")) continue;
     if (soloCuenta && config.cuenta !== soloCuenta) continue;
     if (soloMetricas && config.metricas?.recoger !== true) continue;
     if (origenDeSecretos(config) === "entorno") {
@@ -54,7 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const e of configuracion.errores) console.error(`::warning::Cuenta ${e.cuenta} con configuración inválida: se omite (${e.mensaje})`);
   // --red <red>: la prueba de una conexión concreta exige los secretos de esa red aunque esté apagada.
   const red = arg("--red");
-  const { entorno, repositorio } = cuentasActivas(configuracion, { soloCuenta: arg("--cuenta"), soloMetricas: process.argv.includes("--solo-metricas"), redes: red ? [red] : (process.argv.includes("--instagram") ? ["instagram"] : null) });
+  const { entorno, repositorio } = cuentasActivas(configuracion, { soloCuenta: arg("--cuenta"), soloMetricas: process.argv.includes("--solo-metricas"), redes: red ? [red] : (process.argv.includes("--instagram") ? ["instagram"] : null), agendasArchivadas: process.argv.includes("--agendas-archivadas") });
   const salida = async () => {
     if (!process.argv.includes("--comprobar-entornos")) return entorno;
     const repo = process.env.GITHUB_REPOSITORY || "";

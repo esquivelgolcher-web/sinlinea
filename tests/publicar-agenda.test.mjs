@@ -663,3 +663,61 @@ test("(agenda) M6: un 429 al agendar no deja intento ni error (ni en el remoto);
   assert.equal(f2.posts().length, 1);
   assert.equal(leer(raiz, p.id).destinos.instagram.intento.fase, "agendado");
 });
+
+// M2 (revisión): una cuenta archivada con agendados en Blotato se sigue vigilando (se cancelan los que no llegaron a su
+// hora, se confirman los pasados); una cuenta con agendados vivos cuya vía ya no es Blotato avisa en cada corrida.
+function cuentaCon(cambios) {
+  const raiz = raizConCuentas({ cuentas: ["sinlinea"], prefijo: "pub-agenda-m2-" });
+  const ruta = path.join(raiz, "cuentas/sinlinea/config.json");
+  const c = JSON.parse(fs.readFileSync(ruta, "utf8"));
+  fs.writeFileSync(ruta, JSON.stringify({ ...c, automatico: { generar: true, publicar: true }, instagram: { ...c.instagram, via: "blotato" }, blotato: { cuentaId: "76431", claveSecreto: "BLOTATO_API_KEY" }, ...cambios(c) }, null, 2));
+  return raiz;
+}
+const agendadoEn = (raiz, sufijo, hora = HORA_UTC) => {
+  const p = pieza(sufijo);
+  const g = { ...p, cuenta: "sinlinea", destinos: { instagram: { ...p.destinos.instagram, intento: { n: 1, fase: "agendado", inicio: iso, actualizado: iso, contenedorId: "ps-1", via: "blotato", hora, huella: "x", agendaId: "8307575" } } } };
+  escribirPost(path.join(raiz, "posts"), g);
+  return g;
+};
+
+test("(agenda) M2: una cuenta archivada por Blotato con agendados se sigue vigilando: el que no llegó a su hora se cancela; no se agenda ni publica nada más", async () => {
+  const raiz = cuentaCon(() => ({ archivada: true, automatico: { generar: false, publicar: false } }));
+  const configuracion = cargarConfiguracion(raiz);
+  const p = agendadoEn(raiz, "0b01");
+  const otro = { ...pieza("0b02"), cuenta: "sinlinea" };
+  escribirPost(path.join(raiz, "posts"), otro);
+  const f = blotatoFalso(rutasAgendar("NO", { "DELETE /v2/schedules/8307575": { http: 204 } }));
+  const r = await publicarCuentas({ configuracion, raiz, ahora, log: silencio, igDe: () => blotato(f), soloCuenta: "sinlinea", porCuenta: true, env: { BLOTATO_API_KEY: CLAVE } });
+  assert.equal(r.resultados.sinlinea.motivo, "archivada");
+  assert.equal(f.borrados().length, 1, "se cancela la agenda");
+  assert.equal(f.posts().length, 0, "archivada: no se agenda nada");
+  assert.equal(leer(raiz, p.id).destinos.instagram.intento ?? null, null);
+  // Sin agendados: ni siquiera se crea el cliente.
+  let creados = 0;
+  await publicarCuentas({ configuracion, raiz, ahora, log: silencio, igDe: () => { creados++; return blotato(blotatoFalso({})); }, soloCuenta: "sinlinea", porCuenta: true, env: { BLOTATO_API_KEY: CLAVE } });
+  assert.equal(creados, 0);
+});
+
+test("(agenda) M2: una cuenta archivada confirma pasada la hora lo que Blotato publicó", async () => {
+  const raiz = cuentaCon(() => ({ archivada: true, automatico: { generar: false, publicar: false } }));
+  const configuracion = cargarConfiguracion(raiz);
+  const p = agendadoEn(raiz, "0b03");
+  const f = blotatoFalso({ "GET /v2/posts/ps-1": { status: "published", publicUrl: "https://www.instagram.com/p/arch/" } });
+  await publicarCuentas({ configuracion, raiz, ahora: mas(10), log: silencio, igDe: () => blotato(f), soloCuenta: "sinlinea", porCuenta: true, env: { BLOTATO_API_KEY: CLAVE } });
+  assert.equal(leer(raiz, p.id).destinos.instagram.publicacion.permalink, "https://www.instagram.com/p/arch/");
+});
+
+test("(agenda) M2: una cuenta con agendados vivos cuya vía ya no es Blotato avisa claramente en cada corrida (archivada o no) y no los reenvía", async () => {
+  for (const archivada of [false, true]) {
+    const raiz = cuentaCon((c) => ({ instagram: { ...c.instagram, via: "graph" }, ...(archivada ? { archivada: true, automatico: { generar: false, publicar: false } } : {}) }));
+    const configuracion = cargarConfiguracion(raiz);
+    const p = agendadoEn(raiz, archivada ? "0b05" : "0b04");
+    for (let i = 0; i < 2; i++) {
+      const avisos = [];
+      const igDe = () => ({ perfil: async () => ({ username: "sinlinea.pa" }), cuota: async () => ({ usados: 0, limite: 100 }), imagenPublica: async () => true, publicarImagen: async () => { throw new Error("no debe publicar"); } });
+      await publicarCuentas({ configuracion, raiz, ahora, log: { info: () => {}, warn: (m) => avisos.push(m), error: (m) => avisos.push(m) }, igDe, soloCuenta: "sinlinea", porCuenta: true, env: { IG_ACCESS_TOKEN: "token-de-prueba", IG_USER_ID: "1" } });
+      assert.ok(avisos.some((m) => m.includes(p.id) && /Blotato/.test(m) && /vía|via/.test(m)), `archivada=${archivada} corrida ${i}: ${avisos.join("\n")}`);
+    }
+    assert.equal(leer(raiz, p.id).destinos.instagram.intento.fase, "agendado");
+  }
+});

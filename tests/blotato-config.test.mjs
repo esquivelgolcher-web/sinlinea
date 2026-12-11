@@ -110,3 +110,21 @@ test("(blotato) panel: una verificación por Blotato (conexion.json sin nombres 
   assert.equal(estadoConexion({ conexion: deBlotato, config: graph, id: "sinlinea", ahora }).clave, "pendiente");
   assert.equal(estadoConexion({ conexion: deGraph, config: graph, id: "sinlinea", ahora }).clave, "verificada");
 });
+
+test("(agenda) M2: con agendasArchivadas (lo usa el publicador) las cuentas archivadas por Blotato entran en la matriz para vigilar sus agendados; sin la opción, no; las archivadas por Graph nunca", () => {
+  const raiz = raizConCuentas({ cuentas: ["sinlinea", "luiseskivelgolcher"], prefijo: "blt-arch-" });
+  const archivar = (id, extra) => {
+    const ruta = path.join(raiz, `cuentas/${id}/config.json`);
+    const c = JSON.parse(fs.readFileSync(ruta, "utf8"));
+    fs.writeFileSync(ruta, JSON.stringify({ ...c, archivada: true, automatico: { generar: false, publicar: false }, ...extra(c) }, null, 2));
+  };
+  archivar("sinlinea", (c) => ({ instagram: { ...c.instagram, via: "blotato" }, blotato: { cuentaId: "76431", claveSecreto: "BLOTATO_API_KEY" } }));
+  archivar("luiseskivelgolcher", () => ({}));
+  const configuracion = cargarConfiguracion(raiz);
+  assert.deepEqual(cuentasActivas(configuracion).repositorio, []);
+  const { repositorio } = cuentasActivas(configuracion, { agendasArchivadas: true });
+  assert.deepEqual(repositorio.map((x) => x.cuenta), ["sinlinea"]);
+  assert.equal(repositorio[0].via, "blotato");
+  const yml = fs.readFileSync(".github/workflows/publicar.yml", "utf8");
+  assert.match(yml, /node src\/cuentas-activas\.mjs --comprobar-entornos --agendas-archivadas >> "\$GITHUB_OUTPUT"/, "el publicador las pide");
+});

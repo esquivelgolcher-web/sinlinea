@@ -45,12 +45,13 @@ jobs:
         run: npm ci
 
       # Con --comprobar-entornos consulta la API de GitHub (solo metadatos, con GH_PAT: permiso Environments: lectura)
-      # y anota si el Environment de cada cuenta en modo Environment tiene sus dos secretos.
+      # y anota si el Environment de cada cuenta en modo Environment tiene sus dos secretos. Con --agendas-archivadas
+      # entran también las cuentas archivadas por Blotato: no publican, solo se vigilan sus agendados.
       - name: Listar las cuentas activas por origen de credenciales y comprobar sus Environments
         id: lista
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: node src/cuentas-activas.mjs --comprobar-entornos >> "$GITHUB_OUTPUT"
+        run: node src/cuentas-activas.mjs --comprobar-entornos --agendas-archivadas >> "$GITHUB_OUTPUT"
 
   publicar-entorno:
     name: Publicar (Environment)
