@@ -52,9 +52,32 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-11T11:16:29.468Z",
-  "actualizado": "2026-12-11T11:16:29.468Z",
+  "actualizado": "2026-12-11T11:20:36.004Z",
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-11T11:16:29.468Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-11T11:20:36.004Z",
+        "actualizado": "2026-12-11T11:20:36.004Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-11T17:00:00.000Z",
+        "huella": "bfbabb010b2335ab",
+        "agendaId": null,
+        "extracto": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurado"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
