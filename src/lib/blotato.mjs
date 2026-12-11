@@ -11,6 +11,12 @@
 //   - POST /media { url } → { url } alojada en Blotato (90009 = no pudo bajarla).
 //   - GET /users/me/accounts?platform=instagram → { items: [{ id, platform, username }] }.
 //   - Instagram por Blotato rechaza más de 5 hashtags (422, código 30004).
+//   - Agenda: el mismo POST /posts con scheduledTime (ISO UTC) en la RAÍZ del cuerpo, hermano de `post` (dentro de `post`
+//     se ignora y publica YA) → 201 { postSubmissionId, scheduledTime }. GET /schedules?limit=&cursor= lista las agendas
+//     futuras ({ items: [{ id, scheduledAt, account: { id } }], cursor }, en orden ascendente); DELETE /schedules/{id} →
+//     204 (404 si no existe o ya no es futura). Nada enlaza agenda y postSubmissionId: se enlazan por cuenta y mismo
+//     instante (una cuenta no tiene dos posts en la misma franja). GET /posts?since=&until=&status=&platform= lista lo
+//     publicado o fallido ({ items: [{ postTime, text, account: { id }, state: { type, postUrl?, errorMessage? } }] }).
 // Diferencia con la Graph API: aquí CREAR la publicación ES enviarla (no hay contenedor previo). Por eso el cliente se
 // anuncia con `envioEnUnPaso` y PUBLICAR persiste la fase «enviando» antes de llamar a enviarPublicacion, guarda el
 // postSubmissionId como contenedorId en cuanto llega (evidencia) y después espera la confirmación con esperarPublicacion.
@@ -25,6 +31,22 @@ export const CONSULTAS_ESTADO = 18;
 export const ESPERA_ESTADO_MS = 10000;
 // Tiempo máximo de cada llamada a Blotato (y del HEAD de la imagen): una respuesta que no llega no cuelga la corrida.
 export const TIEMPO_MAXIMO_MS = 30000;
+// Listados (GET /schedules, GET /posts): páginas de 50, como mucho 5 por búsqueda (límite de /schedules no publicado).
+export const LIMITE_PAGINA = 50;
+export const MAX_PAGINAS = 5;
+// Ventana en que se busca la publicación de un agendado, alrededor de su hora.
+export const BUSCAR_ANTES_MS = 60 * 60 * 1000;
+export const BUSCAR_DESPUES_MS = 6 * 60 * 60 * 1000;
+// Comienzo del texto que se compara (normalizado) para reconocer la publicación en GET /posts.
+const LARGO_COMPARADO = 60;
+const normalizar = (t) => String(t ?? "").normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim().slice(0, LARGO_COMPARADO);
+function mismoComienzo(a, b) {
+  const x = normalizar(a);
+  const y = normalizar(b);
+  if (!x || !y) return false;
+  const corto = Math.min(x.length, y.length);
+  return corto >= Math.min(20, x.length) && x.slice(0, corto) === y.slice(0, corto);
+}
 // Blotato no expone la cuota de publicación de Instagram: se devuelve un valor que no bloquea (la de Meta es 100/24 h).
 export const CUOTA_BLOTATO = Object.freeze({ usados: 0, limite: 100 });
 
@@ -143,15 +165,18 @@ export function crearClienteBlotato({
     return quitados.length ? `caption recortado a ${MAX_HASHTAGS_BLOTATO} hashtags por Blotato (se quitaron ${quitados.join(" ")})` : null;
   }
 
-  // Crea (y por tanto envía) la publicación. Devuelve el postSubmissionId: el id de seguimiento que PUBLICAR guarda como
-  // contenedorId. Si Blotato rechaza el medio, reintenta UNA vez con las imágenes alojadas en Blotato (POST /media).
-  async function enviarPublicacion({ imageUrls, caption }) {
+  // Crea la publicación (la envía ya, o la agenda con `scheduledTime`, ISO UTC, en la raíz del cuerpo). Si Blotato rechaza
+  // el medio, reintenta UNA vez con las imágenes alojadas en Blotato (POST /media). Devuelve la respuesta del 201.
+  async function crearPublicacion({ imageUrls, caption, scheduledTime = null }) {
     const urls = (imageUrls || []).map(String);
     if (!urls.length) throw new Error("Blotato: la publicación no tiene ninguna imagen");
     if (urls.length > MAX_IMAGENES_BLOTATO) throw new Error(`Blotato admite como máximo ${MAX_IMAGENES_BLOTATO} imágenes por carrusel (hay ${urls.length})`);
     const { texto, quitados } = recortarHashtags(caption);
     if (quitados.length) log.warn(`Blotato: Instagram admite como máximo ${MAX_HASHTAGS_BLOTATO} hashtags; se quitan del caption ${quitados.join(" ")}.`);
-    const cuerpo = (mediaUrls) => ({ post: { accountId: cuenta, content: { text: texto, mediaUrls, platform: "instagram" }, target: { targetType: "instagram" } } });
+    const cuerpo = (mediaUrls) => ({
+      post: { accountId: cuenta, content: { text: texto, mediaUrls, platform: "instagram" }, target: { targetType: "instagram" } },
+      ...(scheduledTime ? { scheduledTime } : {}),
+    });
     let r;
     try {
       r = await llamar("POST", "/posts", cuerpo(urls), { envio: true });
@@ -162,8 +187,93 @@ export function crearClienteBlotato({
       for (const u of urls) alojadas.push(await subirMedio(u));
       r = await llamar("POST", "/posts", cuerpo(alojadas), { envio: true });
     }
-    if (!r?.postSubmissionId) throw new ErrorIncierto("Blotato aceptó el envío pero no devolvió postSubmissionId: no se puede seguir la publicación");
-    return String(r.postSubmissionId);
+    if (!r?.postSubmissionId) throw new ErrorIncierto(`Blotato aceptó ${scheduledTime ? "el agendado" : "el envío"} pero no devolvió postSubmissionId: no se puede seguir la publicación`);
+    return r;
+  }
+
+  // Crea (y por tanto envía) la publicación. Devuelve el postSubmissionId: el id de seguimiento que PUBLICAR guarda como
+  // contenedorId.
+  async function enviarPublicacion({ imageUrls, caption }) {
+    return String((await crearPublicacion({ imageUrls, caption })).postSubmissionId);
+  }
+
+  // Agenda la publicación para `hora` (Blotato la publica a esa hora exacta). Una imagen (`imageUrl`), varias (`hijos` o
+  // `imageUrls`, carrusel en orden). Devuelve { postSubmissionId, hora } (hora en ISO UTC). Un corte de red o un 5xx tras
+  // el POST es ErrorIncierto: pudo quedar agendado, nunca se repite a ciegas.
+  async function agendarPublicacion({ imageUrl = null, hijos = null, imageUrls = null, texto, caption, hora }) {
+    const t = Date.parse(hora);
+    if (Number.isNaN(t)) throw new Error(`Blotato: hora de agenda inválida (${hora})`);
+    const urls = imageUrls || hijos || (imageUrl ? [imageUrl] : []);
+    const scheduledTime = new Date(t).toISOString();
+    const r = await crearPublicacion({ imageUrls: urls, caption: texto ?? caption, scheduledTime });
+    return { postSubmissionId: String(r.postSubmissionId), hora: scheduledTime };
+  }
+
+  // Id de la agenda de esta cuenta para `hora` (mismo instante), o null. GET /schedules solo lista las futuras, en orden
+  // ascendente: se deja de paginar al pasar la hora buscada; como mucho MAX_PAGINAS páginas.
+  async function buscarAgenda({ hora }) {
+    const t = Date.parse(hora);
+    if (Number.isNaN(t)) throw new Error(`Blotato: hora de agenda inválida (${hora})`);
+    let cursor = null;
+    for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+      const q = new URLSearchParams({ limit: String(LIMITE_PAGINA) });
+      if (cursor) q.set("cursor", cursor);
+      const r = await llamar("GET", `/schedules?${q}`);
+      const items = Array.isArray(r?.items) ? r.items : [];
+      for (const a of items) {
+        const cuando = Date.parse(a?.scheduledAt);
+        if (String(a?.account?.id ?? "") === cuenta && cuando === t) return String(a.id);
+      }
+      if (items.some((a) => Date.parse(a?.scheduledAt) > t)) return null;
+      cursor = r?.cursor ? String(r.cursor) : null;
+      if (!cursor || !items.length) return null;
+    }
+    return null;
+  }
+
+  // Cancela una agenda: "cancelada" (204) o "no-existe" (404: no existe o ya no es futura). Cualquier otro error lanza.
+  async function cancelarAgenda(id) {
+    const idAgenda = String(id ?? "").trim();
+    if (!idAgenda) throw new Error("Blotato: falta el id de la agenda que se quiere cancelar");
+    try {
+      await llamar("DELETE", `/schedules/${encodeURIComponent(idAgenda)}`);
+      return "cancelada";
+    } catch (err) {
+      if (err.status === 404) return "no-existe";
+      throw err;
+    }
+  }
+
+  // Publicación (o fallo) de esta cuenta en Instagram cerca de `hora` cuyo texto empieza igual que `texto`:
+  // { estado: "publicado", url } | { estado: "fallido", mensaje } | null. Si hay varias, la más cercana a la hora.
+  async function buscarPublicado({ hora, texto }) {
+    const t = Date.parse(hora);
+    if (Number.isNaN(t)) throw new Error(`Blotato: hora inválida (${hora})`);
+    const candidatos = [];
+    let cursor = null;
+    for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+      const q = new URLSearchParams({ since: new Date(t - BUSCAR_ANTES_MS).toISOString(), until: new Date(t + BUSCAR_DESPUES_MS).toISOString() });
+      q.append("status", "published");
+      q.append("status", "failed");
+      q.set("platform", "instagram");
+      q.set("limit", String(LIMITE_PAGINA));
+      if (cursor) q.set("cursor", cursor);
+      const r = await llamar("GET", `/posts?${q}`);
+      const items = Array.isArray(r?.items) ? r.items : [];
+      for (const p of items) {
+        if (String(p?.account?.id ?? "") !== cuenta || !mismoComienzo(texto, p?.text)) continue;
+        const tipo = p?.state?.type;
+        if (tipo !== "published" && tipo !== "failed") continue;
+        const cuando = Date.parse(p.postTime);
+        candidatos.push({ p, distancia: Number.isNaN(cuando) ? Infinity : Math.abs(cuando - t) });
+      }
+      cursor = r?.cursor ? String(r.cursor) : null;
+      if (!cursor || !items.length) break;
+    }
+    if (!candidatos.length) return null;
+    const { p } = candidatos.sort((a, b) => a.distancia - b.distancia)[0];
+    if (p.state.type === "published") return { estado: "publicado", url: p.state.postUrl ? String(p.state.postUrl) : "" };
+    return { estado: "fallido", mensaje: ocultar(p.state.errorMessage || "sin detalle") };
   }
 
   async function estadoPublicacion(id) {
@@ -208,5 +318,8 @@ export function crearClienteBlotato({
     return esperarPublicacion(await enviarPublicacion({ imageUrls: [imageUrl], caption }));
   }
 
-  return { envioEnUnPaso: true, via: "blotato", perfil, cuota, imagenPublica, notaCaption, enviarPublicacion, esperarPublicacion, estadoContenedor, publicarImagen };
+  return {
+    envioEnUnPaso: true, via: "blotato", perfil, cuota, imagenPublica, notaCaption, enviarPublicacion, esperarPublicacion, estadoContenedor, publicarImagen,
+    agendarPublicacion, buscarAgenda, cancelarAgenda, buscarPublicado,
+  };
 }
