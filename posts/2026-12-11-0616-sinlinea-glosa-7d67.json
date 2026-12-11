@@ -52,20 +52,5 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-11T11:16:29.468Z",
-  "actualizado": "2026-12-11T12:10:42.947Z",
-  "agendasRetiradas": [
-    {
-      "n": 1,
-      "fase": "agendado",
-      "inicio": "2026-12-11T11:20:36.004Z",
-      "actualizado": "2026-12-11T11:20:36.004Z",
-      "contenedorId": "a49bf365-3d3a-49cb-92e9-93e41bc635dd",
-      "via": "blotato",
-      "hora": "2026-12-11T17:00:00.000Z",
-      "huella": "bfbabb010b2335ab",
-      "agendaId": "8400071",
-      "extracto": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurado",
-      "retirada": "2026-12-11T12:10:42.947Z"
-    }
-  ]
+  "actualizado": "2026-12-11T12:13:33.430Z"
 }
