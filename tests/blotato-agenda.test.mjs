@@ -77,7 +77,8 @@ test("(agenda) buscarAgenda: pagina GET /schedules (≤ 5 páginas) y enlaza por
     { id: 8307570, scheduledAt: "2026-12-11T14:30:00.000Z", account: { id: "76431" } },
     { id: 8307571, scheduledAt: HORA, account: { id: "999" } },
   ], cursor: "c2" };
-  const pagina2 = { items: [{ id: 8307575, scheduledAt: "2026-12-11T17:00:00Z", account: { id: 76431 } }], cursor: "c3" };
+  // (I1) Tras encontrarla se sigue hasta pasar la hora o acabar la lista: otra agenda en el mismo instante la haría ambigua.
+  const pagina2 = { items: [{ id: 8307575, scheduledAt: "2026-12-11T17:00:00Z", account: { id: 76431 } }, { id: 8307580, scheduledAt: "2026-12-11T18:00:00Z", account: { id: 76431 } }], cursor: "c3" };
   const f = blotatoFalso({ "GET /v2/schedules": (u) => (u.searchParams.get("cursor") === "c2" ? pagina2 : pagina1) });
   assert.equal(await cliente(f).buscarAgenda({ hora: "2026-12-11T12:00:00-05:00" }), "8307575");
   assert.equal(f.llamadas[0].query.get("limit"), "50");
@@ -127,4 +128,28 @@ test("(agenda) buscarPublicado: GET /posts en [hora − 1 h, hora + 6 h] de Inst
   assert.equal(await cliente(nada).buscarPublicado({ hora: HORA, texto }), null);
   const agendado = blotatoFalso({ "GET /v2/posts": { items: [{ ...items[2], state: { type: "scheduled" } }] } });
   assert.equal(await cliente(agendado).buscarPublicado({ hora: HORA, texto }), null, "lo agendado no es evidencia");
+});
+
+// I1 (revisión): el enlace agenda ↔ pieza no puede ser solo el instante (dos piezas a la misma hora). Se compara además el
+// comienzo del texto del borrador (draft) con el extracto guardado; si hay más de una coincidencia, «ambigua»: no se borra.
+test("(agenda) buscarAgenda con extracto: entre varias agendas del mismo instante elige la del mismo comienzo de texto; más de una → ambigua; sin texto legible, solo si es la única", async () => {
+  const { esAgendaAmbigua } = await import("../src/lib/blotato.mjs");
+  const ag = (id, text, cuenta = "76431") => ({ id, scheduledAt: HORA, account: { id: cuenta }, draft: { accountId: cuenta, content: { text, mediaUrls: [], platform: "instagram" } } });
+  const extracto = "Sube el pasaje del Metro\n\nFuente: La Prensa";
+  const con = (items) => cliente(blotatoFalso({ "GET /v2/schedules": { items } }));
+  assert.equal(await con([ag(1, "Otra noticia distinta de las 12"), ag(2, "Sube  el pasaje del metro\nFuente: La Prensa #SinLínea")]).buscarAgenda({ hora: HORA, extracto }), "2");
+  assert.equal(await con([ag(1, "Otra noticia distinta de las 12")]).buscarAgenda({ hora: HORA, extracto }), null, "ninguna con ese texto");
+  const doble = await con([ag(1, extracto), ag(2, extracto)]).buscarAgenda({ hora: HORA, extracto });
+  assert.equal(esAgendaAmbigua(doble), true);
+  assert.deepEqual(doble.ids, ["1", "2"]);
+  // Sin texto legible en el borrador: vale si es la única de la cuenta en ese instante; si hay más, ambigua.
+  const sinTexto = (id) => ({ id, scheduledAt: HORA, account: { id: "76431" }, draft: {} });
+  assert.equal(await con([sinTexto(7)]).buscarAgenda({ hora: HORA, extracto }), "7");
+  assert.equal(esAgendaAmbigua(await con([sinTexto(7), sinTexto(8)]).buscarAgenda({ hora: HORA, extracto })), true);
+  assert.equal(esAgendaAmbigua(await con([sinTexto(7), ag(8, "Otra noticia distinta de las 12")]).buscarAgenda({ hora: HORA, extracto })), true);
+  // Sin extracto (intentos viejos): la única del instante, o ambigua si hay varias.
+  assert.equal(await con([ag(1, "x")]).buscarAgenda({ hora: HORA }), "1");
+  assert.equal(esAgendaAmbigua(await con([ag(1, "x"), ag(2, "y")]).buscarAgenda({ hora: HORA })), true);
+  assert.equal(esAgendaAmbigua("8307575"), false);
+  assert.equal(esAgendaAmbigua(null), false);
 });

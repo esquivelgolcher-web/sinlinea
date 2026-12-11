@@ -47,6 +47,14 @@ function mismoComienzo(a, b) {
   const corto = Math.min(x.length, y.length);
   return corto >= Math.min(20, x.length) && x.slice(0, corto) === y.slice(0, corto);
 }
+// Texto del borrador de una agenda de GET /schedules (mismo cuerpo que POST /posts: draft.content.text), o null.
+function textoDeBorrador(a) {
+  const d = a?.draft;
+  const texto = d?.content?.text ?? d?.post?.content?.text ?? d?.text ?? null;
+  return typeof texto === "string" && texto.trim() ? texto : null;
+}
+// Resultado de buscarAgenda cuando varias agendas encajan (no se sabe cuál es la de la pieza).
+export const esAgendaAmbigua = (r) => Boolean(r && typeof r === "object" && r.ambigua === true);
 // Blotato no expone la cuota de publicación de Instagram: se devuelve un valor que no bloquea (la de Meta es 100/24 h).
 export const CUOTA_BLOTATO = Object.freeze({ usados: 0, limite: 100 });
 
@@ -209,11 +217,14 @@ export function crearClienteBlotato({
     return { postSubmissionId: String(r.postSubmissionId), hora: scheduledTime };
   }
 
-  // Id de la agenda de esta cuenta para `hora` (mismo instante), o null. GET /schedules solo lista las futuras, en orden
-  // ascendente: se deja de paginar al pasar la hora buscada; como mucho MAX_PAGINAS páginas.
-  async function buscarAgenda({ hora }) {
+  // Id de la agenda de esta cuenta para `hora` (mismo instante) cuyo borrador empieza como `extracto` (normalizado), o
+  // null. Dos piezas pueden ir al mismo instante: si hay más de una candidata, { ambigua: true, ids } (no se borra
+  // ninguna). Un borrador sin texto legible solo vale si es la única agenda de la cuenta en ese instante. GET /schedules
+  // solo lista las futuras, en orden ascendente: se deja de paginar al pasar la hora buscada; como mucho MAX_PAGINAS.
+  async function buscarAgenda({ hora, extracto = null }) {
     const t = Date.parse(hora);
     if (Number.isNaN(t)) throw new Error(`Blotato: hora de agenda inválida (${hora})`);
+    const candidatas = [];
     let cursor = null;
     for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
       const q = new URLSearchParams({ limit: String(LIMITE_PAGINA) });
@@ -221,14 +232,22 @@ export function crearClienteBlotato({
       const r = await llamar("GET", `/schedules?${q}`);
       const items = Array.isArray(r?.items) ? r.items : [];
       for (const a of items) {
-        const cuando = Date.parse(a?.scheduledAt);
-        if (String(a?.account?.id ?? "") === cuenta && cuando === t) return String(a.id);
+        if (String(a?.account?.id ?? "") === cuenta && Date.parse(a?.scheduledAt) === t && !candidatas.some((c) => String(c.id) === String(a.id))) candidatas.push(a);
       }
-      if (items.some((a) => Date.parse(a?.scheduledAt) > t)) return null;
+      if (items.some((a) => Date.parse(a?.scheduledAt) > t)) break;
       cursor = r?.cursor ? String(r.cursor) : null;
-      if (!cursor || !items.length) return null;
+      if (!cursor || !items.length) break;
     }
-    return null;
+    const ids = (lista) => lista.map((a) => String(a.id));
+    if (!candidatas.length) return null;
+    if (!extracto) return candidatas.length === 1 ? String(candidatas[0].id) : { ambigua: true, ids: ids(candidatas) };
+    const conTexto = candidatas.filter((a) => textoDeBorrador(a) !== null);
+    const sinTexto = candidatas.filter((a) => textoDeBorrador(a) === null);
+    const coinciden = conTexto.filter((a) => mismoComienzo(extracto, textoDeBorrador(a)));
+    if (coinciden.length + sinTexto.length === 0) return null;
+    if (coinciden.length === 1 && !sinTexto.length) return String(coinciden[0].id);
+    if (!coinciden.length && sinTexto.length === 1 && !conTexto.length) return String(sinTexto[0].id);
+    return { ambigua: true, ids: ids([...coinciden, ...sinTexto]) };
   }
 
   // Cancela una agenda: "cancelada" (204) o "no-existe" (404: no existe o ya no es futura). Cualquier otro error lanza.
