@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { parse } from "yaml";
 import { cargarConfiguracion } from "../src/lib/config.mjs";
 import { nombresDeSecretos } from "../src/lib/secretos.mjs";
@@ -280,4 +283,49 @@ test("(agenda) Generar lanza el publicador tras desplegar si cambió posts/; Reg
   const paso = job.steps.find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
   assert.equal(paso.env.GH_TOKEN, "${{ github.token }}");
   assert.match(paso.run, /--repo "\$GITHUB_REPOSITORY"/);
+});
+
+// I2-bis (re-revisión): si hay una corrida de Regenerar esperando (pending: bloqueada por el grupo sinlinea, o queued), ella
+// lanzará el publicador al terminar: no se lanza otro. Si la consulta falla, se lanza igualmente (mejor uno de más).
+const pasoLanzar = (n) => Object.values(wf(n).jobs).flatMap((j) => j.steps || []).find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
+const hayBash = spawnSync("bash", ["-c", "exit 0"]).status === 0;
+
+test("(agenda) I2-bis: los pasos que lanzan el publicador consultan antes las corridas de Regenerar pending y queued", () => {
+  for (const n of ["generar", "regenerar"]) {
+    const run = pasoLanzar(n).run;
+    for (const estado of ["pending", "queued"]) {
+      assert.match(run, new RegExp(`gh run list --repo "\\$GITHUB_REPOSITORY" --workflow regenerar\\.yml --status ${estado} --json databaseId -q length`), `${n}: ${estado}`);
+    }
+    assert.match(run, /Regenerar pendiente: él lanzará el publicador/, n);
+    assert.ok(run.indexOf("gh run list") < run.indexOf("gh workflow run publicar.yml"), `${n}: consulta antes de lanzar`);
+  }
+});
+
+test("(agenda) I2-bis: con un Regenerar pending o queued no se lanza; sin ninguno, o si la consulta falla, se lanza", { skip: !hayBash && "sin bash" }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gh-falso-"));
+  fs.writeFileSync(path.join(dir, "gh"), [
+    "#!/usr/bin/env bash",
+    'echo "$*" >> "$GH_REGISTRO"',
+    'if [ "$1" = run ] && [ "$2" = list ]; then',
+    '  [ "$GH_FALLA" = 1 ] && { echo "HTTP 502" >&2; exit 1; }',
+    '  case "$*" in *"--status pending"*) echo "$GH_PENDING";; *"--status queued"*) echo "$GH_QUEUED";; esac',
+    "fi",
+    "",
+  ].join("\n"), { mode: 0o755 });
+  for (const n of ["generar", "regenerar"]) {
+    const run = pasoLanzar(n).run;
+    for (const [caso, vars, lanza] of [
+      ["pending", { GH_PENDING: "1", GH_QUEUED: "0" }, false],
+      ["queued", { GH_PENDING: "0", GH_QUEUED: "2" }, false],
+      ["ninguno", { GH_PENDING: "0", GH_QUEUED: "0" }, true],
+      ["consulta fallida", { GH_FALLA: "1" }, true],
+    ]) {
+      const registro = path.join(dir, `${n}-${caso}.txt`);
+      const r = spawnSync("bash", ["-e", "-c", run], { encoding: "utf8", env: { ...process.env, PATH: dir + path.delimiter + process.env.PATH, GITHUB_REPOSITORY: "u/sinlinea", GH_REGISTRO: registro, ...vars } });
+      assert.equal(r.status, 0, `${n} ${caso}: ${r.stderr}`);
+      const llamadas = fs.readFileSync(registro, "utf8");
+      assert.equal(/workflow run publicar\.yml/.test(llamadas), lanza, `${n} ${caso}: ${llamadas}`);
+      if (!lanza) assert.match(r.stdout, /Regenerar pendiente: él lanzará el publicador/);
+    }
+  }
 });
