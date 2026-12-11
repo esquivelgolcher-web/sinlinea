@@ -206,7 +206,7 @@ export function crearClienteBlotato({
   }
 
   // Agenda la publicación para `hora` (Blotato la publica a esa hora exacta). Una imagen (`imageUrl`), varias (`hijos` o
-  // `imageUrls`, carrusel en orden). Devuelve { postSubmissionId, hora } (hora en ISO UTC). Un corte de red o un 5xx tras
+  // `imageUrls`, carrusel en orden). Devuelve { postSubmissionId, hora } (hora en ISO UTC, la que devuelve Blotato). Un corte de red o un 5xx tras
   // el POST es ErrorIncierto: pudo quedar agendado, nunca se repite a ciegas.
   async function agendarPublicacion({ imageUrl = null, hijos = null, imageUrls = null, texto, caption, hora }) {
     const t = Date.parse(hora);
@@ -214,7 +214,9 @@ export function crearClienteBlotato({
     const urls = imageUrls || hijos || (imageUrl ? [imageUrl] : []);
     const scheduledTime = new Date(t).toISOString();
     const r = await crearPublicacion({ imageUrls: urls, caption: texto ?? caption, scheduledTime });
-    return { postSubmissionId: String(r.postSubmissionId), hora: scheduledTime };
+    // La hora que cuenta es la que Blotato devuelve (scheduledTime del 201); sin ella, la pedida.
+    const devuelta = Date.parse(r.scheduledTime);
+    return { postSubmissionId: String(r.postSubmissionId), hora: Number.isNaN(devuelta) ? scheduledTime : new Date(devuelta).toISOString() };
   }
 
   // Id de la agenda de esta cuenta para `hora` (mismo instante) cuyo borrador empieza como `extracto` (normalizado), o

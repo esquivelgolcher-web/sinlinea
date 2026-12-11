@@ -710,7 +710,12 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     let estado;
     try {
       const a = await cliente.agendarPublicacion({ imageUrls: imagenesDe(post).map((i) => i.url), texto, hora });
+      // La hora real del agendado es la que devuelve Blotato (scheduledTime del 201); la pedida se guarda si difiere, para
+      // no tomarlo por un cambio de hora del operador.
+      const horaReal = Number.isNaN(Date.parse(a.hora)) ? hora : new Date(Date.parse(a.hora)).toISOString();
+      if (Math.abs(Date.parse(horaReal) - Date.parse(hora)) > 60 * 1000) log.warn(`${post.id}: Blotato agendó para ${horaLocal(horaReal, config)}, una hora distinta de la pedida (${horaLocal(hora, config)}); se vigila a la hora de Blotato.`);
       post = avanzarIntento(post, red, { fase: "agendado", contenedorId: a.postSubmissionId }, iso);
+      if (horaReal !== hora) post = conIntento(post, red, { hora: horaReal, horaPedida: hora });
       const nota = typeof cliente.notaCaption === "function" ? cliente.notaCaption(texto) : null;
       post = conCampoDestino(post, red, { nota: nota ? { mensaje: nota, fecha: iso } : null });
       const g2 = await guardar(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} agendado (${a.postSubmissionId})`);
@@ -718,15 +723,22 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       // Id de la agenda (para cancelarla si el operador cambia la pieza); si no se encuentra ahora, se busca al cancelar.
       let agendaId = null;
       try {
-        const encontrada = await cliente.buscarAgenda({ hora, extracto: destinosDe(post)[red].intento.extracto });
-        if (esAgendaAmbigua(encontrada)) log.warn(`${post.id}: la cuenta tiene varias agendas en Blotato para ${horaLocal(hora, config)} con el mismo comienzo de texto (${encontrada.ids.join(", ")}); no se guarda el id de la agenda.`);
+        const encontrada = await cliente.buscarAgenda({ hora: destinosDe(post)[red].intento.hora, extracto: destinosDe(post)[red].intento.extracto });
+        if (esAgendaAmbigua(encontrada)) log.warn(`${post.id}: la cuenta tiene varias agendas en Blotato para ${horaLocal(destinosDe(post)[red].intento.hora, config)} con el mismo comienzo de texto (${encontrada.ids.join(", ")}); no se guarda el id de la agenda.`);
         else agendaId = encontrada;
       } catch (err) { log.warn(`${post.id}: no se pudo leer la agenda de Blotato (${ocultarSecretos(err.message)}); se busca cuando haga falta.`); }
       post = conIntento(post, red, { agendaId });
       estado = "agendado";
-      log.info(`Agendado ${post.id} en Blotato para ${horaLocal(hora, config)}`);
+      log.info(`Agendado ${post.id} en Blotato para ${horaLocal(destinosDe(post)[red].intento.hora, config)}`);
     } catch (err) {
       const mensaje = ocultarSecretos(err.message);
+      if (err?.status === 429 && !esIncierto(err)) {
+        // Límite de peticiones: Blotato no creó nada. Sin intento ni error (también en el remoto): se agenda en la próxima corrida.
+        post = original;
+        const g3 = await guardar(`intento (${cuenta}): ${post.id} → ${NOMBRES_RED[red]} sin agendar (Blotato 429)`);
+        log.warn(`${post.id}: Blotato pide esperar (429: ${mensaje}); no se agenda ahora y se reintenta en la próxima corrida.${g3.ok ? "" : ` No se pudo subir la vuelta atrás (${g3.motivo || "sin detalle"}): la próxima corrida lo verá «agendando» y lo dejará incierto (nunca dos veces).`}`);
+        return { post, estado: "en-espera" };
+      }
       if (esIncierto(err)) {
         post = marcarDestinoIncierto(post, red, { motivo: `${mensaje}: pudo quedar agendado en Blotato; no se repite (se busca en su agenda en la próxima corrida, o decide en el panel)` }, iso);
         estado = "incierto";
@@ -781,7 +793,7 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
   function motivoCambio(post, it) {
     if (apagado) return "la publicación en Instagram está en pausa o apagada";
     if (post.estado !== "programado") return `la pieza ya no está programada (${post.estado})`;
-    if (Date.parse(post.programado) !== horaDe(it)) return `cambió la hora (ahora ${horaLocal(post.programado, config)})`;
+    if (Date.parse(post.programado) !== Date.parse(it.horaPedida ?? it.hora)) return `cambió la hora (ahora ${horaLocal(post.programado, config)})`;
     if (huellaAgenda(post, textoInstagramDe(post)) !== it.huella) return "cambió el texto o la imagen";
     // La pieza cambió de modo que su imagen hay que volver a dibujarla (p. ej. el titular): Blotato publicaría la vieja.
     if (imagenDesactualizada(post)) return "su imagen está por volver a dibujarse";

@@ -86,7 +86,8 @@ const CUENTAS = { items: [{ id: "76431", platform: "instagram", username: "sinli
 const AGENDAS = (hora = HORA_UTC, id = 8307575) => ({ items: [{ id, scheduledAt: hora, account: { id: "76431" }, draft: {} }] });
 const rutasAgendar = (ps = "ps-1", extra = {}) => ({
   "GET /v2/users/me/accounts": CUENTAS,
-  "POST /v2/posts": { http: 201, json: { postSubmissionId: ps, scheduledTime: HORA_UTC } },
+  // Como Blotato: el 201 devuelve el scheduledTime pedido.
+  "POST /v2/posts": (op) => ({ http: 201, json: { postSubmissionId: ps, scheduledTime: JSON.parse(op.body).scheduledTime } }),
   "GET /v2/schedules": AGENDAS(),
   ...extra,
 });
@@ -615,4 +616,50 @@ test("(agenda) M1: incierto sin id: pasada la hora + 5 min se busca en la lista 
   assert.equal(nada.posts().length, 0);
   assert.ok(nada.llamadas.some((l) => l.clave === "GET /v2/posts"));
   assert.equal(leer(raiz3, s.id).destinos.instagram.estado, "incierto");
+});
+
+// M5 y M6 (revisión): la hora real es la que devuelve Blotato (aviso si difiere más de 60 s, sin re-agendar en bucle); un
+// 429 al agendar no deja intento ni error: se reintenta en la próxima corrida.
+test("(agenda) M5: el intento guarda la hora que devuelve Blotato; si difiere de la pedida más de 60 s, aviso; la corrida siguiente no lo cancela por «cambió la hora»", async () => {
+  const p = pieza("0d01");
+  const raiz = raizCon([p]);
+  const otra = "2026-12-11T17:03:00.000Z";
+  const avisos = [];
+  await correr(raiz, blotatoFalso(rutasAgendar("ps-1", { "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-1", scheduledTime: otra } }, "GET /v2/schedules": AGENDAS(otra) })), { log: { info: () => {}, warn: (m) => avisos.push(m) } });
+  const it = leer(raiz, p.id).destinos.instagram.intento;
+  assert.equal(it.hora, otra);
+  assert.equal(it.horaPedida, HORA_UTC);
+  assert.equal(it.agendaId, "8307575", "la agenda se busca a la hora real");
+  assert.ok(avisos.some((m) => m.includes(p.id) && /hora/.test(m) && /difiere|distinta/.test(m)), avisos.join("\n"));
+  const f2 = blotatoFalso(rutasAgendar("NO", { "DELETE /v2/schedules/8307575": { http: 204 } }));
+  await correr(raiz, f2);
+  assert.equal(f2.borrados().length, 0);
+  assert.equal(f2.posts().length, 0);
+  // Igual a la pedida (o a menos de 60 s): sin aviso ni horaPedida.
+  const q = pieza("0d02");
+  const raiz2 = raizCon([q]);
+  const avisos2 = [];
+  await correr(raiz2, blotatoFalso(rutasAgendar("ps-2")), { log: { info: () => {}, warn: (m) => avisos2.push(m) } });
+  assert.equal(leer(raiz2, q.id).destinos.instagram.intento.horaPedida, undefined);
+  assert.deepEqual(avisos2, []);
+});
+
+test("(agenda) M6: un 429 al agendar no deja intento ni error (ni en el remoto); la corrida siguiente lo agenda", async () => {
+  const p = pieza("0d03");
+  const raiz = raizCon([p]);
+  const pers = persistenciaSimulada(raiz);
+  const f = blotatoFalso(rutasAgendar("NO", { "POST /v2/posts": { http: 429, json: { message: "Too many requests" } } }));
+  const r = await correr(raiz, f, { persistencia: pers });
+  assert.equal(f.posts().length, 1);
+  assert.deepEqual(r.errores, []);
+  assert.deepEqual(r.inciertos, []);
+  const d = leer(raiz, p.id).destinos.instagram;
+  assert.equal(d.estado, "pendiente");
+  assert.equal(d.intento, null);
+  assert.equal(d.error, null);
+  assert.equal(pers.remoto.get(`posts/${p.id}.json`).destinos.instagram.intento, null, "el remoto tampoco queda «agendando»");
+  const f2 = blotatoFalso(rutasAgendar("ps-1"));
+  await correr(raiz, f2);
+  assert.equal(f2.posts().length, 1);
+  assert.equal(leer(raiz, p.id).destinos.instagram.intento.fase, "agendado");
 });

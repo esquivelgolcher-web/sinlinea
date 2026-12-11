@@ -153,3 +153,11 @@ test("(agenda) buscarAgenda con extracto: entre varias agendas del mismo instant
   assert.equal(esAgendaAmbigua("8307575"), false);
   assert.equal(esAgendaAmbigua(null), false);
 });
+
+// M5 (revisión): la hora del intento es la que Blotato devuelve en el 201 (scheduledTime), no la pedida.
+test("(agenda) M5: agendarPublicacion devuelve como hora el scheduledTime del 201 (ISO UTC); sin él, la pedida", async () => {
+  const f = blotatoFalso({ "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-a", scheduledTime: "2026-12-11T12:03:00-05:00" } } });
+  assert.deepEqual(await cliente(f).agendarPublicacion({ imageUrl: "https://u/1.jpg", texto: "x", hora: HORA }), { postSubmissionId: "ps-a", hora: "2026-12-11T17:03:00.000Z" });
+  const g = blotatoFalso({ "POST /v2/posts": { http: 201, json: { postSubmissionId: "ps-b", scheduledTime: "pronto" } } });
+  assert.deepEqual(await cliente(g).agendarPublicacion({ imageUrl: "https://u/1.jpg", texto: "x", hora: HORA }), { postSubmissionId: "ps-b", hora: HORA });
+});
