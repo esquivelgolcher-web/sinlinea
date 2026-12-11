@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-11-0556-sinlinea-la-estrella-67dc",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/procurador-pide-retomar-la-extincion-de-dominio-tras-cuatro-intentos-fallidos-en-la-asamblea-BJ27951167",
+    "titulo": "Procurador pide retomar la extinción de dominio tras cuatro intentos fallidos en la Asamblea",
+    "publicado": "2026-12-11T03:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Procurador pide retomar ley de extinción de dominio",
+  "bajada": "Gómez Rudy respalda la figura para quitar bienes al crimen organizado tras cuatro intentos fallidos.",
+  "caption": "Cuatro veces la Asamblea ha dejado morir un proyecto para quitarle sus bienes a quienes se enriquecen con el narcotráfico y la corrupción. El procurador insiste en que esta herramienta debilitaría a las organizaciones criminales que operan en el país. Mientras tanto, los bienes ilícitos siguen circulando libremente. ¿Cree que esta vez la Asamblea sí apruebe la ley?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ExtinciónDeDominio",
+    "#Asamblea",
+    "#CrimenOrganizado",
+    "#Corrupción"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-11-0556-sinlinea-la-estrella-67dc.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-11-0556-sinlinea-la-estrella-67dc.jpg",
+    "hash": "fe2b0ba58ec50b1b",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-11T10:56:45.838Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio de Justicia o la Asamblea Nacional de Panamá en un día nublado, con el edificio ubicado en el tercio superior derecho y la zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-11T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-11T10:56:31.080Z",
+  "actualizado": "2026-12-11T10:56:31.080Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-11-0556-sinlinea-la-estrella-67dc.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/1c0/1203d802/none/199516884/PCMS/img-20261210-092226_181-15238409_20261210164337.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-11T10:56:31.080Z"
+  }
+}

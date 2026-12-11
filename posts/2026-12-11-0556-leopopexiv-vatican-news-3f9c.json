@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-11-0556-leopopexiv-vatican-news-3f9c",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/vatican-poverty-homelessness-dinner-st-peters-square-charity.html",
+    "titulo": "Vatican serves dinner for those in need under Colonnade of St. Peter's",
+    "publicado": "2026-12-10T14:54:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Vatican hosts dinner for people in need at St. Peter's",
+  "bajada": "About 120 guests facing hardship were welcomed under the Colonnade in a Vatican charity initiative",
+  "caption": "Around 120 people facing economic hardship shared a meal under the Colonnade of St. Peter's Square, in an event organized by the Dicastery for the Service of Charity, St. Peter's Basilica and the Vatican Governorate. Source: Vatican News, Dec 10, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#Charity",
+    "#StPetersSquare",
+    "#CatholicChurch"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-11-0556-leopopexiv-vatican-news-3f9c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-11-0556-leopopexiv-vatican-news-3f9c.jpg",
+    "hash": "959507b25c23dee4",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-11T10:57:01.665Z"
+  },
+  "ilustracion": {
+    "descripcion": "The colonnade of St. Peter's Square at dusk, long tables set beneath the columns, warm lantern light, the basilica dome visible in the upper right third, left and center open and uncluttered",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-11-0556-leopopexiv-vatican-news-3f9c.jpg",
+    "hashDescripcion": "54636f630bcb9091",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-11T10:56:31.080Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-11T10:56:31.080Z",
+  "actualizado": "2026-12-11T10:56:31.080Z"
+}
