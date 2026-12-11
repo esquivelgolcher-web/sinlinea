@@ -25,7 +25,8 @@ import { ocultarSecretos, leerSecretos, leerSecretosDeRed, nombresDeSecretos, or
 import { todasFallaron, anotarFallos, resumirResultados } from "./lib/corrida.mjs";
 import {
   REDES, NOMBRES_RED, destinosDe, reservarDestino, avanzarIntento, marcarDestinoPublicado, marcarDestinoError, marcarDestinoIncierto,
-  decidirIncierto, marcarEspera, esAgenda, agendasPendientes, sincronizarLegado,
+  decidirIncierto, marcarEspera, esAgenda, agendasPendientes, agendasSinResolver, aplicarResultadoAgenda, sincronizarLegado,
+  MARGEN_AGENDA_MS as MARGEN_AGENDA, PLAZO_CONFIRMAR_AGENDA_MS,
 } from "./lib/destinos.mjs";
 import { descargarHuella } from "./lib/huella.mjs";
 import { proponerVersion, medirVersion } from "./lib/versiones.mjs";
@@ -175,9 +176,9 @@ async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora 
 // { via, contenedorId: postSubmissionId, hora, huella, agendaId, extracto }; el destino sigue pendiente y el post sigue
 // programado. Cada corrida lo vigila: si el operador lo cambió, lo cancela (DELETE 204) y lo agenda de nuevo; pasada la
 // hora confirma publicado / fallido / incierto. Nunca se crea otro envío del mismo post sin una cancelación confirmada.
-export const MARGEN_AGENDA_MS = 2 * 60 * 1000;
+export const MARGEN_AGENDA_MS = MARGEN_AGENDA;
 export const ESPERA_CONFIRMAR_AGENDA_MS = 5 * 60 * 1000;
-export const PLAZO_INCIERTO_AGENDA_MS = 2 * 60 * 60 * 1000;
+export const PLAZO_INCIERTO_AGENDA_MS = PLAZO_CONFIRMAR_AGENDA_MS;
 export const HORIZONTE_AGENDA_MS = 7 * 24 * 60 * 60 * 1000;
 const LARGO_EXTRACTO = 120;
 const METODOS_AGENDA = ["agendarPublicacion", "buscarAgenda", "cancelarAgenda", "buscarPublicado", "estadoContenedor"];
@@ -756,7 +757,8 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
   }
   function tareas(post) {
     const lista = [];
-    for (const it of agendasPendientes(post)) { const a = accion(it, true); if (a) lista.push(a); }
+    for (const it of agendasSinResolver(post)) { const a = accion(it, true); if (a) lista.push(a); }
+    if ((post.agendasRetiradas || []).some((a) => a?.resultado?.estado === "publicado" && !a.resultado.aplicado)) lista.push("aplicar");
     const d = destinosDe(post).instagram;
     if (d && esAgenda(d.intento)) {
       const it = d.intento;
@@ -804,40 +806,56 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
       return g;
     };
     try {
-      // 1. Agendas retiradas por el operador: se cancelan; pasada la hora, se comprueba si salieron.
+      // 1. Agendas retiradas por el operador: se cancelan; pasada la hora, se comprueba si salieron. Si salieron (o no se
+      // sabe), la verdad manda sobre lo que el operador hizo después: Instagram pasa a publicado con su enlace (o a incierto).
       const retiradas = Array.isArray(post.agendasRetiradas) ? post.agendasRetiradas.map((a) => ({ ...a })) : [];
       let cambio = false;
-      let motivoIncierto = null;
+      const resueltas = []; // { i, estado: "publicado" | "incierto", url, motivo }
       for (let i = 0; i < retiradas.length; i++) {
         const it = retiradas[i];
-        if (!it || it.resultado) continue;
+        if (!it) continue;
+        if (it.resultado) {
+          if (it.resultado.estado === "publicado" && !it.resultado.aplicado) resueltas.push({ i, estado: "publicado", url: it.resultado.url || "" });
+          continue;
+        }
         const a = accion(it, true);
         if (a === "cancelar") {
           const r = await cancelar(it);
           cambio = true;
           if (r.resultado === "cancelada") { retiradas[i] = null; log.info(`${post.id}: agenda de Blotato ${r.id} cancelada (el operador retiró la pieza de Instagram).`); }
-          else { retiradas[i] = { ...it, sinAgenda: true }; log.warn(`${post.id}: no se pudo cancelar la agenda retirada en Blotato (no la encuentra); se comprueba pasada su hora (${horaLocal(it.hora, config)}).`); }
+          else if (r.resultado === "ambigua") {
+            retiradas[i] = { ...it, sinAgenda: true };
+            resueltas.push({ i, estado: "incierto", motivo: `hay varias agendas de la cuenta en Blotato para ${horaLocal(it.hora, config)} con el mismo comienzo de texto y no se sabe cuál es la retirada; no se cancela ninguna. Revisa la agenda de Blotato y decide` });
+          } else { retiradas[i] = { ...it, sinAgenda: true }; log.warn(`${post.id}: no se pudo cancelar la agenda retirada en Blotato (no la encuentra); se comprueba pasada su hora (${horaLocal(it.hora, config)}).`); }
         } else if (a === "comprobar") {
           const b = await evidencia(it, "");
           if (b?.estado === "fallido") { retiradas[i] = null; cambio = true; log.info(`${post.id}: la agenda retirada no se publicó (Blotato: ${b.mensaje}).`); }
-          else if (b?.estado === "publicado" || t >= horaDe(it) + PLAZO_INCIERTO_AGENDA_MS) {
-            const publicado = b?.estado === "publicado";
-            motivoIncierto = publicado
-              ? `Blotato publicó la versión agendada que se había retirado (${b.url || it.contenedorId || "sin enlace"}); compruébalo en Instagram y decide`
-              : `no se pudo cancelar ni confirmar la versión agendada que se había retirado (${it.contenedorId || "sin id"}); comprueba Instagram y decide`;
-            retiradas[i] = { ...it, resultado: { estado: publicado ? "publicado" : "incierto", url: publicado ? (b.url || null) : null, fecha: iso } };
-            cambio = true;
-            log.warn(`${post.id}: ${motivoIncierto}.`);
+          else if (b?.estado === "publicado") resueltas.push({ i, estado: "publicado", url: b.url || "" });
+          else if (t >= horaDe(it) + PLAZO_INCIERTO_AGENDA_MS) {
+            resueltas.push({ i, estado: "incierto", motivo: `no se pudo cancelar ni confirmar la versión agendada que se había retirado (${it.contenedorId || "sin id"}, ${horaLocal(it.hora, config)}); comprueba Instagram y decide` });
           }
         }
       }
-      if (cambio) {
+      if (cambio || resueltas.length) {
+        for (const r of resueltas) {
+          const it = retiradas[r.i];
+          retiradas[r.i] = { ...it, resultado: { estado: r.estado, url: r.estado === "publicado" ? (r.url || null) : null, fecha: it.resultado?.fecha || iso, ...(r.motivo ? { motivo: r.motivo } : {}), ...(r.estado === "publicado" ? { aplicado: true } : {}) } };
+        }
         const quedan = retiradas.filter(Boolean);
         const { agendasRetiradas: _viejas, ...sin } = post;
         post = quedan.length ? { ...sin, agendasRetiradas: quedan, actualizado: iso } : { ...sin, actualizado: iso };
-        // Si la pieza volvió a la cola con Instagram pendiente, no se envía sola: decide el operador.
-        const d = destinosDe(post).instagram;
-        if (motivoIncierto && d?.estado === "pendiente" && !esAgenda(d.intento)) { post = marcarDestinoIncierto(post, "instagram", { motivo: motivoIncierto }, iso); anotar("inciertos", post.id); }
+        for (const r of resueltas) {
+          const it = retiradas[r.i];
+          const antes = destinosDe(post).instagram?.estado ?? "sin destino";
+          post = aplicarResultadoAgenda(post, it, r, iso);
+          if (r.estado === "publicado") {
+            log.warn(`${post.id}: Blotato publicó la versión agendada que se había retirado (${r.url || it.contenedorId || "sin enlace"}); Instagram pasa de ${antes} a publicado con ese enlace (no se vuelve a enviar).`);
+            if (post.estado === "publicado") anotar("publicados", post.id);
+          } else {
+            log.warn(`${post.id}: ${r.motivo}; Instagram queda incierto (no se envía ni se agenda hasta que decidas en el panel).`);
+            anotar("inciertos", post.id);
+          }
+        }
         await guardar(`agenda (${cuenta}): ${post.id} → agendas retiradas de Blotato revisadas`);
       }
 

@@ -433,3 +433,88 @@ test("(agenda) si no se puede subir la fase «agendando», no se agenda nada, la
   assert.equal(f2.posts().length, 1);
   assert.equal(leer(raiz, p.id).destinos.instagram.intento.contenedorId, "ps-21");
 });
+
+// C1 (revisión, escenario del revisor): quitar de la cola un agendado cuando Blotato ya lo publicó, confirmarlo y volver a
+// aprobarlo producía un segundo POST. Ahora: no se puede retirar a ≤ 2 min de su hora; y si una agenda retirada a tiempo
+// sale igual (no se pudo cancelar), la verdad manda: Instagram publicado con su enlace. Cero segundos POST.
+const reaprobar = (post, hora, cuando) => aprobarDestinos(post, hora, { versiones: { instagram: TEXTO }, imagenSha: HUELLA }, cuando.toISOString());
+
+test("(agenda) C1 (revisor): quitar de la cola a ≤ 2 min de su hora o después lanza «pudo salir ya»; Blotato lo publica, se confirma y no hay segundo POST", async () => {
+  const { p, raiz } = await agendada("0f01");
+  for (const cuando of [mas(-2), mas(1), mas(10)]) {
+    assert.throws(() => quitarDeColaDestinos(leer(raiz, p.id), cuando.toISOString()), /pudo salir ya; espera a que se confirme/);
+  }
+  const f1 = blotatoFalso({ ...rutasAgendar("NO"), "GET /v2/posts/ps-1": { status: "published", publicUrl: "https://instagram.com/p/X" } });
+  await correr(raiz, f1, { cuando: mas(10) });
+  const tras = leer(raiz, p.id);
+  assert.equal(tras.estado, "publicado");
+  assert.equal(tras.destinos.instagram.publicacion.permalink, "https://instagram.com/p/X");
+  // El operador intenta volver a aprobarlo para las 14:30: la pieza ya está publicada.
+  assert.throws(() => reaprobar(leer(raiz, p.id), "2026-12-11T14:30:00-05:00", mas(20)), /ya está publicada/);
+  const f2 = blotatoFalso(rutasAgendar("ps-2"));
+  await correr(raiz, f2, { cuando: mas(25) });
+  assert.equal(f1.posts().length + f2.posts().length, 0, "cero segundos POST");
+});
+
+test("(agenda) C1: una agenda retirada a tiempo que Blotato publicó igual (no se pudo cancelar) manda sobre la re-aprobación: Instagram publicado con su enlace y cero segundos POST", async () => {
+  const { p, raiz } = await agendada("0f02");
+  reescribir(raiz, quitarDeColaDestinos(leer(raiz, p.id), mas(-30).toISOString()));
+  const caido = { "DELETE /v2/schedules/8307575": { http: 500, json: { message: "boom" } } };
+  await correr(raiz, blotatoFalso(rutasAgendar("NO", caido)), { cuando: mas(-29) });
+  reescribir(raiz, reaprobar(leer(raiz, p.id), "2026-12-11T14:30:00-05:00", mas(-20)));
+  const f1 = blotatoFalso(rutasAgendar("ps-2", caido));
+  await correr(raiz, f1, { cuando: mas(-15) });
+  assert.equal(f1.posts().length, 0, "con la retirada sin cancelar no se agenda otra");
+  // Pasada la hora: Blotato la publicó.
+  const f2 = blotatoFalso(rutasAgendar("ps-2", { "GET /v2/posts/ps-1": { status: "published", publicUrl: "https://instagram.com/p/X" } }));
+  const avisos = [];
+  const r2 = await correr(raiz, f2, { cuando: mas(10), log: { info: () => {}, warn: (m) => avisos.push(m) } });
+  assert.equal(f2.posts().length, 0);
+  const g = leer(raiz, p.id);
+  assert.equal(g.estado, "publicado", "solo iba a Instagram: la pieza queda publicada");
+  assert.equal(g.destinos.instagram.estado, "publicado");
+  assert.equal(g.destinos.instagram.publicacion.permalink, "https://instagram.com/p/X");
+  assert.equal(g.agendasRetiradas[0].resultado.estado, "publicado");
+  assert.equal(g.agendasRetiradas[0].resultado.aplicado, true);
+  assert.ok(r2.publicados.includes(p.id));
+  assert.ok(avisos.some((m) => m.includes(p.id) && /publicó la versión agendada que se había retirado/.test(m)), avisos.join("\n"));
+  const f3 = blotatoFalso(rutasAgendar("ps-3"));
+  await correr(raiz, f3, { cuando: mas(25) });
+  await correr(raiz, f3, { cuando: mas(150) });
+  assert.equal(f3.posts().length, 0, "cero segundos POST");
+});
+
+test("(agenda) C1: la pieza que quedó en borrador también pasa a publicada si su agenda retirada salió; una retirada sin evidencia 2 h después deja Instagram incierto y bloquea hasta que el operador decide", async () => {
+  const { p, raiz } = await agendada("0f03");
+  reescribir(raiz, quitarDeColaDestinos(leer(raiz, p.id), mas(-30).toISOString()));
+  await correr(raiz, blotatoFalso({ "GET /v2/schedules": { items: [] } }), { cuando: mas(-3) }); // agendaId guardado: DELETE da 404 → sinAgenda
+  const f = blotatoFalso({ "GET /v2/posts/ps-1": { status: "published", publicUrl: "https://instagram.com/p/B" } });
+  await correr(raiz, f, { cuando: mas(6) });
+  const g = leer(raiz, p.id);
+  assert.equal(g.estado, "publicado");
+  assert.equal(g.destinos.instagram.publicacion.permalink, "https://instagram.com/p/B");
+
+  // Sin evidencia: incierto; bloquea el agendado de la re-aprobación hasta que el operador decide.
+  const { p: q, raiz: raiz2 } = await agendada("0f04");
+  reescribir(raiz2, quitarDeColaDestinos(leer(raiz2, q.id), mas(-30).toISOString()));
+  reescribir(raiz2, reaprobar(leer(raiz2, q.id), "2026-12-11T16:00:00-05:00", mas(-20))); // 21:00 UTC = mas(240)
+  const nada = { "DELETE /v2/schedules/8307575": { http: 404, json: {} }, "GET /v2/posts/ps-1": { status: "in-progress" }, "GET /v2/posts": { items: [] } };
+  const f1 = blotatoFalso(rutasAgendar("ps-2", nada));
+  await correr(raiz2, f1, { cuando: mas(-10) });
+  await correr(raiz2, f1, { cuando: mas(60) });
+  assert.equal(f1.posts().length, 0);
+  assert.equal(leer(raiz2, q.id).destinos.instagram.estado, "pendiente", "aún en el plazo de confirmación");
+  await correr(raiz2, f1, { cuando: mas(121) });
+  const inc = leer(raiz2, q.id);
+  assert.equal(inc.destinos.instagram.estado, "incierto");
+  assert.equal(inc.destinos.instagram.intento.contenedorId, "ps-1");
+  assert.equal(inc.agendasRetiradas[0].resultado.estado, "incierto");
+  await correr(raiz2, f1, { cuando: mas(130) });
+  assert.equal(f1.posts().length, 0, "incierto: no se agenda ni se envía");
+  // El operador comprueba Instagram y decide «no salió»: se agenda la versión nueva.
+  reescribir(raiz2, decidirIncierto(leer(raiz2, q.id), "instagram", "pendiente", {}, mas(135).toISOString()));
+  const f2 = blotatoFalso(rutasAgendar("ps-2", { ...nada, "GET /v2/schedules": AGENDAS("2026-12-11T21:00:00.000Z", 9) }));
+  await correr(raiz2, f2, { cuando: mas(136) });
+  assert.equal(f2.posts().length, 1);
+  assert.equal(leer(raiz2, q.id).destinos.instagram.intento.contenedorId, "ps-2");
+});
