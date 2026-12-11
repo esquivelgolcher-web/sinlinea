@@ -109,6 +109,8 @@ export function validarPost(post) {
     );
   }
   if (post.destinos !== undefined && post.destinos !== null) validarDestinos(post.destinos);
+  // Agendas de Blotato retiradas por el operador que PUBLICAR debe cancelar (src/lib/destinos.mjs).
+  if (post.agendasRetiradas !== undefined) exigir(Array.isArray(post.agendasRetiradas) && post.agendasRetiradas.every((a) => a && typeof a === "object" && !Number.isNaN(Date.parse(a.hora))), "agendasRetiradas debe ser una lista de agendas con su hora");
   exigir(post.programado === null || !Number.isNaN(Date.parse(post.programado)), "programado debe ser null o una fecha ISO");
   for (const k of ["creado", "actualizado"]) exigir(!Number.isNaN(Date.parse(post[k])), `${k} debe ser una fecha ISO`);
   if (post.ilustracion !== undefined && post.ilustracion !== null) {
