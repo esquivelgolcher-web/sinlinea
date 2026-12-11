@@ -579,3 +579,40 @@ test("(agenda) I1: si la agenda a cancelar no se distingue (varias de la cuenta 
   assert.match(g.destinos.instagram.intento.incierto.motivo, /varias agendas/);
   assert.equal(f2.posts().length, 0);
 });
+
+// M1 (revisión): un agendado incierto sin id de seguimiento (corte de red tras el POST) también se busca en GET /posts
+// pasada su hora + 5 min.
+test("(agenda) M1: incierto sin id: pasada la hora + 5 min se busca en la lista de Blotato: publicado → publicado con su enlace; failed → error; nada → sigue incierto; antes no se busca", async () => {
+  const preparar = async (sufijo) => {
+    const p = pieza(sufijo);
+    const raiz = raizCon([p]);
+    await correr(raiz, blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "POST /v2/posts": () => { throw new TypeError("fetch failed"); } }));
+    assert.equal(leer(raiz, p.id).destinos.instagram.intento.contenedorId, null);
+    return { p, raiz };
+  };
+  const lista = (state) => ({ items: [{ id: "z", postTime: HORA_UTC, platform: "instagram", text: TEXTO, account: { id: "76431" }, state }] });
+  const { p, raiz } = await preparar("0c01");
+  const antes = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/schedules": { items: [] }, "GET /v2/posts": lista({ type: "published", postUrl: "https://www.instagram.com/p/M1/" }) });
+  await correr(raiz, antes, { cuando: mas(4) });
+  assert.equal(antes.llamadas.some((l) => l.clave === "GET /v2/posts"), false, "antes de hora + 5 min no se busca");
+  assert.equal(leer(raiz, p.id).destinos.instagram.estado, "incierto");
+  const f = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts": lista({ type: "published", postUrl: "https://www.instagram.com/p/M1/" }), "POST /v2/posts": { http: 201, json: { postSubmissionId: "NO" } } });
+  await correr(raiz, f, { cuando: mas(6) });
+  assert.equal(f.posts().length, 0);
+  const g = leer(raiz, p.id);
+  assert.equal(g.destinos.instagram.estado, "publicado");
+  assert.equal(g.destinos.instagram.publicacion.permalink, "https://www.instagram.com/p/M1/");
+
+  const { p: q, raiz: raiz2 } = await preparar("0c02");
+  await correr(raiz2, blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts": lista({ type: "failed", errorMessage: "media rechazada" }) }), { cuando: mas(6) });
+  const e = leer(raiz2, q.id).destinos.instagram;
+  assert.equal(e.estado, "error");
+  assert.match(e.error.mensaje, /media rechazada/);
+
+  const { p: s, raiz: raiz3 } = await preparar("0c03");
+  const nada = blotatoFalso({ "GET /v2/users/me/accounts": CUENTAS, "GET /v2/posts": { items: [] }, "POST /v2/posts": { http: 201, json: { postSubmissionId: "NO" } } });
+  await correr(raiz3, nada, { cuando: mas(6) });
+  assert.equal(nada.posts().length, 0);
+  assert.ok(nada.llamadas.some((l) => l.clave === "GET /v2/posts"));
+  assert.equal(leer(raiz3, s.id).destinos.instagram.estado, "incierto");
+});

@@ -143,7 +143,16 @@ export const PLAZO_EN_CURSO_BLOTATO_MS = 2 * 60 * 60 * 1000;
 async function reconciliarEnvioEnUnPaso({ cliente, destino, intento, cid, ahora }) {
   const incierto = destino.estado === "incierto";
   if (!cid) {
-    if (esAgenda(intento) && incierto) return { resultado: "incierto", motivo: "sin evidencia: se pidió a Blotato agendarlo y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y la agenda de Blotato y decide en el panel" };
+    if (esAgenda(intento) && incierto) {
+      // Sin id de seguimiento, pasada la hora + 5 min se busca en la lista de publicaciones de Blotato (cuenta, hora, texto).
+      const h = Date.parse(intento.hora);
+      if (!Number.isNaN(h) && ahora.getTime() >= h + ESPERA_CONFIRMAR_AGENDA_MS && typeof cliente.buscarPublicado === "function") {
+        const b = await cliente.buscarPublicado({ hora: intento.hora, texto: intento.extracto || "" });
+        if (b?.estado === "publicado") return { resultado: "publicado", publicacion: { id: "blotato", permalink: b.url || "" } };
+        if (b?.estado === "fallido") return { resultado: "error", mensaje: `Blotato no pudo publicar en Instagram: ${b.mensaje || "sin detalle"}` };
+      }
+      return { resultado: "incierto", motivo: "sin evidencia: se pidió a Blotato agendarlo y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y la agenda de Blotato y decide en el panel" };
+    }
     if (intento.fase === "enviando" && incierto) return { resultado: "incierto", motivo: "sin evidencia: se envió a Blotato y no hubo respuesta (no hay id de seguimiento); comprueba la cuenta de Instagram y decide en el panel" };
     return { resultado: "pendiente", reanudarCon: null };
   }
