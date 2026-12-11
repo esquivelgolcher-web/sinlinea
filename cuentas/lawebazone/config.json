@@ -82,5 +82,7 @@
   },
   "metricas": {
     "recoger": false
-  }
+  },
+  "archivada": true,
+  "archivadaEn": "2026-12-11T12:20:52.380Z"
 }
