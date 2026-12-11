@@ -227,33 +227,57 @@ test("(glosas) generar.yml acepta la noticia de la glosa a petición como entrad
 
 // Agenda en Blotato (docs/superpowers/specs/2026-12-11-blotato-agenda-design.md): el publicador corre cuando hay algo
 // nuevo, no solo por cron (GitHub corre los schedule de este repo pocas veces al día).
-test("(agenda) publicar.yml también corre al cambiar posts/ en main (lo dispara el panel; los commits del bot con GITHUB_TOKEN no disparan)", () => {
+test("(agenda) publicar.yml no corre por push (I2): un cambio del panel en posts/ lo lanza Regenerar al terminar, así un push encola una sola corrida en el grupo sinlinea", () => {
   const p = wf("publicar");
-  assert.deepEqual(p.on.push.branches, ["main"]);
-  assert.deepEqual(p.on.push.paths, ["posts/**"]);
+  assert.equal(p.on.push, undefined, "sin trigger push");
   assert.equal(p.on.schedule[0].cron, "*/30 * * * *", "el cron sigue");
-  assert.ok(p.on.workflow_dispatch !== undefined, "se puede lanzar a mano (y desde Generar)");
+  assert.ok(p.on.workflow_dispatch !== undefined, "se puede lanzar a mano (y desde Generar y Regenerar)");
   assert.equal(p.concurrency.group, "sinlinea");
+  assert.equal(p.permissions.actions, undefined, "Publicar no lanza nada");
+  // De los workflows del grupo sinlinea, solo Regenerar corre por un push que cambia posts/.
+  const r = wf("regenerar");
+  assert.ok(r.on.push.paths.includes("posts/**"));
+  assert.ok(wf("generar").on.push["paths-ignore"].includes("posts/**"));
 });
 
-test("(agenda) generar.yml y regenerar.yml lanzan el publicador tras desplegar si la corrida cambió posts/ (gh workflow run con github.token y actions: write)", () => {
-  for (const [n, job] of [["generar", "generar"], ["regenerar", "regenerar"]]) {
+test("(agenda) Generar lanza el publicador tras desplegar si cambió posts/; Regenerar, en un job final con needs + always() si el evento es push o cambió posts/; actions: write solo en esos jobs (M4)", () => {
+  for (const n of ["generar", "regenerar"]) {
     const w = wf(n);
-    assert.equal(w.permissions.actions, "write", `${n}: permiso para lanzar otro workflow`);
+    assert.equal(w.permissions.actions, undefined, `${n}: sin actions: write a nivel de workflow`);
     assert.equal(w.permissions.contents, "write", n);
     assert.equal(w.permissions.pages, "write", n);
     assert.equal(w.permissions["id-token"], "write", n);
-    assert.ok(w.jobs[job].outputs.posts, `${n}: el job dice si cambió posts/`);
-    const guardar = w.jobs[job].steps.find((s) => s.id === "guardar");
+    assert.ok(w.jobs[n].outputs.posts, `${n}: el job dice si cambió posts/`);
+    const guardar = w.jobs[n].steps.find((s) => s.id === "guardar");
     assert.match(guardar.run, /git diff --cached --quiet -- posts/, `${n}: mira solo posts/`);
     assert.match(guardar.run, /posts=true" >> "\$GITHUB_OUTPUT"/);
-    const d = w.jobs.desplegar;
-    assert.equal(d.permissions.actions, "write", `${n}: el job que lanza tiene el permiso`);
-    const pasos = d.steps.map((s) => s.uses || s.run || "");
-    const lanzar = d.steps.find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
-    assert.ok(lanzar, `${n}: lanza publicar.yml`);
-    assert.ok(pasos.findIndex((x) => /deploy-pages/.test(x)) < d.steps.indexOf(lanzar), `${n}: después de desplegar (imágenes públicas)`);
-    assert.equal(lanzar.env.GH_TOKEN, "${{ github.token }}");
-    assert.match(lanzar.if, new RegExp(`needs\\.${job}\\.outputs\\.posts == 'true'`));
+    // Solo los jobs que lanzan el publicador tienen actions: write.
+    const lanzadores = Object.entries(w.jobs).filter(([, j]) => (j.steps || []).some((s) => /gh workflow run publicar\.yml/.test(s.run || "")));
+    assert.equal(lanzadores.length, 1, `${n}: un solo job lanza el publicador`);
+    for (const [nombre, j] of Object.entries(w.jobs)) {
+      assert.equal(j.permissions?.actions === "write", lanzadores[0][0] === nombre, `${n}/${nombre}: actions: write solo donde se lanza`);
+    }
   }
+  // Generar: como antes, en desplegar, después de deploy-pages y solo si cambió posts/.
+  const d = wf("generar").jobs.desplegar;
+  const pasos = d.steps.map((s) => s.uses || s.run || "");
+  const lanzar = d.steps.find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
+  assert.ok(lanzar, "generar: lanza publicar.yml en desplegar");
+  assert.ok(pasos.findIndex((x) => /deploy-pages/.test(x)) < d.steps.indexOf(lanzar), "generar: después de desplegar (imágenes públicas)");
+  assert.equal(lanzar.env.GH_TOKEN, "${{ github.token }}");
+  assert.match(lanzar.if, /needs\.generar\.outputs\.posts == 'true'/);
+  // Regenerar: job aparte al final (tras regenerar y desplegar, aunque desplegar se salte o algo falle).
+  const r = wf("regenerar");
+  assert.equal((r.jobs.desplegar.steps || []).some((s) => /gh workflow run/.test(s.run || "")), false, "regenerar: desplegar ya no lanza");
+  const [nombre, job] = Object.entries(r.jobs).find(([, j]) => (j.steps || []).some((s) => /gh workflow run publicar\.yml/.test(s.run || "")));
+  assert.notEqual(nombre, "desplegar");
+  const needs = [].concat(job.needs);
+  assert.ok(needs.includes("regenerar") && needs.includes("desplegar"), `regenerar/${nombre}: needs regenerar y desplegar`);
+  assert.match(job.if, /always\(\)/);
+  assert.match(job.if, /github\.event_name == 'push'/);
+  assert.match(job.if, /needs\.regenerar\.outputs\.posts == 'true'/);
+  assert.deepEqual(job.permissions, { actions: "write" });
+  const paso = job.steps.find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
+  assert.equal(paso.env.GH_TOKEN, "${{ github.token }}");
+  assert.match(paso.run, /--repo "\$GITHUB_REPOSITORY"/);
 });

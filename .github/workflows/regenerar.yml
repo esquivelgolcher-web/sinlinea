@@ -15,7 +15,6 @@ permissions:
   contents: write
   pages: write
   id-token: write
-  actions: write
 
 concurrency:
   group: sinlinea
@@ -107,17 +106,23 @@ jobs:
     permissions:
       pages: write
       id-token: write
-      actions: write
     steps:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
-      # Blotato agenda cada pieza a su hora: en cuanto esta corrida crea o cambia posts (y sus imágenes ya están en Pages),
-      # se lanza el publicador para que los agende, sin esperar a su cron (GitHub corre los schedule pocas veces al día).
-      # Un workflow_dispatch con GITHUB_TOKEN sí dispara el otro workflow; no hay bucle (Publicar no lanza nada).
+  # Blotato agenda cada pieza a su hora: al terminar (con las imágenes ya en Pages, o aunque no hubo despliegue o algo
+  # falló), se lanza el publicador si esta corrida vino de un push (el panel cambió posts/: aprobar, quitar de la cola,
+  # cambiar la hora...) o si cambió posts. Publicar no corre por push: un cambio del panel encola una sola corrida en el
+  # grupo sinlinea. Un workflow_dispatch con GITHUB_TOKEN sí dispara el otro workflow; no hay bucle (Publicar no lanza nada).
+  lanzar-publicador:
+    needs: [regenerar, desplegar]
+    if: always() && (github.event_name == 'push' || needs.regenerar.outputs.posts == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
       - name: Lanzar el publicador
-        if: needs.regenerar.outputs.posts == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run publicar.yml --repo "$GITHUB_REPOSITORY"
