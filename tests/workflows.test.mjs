@@ -294,7 +294,7 @@ test("(agenda) I2-bis: los pasos que lanzan el publicador consultan antes las co
   for (const n of ["generar", "regenerar"]) {
     const run = pasoLanzar(n).run;
     for (const estado of ["pending", "queued"]) {
-      assert.match(run, new RegExp(`gh run list --repo "\\$GITHUB_REPOSITORY" --workflow regenerar\\.yml --status ${estado} --json databaseId -q length`), `${n}: ${estado}`);
+      assert.match(run, new RegExp(`gh run list --repo "\\$GITHUB_REPOSITORY" --workflow regenerar\\.yml --event push --status ${estado} --json databaseId -q length`), `${n}: ${estado}`);
     }
     assert.match(run, /Regenerar pendiente: él lanzará el publicador/, n);
     assert.ok(run.indexOf("gh run list") < run.indexOf("gh workflow run publicar.yml"), `${n}: consulta antes de lanzar`);

@@ -128,8 +128,8 @@ jobs:
         run: |
           # Una corrida de Regenerar esperando (pending: bloqueada por el grupo sinlinea; o queued) lanzará el publicador al
           # terminar: no se lanza otro. Si la consulta falla, se lanza igualmente (mejor un Publicar de más que ninguno).
-          if p=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow regenerar.yml --status pending --json databaseId -q length) \
-            && q=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow regenerar.yml --status queued --json databaseId -q length) \
+          if p=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow regenerar.yml --event push --status pending --json databaseId -q length) \
+            && q=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow regenerar.yml --event push --status queued --json databaseId -q length) \
             && [ "$((p + q))" -gt 0 ] 2>/dev/null; then
             echo "Regenerar pendiente: él lanzará el publicador."
           else
