@@ -925,10 +925,13 @@ function decidirDestino(post, red) {
   return new Promise((resolve) => {
     dialogo.onclose = () => {
       const r = dialogo.returnValue;
-      if (r === "publicado") { const enlace = $("di-enlace").value.trim(); if (!/^https?:\/\//.test(enlace)) { avisar("Pega el enlace de la publicación para marcarla como publicada.", 8000); return resolve(null); } return resolve(decidirIncierto(post, red, "publicado", { permalink: enlace }, ahoraIso())); }
-      if (r === "pendiente") return resolve(decidirIncierto(post, red, "pendiente", {}, ahoraIso()));
-      if (r === "omitido") return resolve(decidirIncierto(post, red, "omitido", { por: "operador" }, ahoraIso()));
-      resolve(null);
+      // decidirIncierto puede negarse (p. ej. un agendado que pudo salir ya): se avisa y no se guarda nada (null).
+      try {
+        if (r === "publicado") { const enlace = $("di-enlace").value.trim(); if (!/^https?:\/\//.test(enlace)) { avisar("Pega el enlace de la publicación para marcarla como publicada.", 8000); return resolve(null); } return resolve(decidirIncierto(post, red, "publicado", { permalink: enlace }, ahoraIso())); }
+        if (r === "pendiente") return resolve(decidirIncierto(post, red, "pendiente", {}, ahoraIso()));
+        if (r === "omitido") return resolve(decidirIncierto(post, red, "omitido", { por: "operador" }, ahoraIso()));
+        resolve(null);
+      } catch (err) { avisar(err.message, 8000); resolve(null); }
     };
     dialogo.showModal();
   });

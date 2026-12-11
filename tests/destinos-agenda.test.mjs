@@ -175,3 +175,26 @@ test("(agenda) M-b: retirar un agendado incierto más de 2 h después de su hora
   // Un pendiente agendado (no incierto) pasado el plazo sigue diciendo que se espere la confirmación.
   assert.throws(() => quitarDeColaDestinos(agendado(), a(300)), /pudo salir ya; espera a que se confirme/);
 });
+
+// M-a (re-revisión): en el panel, decidir un incierto que lanza (p. ej. «pudo salir ya») avisa y no deja la promesa colgada.
+test("(agenda) M-a: panel — decidirDestino avisa el error de decidirIncierto y resuelve null (nada que guardar)", async () => {
+  const fuente = fs.readFileSync("panel/app.js", "utf8").replace(/\r\n/g, "\n");
+  const inicio = fuente.indexOf("function decidirDestino(");
+  const fin = fuente.indexOf("\n}\n", inicio) + 3;
+  assert.ok(inicio > 0 && fin > inicio);
+  const elementos = { "dialogo-incierto": { returnValue: "", showModal() {} }, "di-texto": {}, "di-enlace": { value: "" } };
+  const avisos = [];
+  const crear = new Function("$", "destinosDe", "NOMBRES_RED", "decidirIncierto", "avisar", "ahoraIso", `${fuente.slice(inicio, fin)}; return decidirDestino;`);
+  const decidirDestino = crear((id) => elementos[id], () => ({ instagram: { intento: { incierto: { motivo: "x" } } } }), { instagram: "Instagram" },
+    () => { throw new Error("Instagram está agendado en Blotato para las 12:00: pudo salir ya; espera a que se confirme"); },
+    (m, ms) => avisos.push([m, ms]), () => iso);
+  for (const decision of ["pendiente", "omitido"]) {
+    avisos.length = 0;
+    const promesa = decidirDestino({}, "instagram");
+    const dialogo = elementos["dialogo-incierto"];
+    dialogo.returnValue = decision;
+    dialogo.onclose();
+    assert.equal(await promesa, null, decision);
+    assert.deepEqual(avisos, [["Instagram está agendado en Blotato para las 12:00: pudo salir ya; espera a que se confirme", 8000]]);
+  }
+});
