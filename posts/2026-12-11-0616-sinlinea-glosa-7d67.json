@@ -66,10 +66,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-11T11:20:36.004Z",
         "actualizado": "2026-12-11T11:20:36.004Z",
-        "contenedorId": null,
+        "contenedorId": "a49bf365-3d3a-49cb-92e9-93e41bc635dd",
         "via": "blotato",
         "hora": "2026-12-11T17:00:00.000Z",
         "huella": "bfbabb010b2335ab",
@@ -77,7 +77,11 @@
         "extracto": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurado"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #LaGarzaMaría)",
+        "fecha": "2026-12-11T11:20:36.004Z"
+      }
     }
   }
 }
