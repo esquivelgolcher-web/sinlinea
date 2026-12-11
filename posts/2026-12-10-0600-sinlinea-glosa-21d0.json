@@ -1,7 +1,7 @@
 {
   "id": "2026-12-10-0600-sinlinea-glosa-21d0",
   "cuenta": "sinlinea",
-  "estado": "borrador",
+  "estado": "descartado",
   "formato": "glosa",
   "glosa": {
     "versos": [
@@ -52,5 +52,5 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-10T11:00:04.159Z",
-  "actualizado": "2026-12-11T10:17:09.628Z"
+  "actualizado": "2026-12-11T12:10:42.947Z"
 }

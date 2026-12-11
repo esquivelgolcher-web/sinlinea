@@ -300,7 +300,7 @@ test("cuentas/sinlinea/config.json: los valores reales de Sin Línea", () => {
     assert.equal(c.automatico.publicar, true, "encendida el 10-dic (Instagram por Blotato)");
     assert.equal(c.generar.ventanaHoras, 12, "Blotato agenda cada pieza: se genera para las próximas 12 h");
     assert.equal(c.generar.maxPorCorrida, 6);
-    assert.equal(c.glosas.activo, true);
+    assert.equal(c.glosas.activo, false, "apagadas el 11-dic: Luis no quiere más a La Garza María");
     assert.equal(c.glosas.porDia, 2);
     assert.equal(c.glosas.diseno, "escrita");
     assert.equal(c.glosas.personaje.cargo, "comentarista del Palacio");

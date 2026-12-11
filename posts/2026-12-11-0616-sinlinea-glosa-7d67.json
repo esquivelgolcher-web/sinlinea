@@ -1,7 +1,7 @@
 {
   "id": "2026-12-11-0616-sinlinea-glosa-7d67",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "descartado",
   "formato": "glosa",
   "glosa": {
     "versos": [
@@ -48,40 +48,24 @@
     "renderizada": "2026-12-11T11:18:13.281Z"
   },
   "ilustracion": null,
-  "programado": "2026-12-11T12:00:00-05:00",
+  "programado": null,
   "publicacion": null,
   "error": null,
   "creado": "2026-12-11T11:16:29.468Z",
-  "actualizado": "2026-12-11T11:20:36.004Z",
-  "aprobacion": {
-    "modo": "automatico",
-    "fecha": "2026-12-11T11:16:29.468Z"
-  },
-  "destinos": {
-    "instagram": {
-      "texto": null,
-      "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-11T11:20:36.004Z",
-        "actualizado": "2026-12-11T11:20:36.004Z",
-        "contenedorId": "a49bf365-3d3a-49cb-92e9-93e41bc635dd",
-        "via": "blotato",
-        "hora": "2026-12-11T17:00:00.000Z",
-        "huella": "bfbabb010b2335ab",
-        "agendaId": "8400071",
-        "extracto": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurado"
-      },
-      "omitido": null,
-      "espera": null,
-      "nota": {
-        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #LaGarzaMaría)",
-        "fecha": "2026-12-11T11:20:36.004Z"
-      }
+  "actualizado": "2026-12-11T12:10:42.947Z",
+  "agendasRetiradas": [
+    {
+      "n": 1,
+      "fase": "agendado",
+      "inicio": "2026-12-11T11:20:36.004Z",
+      "actualizado": "2026-12-11T11:20:36.004Z",
+      "contenedorId": "a49bf365-3d3a-49cb-92e9-93e41bc635dd",
+      "via": "blotato",
+      "hora": "2026-12-11T17:00:00.000Z",
+      "huella": "bfbabb010b2335ab",
+      "agendaId": "8400071",
+      "extracto": "Cuatro veces fue negada\nla ley que quita el botín;\nque siga el crimen sin fin,\n¿quinta será la jugada?\n\nSobre: Procurado",
+      "retirada": "2026-12-11T12:10:42.947Z"
     }
-  }
+  ]
 }

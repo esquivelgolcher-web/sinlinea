@@ -69,7 +69,7 @@
     "claveSecreto": "BLOTATO_API_KEY"
   },
   "glosas": {
-    "activo": true,
+    "activo": false,
     "porDia": 2,
     "horasVentana": 48,
     "hashtags": [
