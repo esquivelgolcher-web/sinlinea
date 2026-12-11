@@ -9,7 +9,7 @@ import { cargarConfiguracion, cargarGlobal, cargarCuenta, configDeCuenta } from 
 import { leerPosts, escribirPost, CUENTA_LEGADO } from "./lib/posts.mjs";
 import { marcarError, imagenDesactualizada, vencerAutomatico, hashTexto } from "./lib/estados.mjs";
 import { crearClienteInstagram } from "./lib/instagram.mjs";
-import { crearClienteBlotato } from "./lib/blotato.mjs";
+import { crearClienteBlotato, esAgendaAmbigua } from "./lib/blotato.mjs";
 import { crearClienteFacebook } from "./lib/facebook.mjs";
 import { crearClienteThreads } from "./lib/threads.mjs";
 import { vencidoAutomatico } from "./lib/autoaprobar.mjs";
@@ -601,6 +601,14 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       const horaOk = releido && (agendar
         ? Date.parse(releido.programado) === Date.parse(post.programado) && Date.parse(releido.programado) > ahora.getTime() + MARGEN_AGENDA_MS && !dr?.intento && !agendasPendientes(releido).length
         : Date.parse(releido.programado) <= ahora.getTime());
+      // Nunca dos piezas de la cuenta agendadas en el mismo instante (la agenda se reconoce por instante y texto).
+      const ocupante = agendar && releido ? instanteOcupadoPor(leerDeCuenta({ callado: true }), post.id, Date.parse(releido.programado)) : null;
+      if (ocupante) {
+        estadoDestinos[red] = "en-espera";
+        log.info(`${post.id}: la cuenta ya tiene otra pieza (${ocupante}) agendada en Blotato, o retirada sin resolver, en el mismo instante (${horaLocal(releido.programado, config)}); no se agenda (se reintenta en la próxima corrida).`);
+        post = { ...releido, esperasImagen: post.esperasImagen ?? releido.esperasImagen };
+        continue;
+      }
       const sigueListo = releido && releido.estado === "programado" && horaOk
         && dr && dr.estado === "pendiente" && (dr.texto ?? null) === (dPend.texto ?? null)
         && (dr.aprobado?.imagenHash ?? null) === (dPend.aprobado?.imagenHash ?? null) && (dr.aprobado?.imagenSha ?? null) === (dPend.aprobado?.imagenSha ?? null)
@@ -700,8 +708,11 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
       if (!g2.ok) log.warn(`${post.id}: no se pudo subir el id de seguimiento ${a.postSubmissionId} del agendado (${g2.motivo || "sin detalle"}); se guarda al final de la pieza.`);
       // Id de la agenda (para cancelarla si el operador cambia la pieza); si no se encuentra ahora, se busca al cancelar.
       let agendaId = null;
-      try { agendaId = await cliente.buscarAgenda({ hora }); }
-      catch (err) { log.warn(`${post.id}: no se pudo leer la agenda de Blotato (${ocultarSecretos(err.message)}); se busca cuando haga falta.`); }
+      try {
+        const encontrada = await cliente.buscarAgenda({ hora, extracto: destinosDe(post)[red].intento.extracto });
+        if (esAgendaAmbigua(encontrada)) log.warn(`${post.id}: la cuenta tiene varias agendas en Blotato para ${horaLocal(hora, config)} con el mismo comienzo de texto (${encontrada.ids.join(", ")}); no se guarda el id de la agenda.`);
+        else agendaId = encontrada;
+      } catch (err) { log.warn(`${post.id}: no se pudo leer la agenda de Blotato (${ocultarSecretos(err.message)}); se busca cuando haga falta.`); }
       post = conIntento(post, red, { agendaId });
       estado = "agendado";
       log.info(`Agendado ${post.id} en Blotato para ${horaLocal(hora, config)}`);
@@ -720,6 +731,18 @@ export async function ejecutarPublicar({ config, raiz = process.cwd(), ahora = n
     await guardar(`publicar (${cuenta}): ${post.id} ${NOMBRES_RED[red]} ${estado}`);
     return { post, estado };
   }
+}
+
+// Id de otra pieza de la cuenta que ocupa el instante `t` en la agenda de Blotato (su Instagram agendado, o una agenda
+// retirada que aún bloquea), o null.
+function instanteOcupadoPor(posts, id, t) {
+  for (const q of posts) {
+    if (q.id === id) continue;
+    const d = destinosDe(q).instagram;
+    if (d && ["pendiente", "incierto"].includes(d.estado) && esAgenda(d.intento) && Date.parse(d.intento.hora) === t) return q.id;
+    if (agendasPendientes(q).some((a) => Date.parse(a.hora) === t)) return q.id;
+  }
+  return null;
 }
 
 // Hora de la pieza en la zona de la cuenta, para los avisos: «2026-12-11 12:00 (hora de Panamá)».
@@ -782,7 +805,8 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
 
   const anotar = (k, id) => { resumen[k] = [...(resumen[k] || []), id]; };
   async function cancelar(it) {
-    const id = it.agendaId || await cliente.buscarAgenda({ hora: it.hora });
+    const id = it.agendaId || await cliente.buscarAgenda({ hora: it.hora, extracto: it.extracto || null });
+    if (esAgendaAmbigua(id)) return { resultado: "ambigua", id: null, ids: id.ids };
     if (!id) return { resultado: "no-existe", id: null };
     return { resultado: await cliente.cancelarAgenda(id), id: String(id) };
   }
@@ -871,7 +895,8 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
       const h = horaDe(it);
       if (d.estado === "incierto" && it.fase === "agendando" && !it.contenedorId) {
         if (!(t < h - MARGEN_AGENDA_MS)) { anotar("inciertos", post.id); continue; }
-        const id = await cliente.buscarAgenda({ hora: it.hora });
+        const id = await cliente.buscarAgenda({ hora: it.hora, extracto: it.extracto || null });
+        if (esAgendaAmbigua(id)) { anotar("inciertos", post.id); log.warn(`${post.id}: el agendado sigue incierto (varias agendas de la cuenta en Blotato para ${horaLocal(it.hora, config)} con el mismo texto: ${id.ids.join(", ")}); no se repite.`); continue; }
         if (!id) { anotar("inciertos", post.id); log.warn(`${post.id}: el agendado sigue incierto (no aparece en la agenda de Blotato); no se repite.`); continue; }
         const { incierto: _incierto, ...limpio } = it;
         post = sincronizarLegado({ ...post, destinos: { ...destinosDe(post), instagram: { ...d, estado: "pendiente", intento: { ...limpio, fase: "agendado", agendaId: String(id), actualizado: iso } } }, actualizado: iso }, iso);
@@ -889,6 +914,12 @@ async function vigilarAgendas({ config, dir, cuenta, ahora, iso, persist, log, d
           await guardar(`agenda (${cuenta}): ${post.id} → agenda de Instagram cancelada en Blotato`);
           const vuelve = post.estado === "programado" && !apagado;
           log[apagado ? "warn" : "info"](`${post.id}: agenda de Blotato ${r.id} cancelada porque ${motivo}; ${vuelve ? "se agenda de nuevo" : "Instagram vuelve a pendiente"}.`);
+        } else if (r.resultado === "ambigua") {
+          const motivoAmbigua = `${motivo}, pero hay varias agendas de la cuenta en Blotato para ${horaLocal(it.hora, config)} con el mismo comienzo de texto (${r.ids.join(", ")}) y no se sabe cuál es la de esta pieza; no se cancela ninguna. Revisa la agenda de Blotato y decide en el panel`;
+          post = marcarDestinoIncierto(conIntento(post, "instagram", { sinAgenda: true }), "instagram", { motivo: motivoAmbigua }, iso);
+          await guardar(`agenda (${cuenta}): ${post.id} → Instagram incierto (agenda de Blotato ambigua)`);
+          anotar("inciertos", post.id);
+          log.warn(`${post.id}: ${motivoAmbigua}.`);
         } else {
           post = sincronizarLegado({ ...conIntento(post, "instagram", { sinAgenda: true, actualizado: iso }), actualizado: iso }, iso);
           await guardar(`agenda (${cuenta}): ${post.id} → Instagram: la agenda de Blotato no se pudo cancelar`);

@@ -518,3 +518,64 @@ test("(agenda) C1: la pieza que quedó en borrador también pasa a publicada si 
   assert.equal(f2.posts().length, 1);
   assert.equal(leer(raiz2, q.id).destinos.instagram.intento.contenedorId, "ps-2");
 });
+
+// I1 (revisión): la agenda se enlaza con su pieza por instante Y comienzo del texto; si no se distingue, no se borra nada.
+// Y nunca se agendan dos piezas de la cuenta en el mismo instante.
+const agendaCon = (id, text, hora = HORA_UTC) => ({ id, scheduledAt: hora, account: { id: "76431" }, draft: { accountId: "76431", content: { text, mediaUrls: [], platform: "instagram" } } });
+
+test("(agenda) I1: dos piezas a la misma hora: se agenda una; la otra queda sin intento (aviso) y se agenda cuando el instante queda libre", async () => {
+  const p1 = pieza("0e01");
+  const p2 = pieza("0e02");
+  const raiz = raizCon([p1, p2]);
+  const f = blotatoFalso(rutasAgendar("ps-1"));
+  const infos = [];
+  await correr(raiz, f, { log: { info: (m) => infos.push(m), warn: (m) => infos.push(m) } });
+  assert.equal(f.posts().length, 1);
+  const [primero, segundo] = leer(raiz, p1.id).destinos.instagram.intento ? [p1, p2] : [p2, p1];
+  assert.equal(leer(raiz, segundo.id).destinos.instagram.intento, null);
+  assert.ok(infos.some((m) => m.includes(segundo.id) && /mismo instante/.test(m)), infos.join("\n"));
+  // La corrida siguiente tampoco (el instante sigue ocupado), sin POST.
+  const f2 = blotatoFalso(rutasAgendar("NO"));
+  await correr(raiz, f2);
+  assert.equal(f2.posts().length, 0);
+  // Una agenda retirada sin resolver también ocupa el instante.
+  reescribir(raiz, quitarDeColaDestinos(leer(raiz, primero.id), iso));
+  const f3 = blotatoFalso(rutasAgendar("NO", { "DELETE /v2/schedules/8307575": { http: 500, json: { message: "boom" } } }));
+  await correr(raiz, f3);
+  assert.equal(f3.posts().length, 0);
+  // Cancelada la retirada, el instante queda libre: se agenda la otra en la misma corrida.
+  const f4 = blotatoFalso(rutasAgendar("ps-2", { "DELETE /v2/schedules/8307575": { http: 204 } }));
+  await correr(raiz, f4);
+  assert.equal(f4.posts().length, 1);
+  assert.equal(leer(raiz, segundo.id).destinos.instagram.intento.contenedorId, "ps-2");
+});
+
+test("(agenda) I1: si la agenda a cancelar no se distingue (varias de la cuenta en ese instante con el mismo texto), no se borra nada y Instagram queda incierto con el motivo", async () => {
+  const p = pieza("0e03");
+  const raiz = raizCon([p]);
+  // Al agendar, Blotato lista dos agendas iguales en ese instante: no se guarda agendaId.
+  const dobles = { items: [agendaCon(11, TEXTO), agendaCon(12, TEXTO)] };
+  await correr(raiz, blotatoFalso(rutasAgendar("ps-1", { "GET /v2/schedules": dobles })));
+  assert.equal(leer(raiz, p.id).destinos.instagram.intento.agendaId, null);
+  // El operador cambia el texto: hay que cancelar, pero no se sabe cuál.
+  reescribir(raiz, actualizarVersion(leer(raiz, p.id), "instagram", "Texto corregido\n\n#SinLínea", iso));
+  const f = blotatoFalso(rutasAgendar("NO", { "GET /v2/schedules": dobles, "DELETE /v2/schedules/11": { http: 204 }, "DELETE /v2/schedules/12": { http: 204 } }));
+  await correr(raiz, f);
+  assert.equal(f.borrados().length, 0, "no se borra ninguna");
+  assert.equal(f.posts().length, 0);
+  const d = leer(raiz, p.id).destinos.instagram;
+  assert.equal(d.estado, "incierto");
+  assert.match(d.intento.incierto.motivo, /varias agendas/);
+  // Una retirada sin agendaId en la misma situación: tampoco se borra; Instagram queda incierto.
+  const q = pieza("0e04");
+  const raiz2 = raizCon([q]);
+  await correr(raiz2, blotatoFalso(rutasAgendar("ps-9", { "GET /v2/schedules": dobles })));
+  reescribir(raiz2, quitarDeColaDestinos(leer(raiz2, q.id), iso));
+  const f2 = blotatoFalso(rutasAgendar("NO", { "GET /v2/schedules": dobles, "DELETE /v2/schedules/11": { http: 204 }, "DELETE /v2/schedules/12": { http: 204 } }));
+  await correr(raiz2, f2);
+  assert.equal(f2.borrados().length, 0);
+  const g = leer(raiz2, q.id);
+  assert.equal(g.destinos.instagram.estado, "incierto");
+  assert.match(g.destinos.instagram.intento.incierto.motivo, /varias agendas/);
+  assert.equal(f2.posts().length, 0);
+});
