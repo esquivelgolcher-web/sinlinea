@@ -224,3 +224,36 @@ test("(glosas) generar.yml acepta la noticia de la glosa a petición como entrad
   assert.match(texto, /node src\/generar\.mjs --cuenta "\$CUENTA" --glosa "\$GLOSA"/);
   assert.equal(/run:.*\$\{\{\s*inputs\./.test(texto), false, "la entrada va por env, no interpolada en run:");
 });
+
+// Agenda en Blotato (docs/superpowers/specs/2026-12-11-blotato-agenda-design.md): el publicador corre cuando hay algo
+// nuevo, no solo por cron (GitHub corre los schedule de este repo pocas veces al día).
+test("(agenda) publicar.yml también corre al cambiar posts/ en main (lo dispara el panel; los commits del bot con GITHUB_TOKEN no disparan)", () => {
+  const p = wf("publicar");
+  assert.deepEqual(p.on.push.branches, ["main"]);
+  assert.deepEqual(p.on.push.paths, ["posts/**"]);
+  assert.equal(p.on.schedule[0].cron, "*/30 * * * *", "el cron sigue");
+  assert.ok(p.on.workflow_dispatch !== undefined, "se puede lanzar a mano (y desde Generar)");
+  assert.equal(p.concurrency.group, "sinlinea");
+});
+
+test("(agenda) generar.yml y regenerar.yml lanzan el publicador tras desplegar si la corrida cambió posts/ (gh workflow run con github.token y actions: write)", () => {
+  for (const [n, job] of [["generar", "generar"], ["regenerar", "regenerar"]]) {
+    const w = wf(n);
+    assert.equal(w.permissions.actions, "write", `${n}: permiso para lanzar otro workflow`);
+    assert.equal(w.permissions.contents, "write", n);
+    assert.equal(w.permissions.pages, "write", n);
+    assert.equal(w.permissions["id-token"], "write", n);
+    assert.ok(w.jobs[job].outputs.posts, `${n}: el job dice si cambió posts/`);
+    const guardar = w.jobs[job].steps.find((s) => s.id === "guardar");
+    assert.match(guardar.run, /git diff --cached --quiet -- posts/, `${n}: mira solo posts/`);
+    assert.match(guardar.run, /posts=true" >> "\$GITHUB_OUTPUT"/);
+    const d = w.jobs.desplegar;
+    assert.equal(d.permissions.actions, "write", `${n}: el job que lanza tiene el permiso`);
+    const pasos = d.steps.map((s) => s.uses || s.run || "");
+    const lanzar = d.steps.find((s) => /gh workflow run publicar\.yml/.test(s.run || ""));
+    assert.ok(lanzar, `${n}: lanza publicar.yml`);
+    assert.ok(pasos.findIndex((x) => /deploy-pages/.test(x)) < d.steps.indexOf(lanzar), `${n}: después de desplegar (imágenes públicas)`);
+    assert.equal(lanzar.env.GH_TOKEN, "${{ github.token }}");
+    assert.match(lanzar.if, new RegExp(`needs\\.${job}\\.outputs\\.posts == 'true'`));
+  }
+});

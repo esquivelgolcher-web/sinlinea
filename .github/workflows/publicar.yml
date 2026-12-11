@@ -1,6 +1,8 @@
 name: Publicar en Instagram
 
-# Cada 30 minutos revisa los posts programados cuya hora ya llegó.
+# Cada 30 minutos revisa los posts programados cuya hora ya llegó, y además cuando el panel cambia posts/ en main y
+# cuando Generar o Regenerar crean o cambian posts (los lanzan con workflow_dispatch): con Instagram por Blotato agenda
+# cada pieza a su hora en cuanto la ve. Los commits del propio bot (GITHUB_TOKEN) no disparan push: no hay bucle.
 # Fase 2: un job por cuenta. Cada job recibe únicamente las credenciales de su cuenta, según el origen que
 # declara su configuración (instagram.origen):
 #   - "entorno": Environment cuenta-<id> con IG_ACCESS_TOKEN e IG_USER_ID (job publicar-entorno).
@@ -11,6 +13,9 @@ name: Publicar en Instagram
 on:
   schedule:
     - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+    paths: ["posts/**"]
   workflow_dispatch:
 
 permissions:

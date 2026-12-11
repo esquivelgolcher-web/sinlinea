@@ -15,6 +15,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: sinlinea
@@ -25,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       hubo: ${{ steps.guardar.outputs.hubo }}
+      posts: ${{ steps.guardar.outputs.posts }}
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
@@ -65,6 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posts public/img public/ilus
           git add -A fotos 2>/dev/null || true
+          if git diff --cached --quiet -- posts; then echo "posts=false" >> "$GITHUB_OUTPUT"; else echo "posts=true" >> "$GITHUB_OUTPUT"; fi
           if git diff --cached --quiet; then
             echo "Sin cambios."
             echo "hubo=false" >> "$GITHUB_OUTPUT"
@@ -104,7 +107,17 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: write
     steps:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Blotato agenda cada pieza a su hora: en cuanto esta corrida crea o cambia posts (y sus imágenes ya están en Pages),
+      # se lanza el publicador para que los agende, sin esperar a su cron (GitHub corre los schedule pocas veces al día).
+      # Un workflow_dispatch con GITHUB_TOKEN sí dispara el otro workflow; no hay bucle (Publicar no lanza nada).
+      - name: Lanzar el publicador
+        if: needs.regenerar.outputs.posts == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --repo "$GITHUB_REPOSITORY"
