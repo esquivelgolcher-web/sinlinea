@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-12-0056-sinlinea-la-estrella-9cc9",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/tres-operadores-europeos-van-por-los-puertos-de-corozal-y-telfers-que-paso-con-el-gasoducto-LK27967950",
+    "titulo": "Tres operadores europeos van por los puertos de Corozal y Telfers: ¿qué pasó con el gasoducto?",
+    "publicado": "2026-12-12T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Tres firmas europeas compiten por puertos de Corozal y Telfers",
+  "bajada": "La ACP descarta a empresas chinas y reabre el proceso del gasoducto del corredor energético.",
+  "caption": "La Autoridad del Canal definió quiénes pujarán por las nuevas terminales portuarias, un proyecto de $2,600 millones que busca ampliar la capacidad de trasbordo del país. Mientras tanto, se abre un nuevo proceso para el gasoducto. Estas decisiones afectan directamente el futuro logístico y económico de Panamá. ¿Cree que estas concesiones beneficiarán al país?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Canal",
+    "#Puertos",
+    "#Economía",
+    "#ACP"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-0056-sinlinea-la-estrella-9cc9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-0056-sinlinea-la-estrella-9cc9.jpg",
+    "hash": "548112d2a5e60964",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-12T05:56:33.394Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista general de la bahía de Panamá con grúas portuarias al fondo, en el tercio superior derecho, mientras la zona izquierda y central del mar queda despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-12T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:56:05.046Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-9cc9.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/XXIC/view-of-panama-canal-from-depositphotos-331374700-xl_181-15243978_20261211181952.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-12T05:56:05.046Z"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-12-0056-sinlinea-la-estrella-fea9",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/contraloria-rechaza-cierre-de-estacionamientos-de-la-cinta-costera-MK27962349",
+    "titulo": "Contraloría rechaza cierre de estacionamientos de la Cinta Costera",
+    "publicado": "2026-12-11T18:43:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Contraloría rechaza cierre de parqueos en la Cinta Costera",
+  "bajada": "La entidad califica de arbitraria la medida de la Alcaldía por el desfile navideño y evalúa acciones legales.",
+  "caption": "Más de 1,000 funcionarios de la Contraloría han tenido problemas para trabajar por el cierre de estacionamientos, justo antes del cierre del año fiscal. La Alcaldía no coordinó la medida con las instituciones afectadas. ¿Le ha tocado lidiar con este cierre?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CintaCostera",
+    "#Alcaldía",
+    "#Contraloría",
+    "#Navidad"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-0056-sinlinea-la-estrella-fea9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-0056-sinlinea-la-estrella-fea9.jpg",
+    "hash": "e842e1f8675fd0ba",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-12T05:56:34.879Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista de la Cinta Costera de la ciudad de Panamá con conos de cierre vial, un edificio institucional en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-12T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:56:05.046Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-fea9.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/0c0/1203d802/none/199516884/LHGU/contralor-alcalde-15245527-15245527_181-15245527_20261211153459.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-12T05:56:05.046Z"
+  }
+}

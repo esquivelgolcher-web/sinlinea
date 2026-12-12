@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-12-0056-leopopexiv-vatican-news-c589",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-telegram-prayers-closeness-victims-storms-paraguay.html",
+    "titulo": "Pope offers prayers for victims of storms in Paraguay",
+    "publicado": "2026-12-11T15:30:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope Leo XIV mourns storm victims in Paraguay",
+  "bajada": "He expresses solidarity with families and relief workers after deadly floods",
+  "caption": "Pope Leo XIV has offered prayers for those killed in severe storms and floods in Paraguay, expressing solidarity with affected families and with those working to assist them. Source: Vatican News, Dec 11, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Paraguay",
+    "#Vatican",
+    "#Prayer",
+    "#Solidarity"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-0056-leopopexiv-vatican-news-c589.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-0056-leopopexiv-vatican-news-c589.jpg",
+    "hash": "068db3b99008e67b",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-12T05:56:57.348Z"
+  },
+  "ilustracion": {
+    "descripcion": "A flooded rural landscape in Paraguay under grey skies, a small chapel visible in the distance; in the upper right corner, a pope figure seen from behind in white cassock stands with hands joined in prayer, left and center areas left clear",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-12-0056-leopopexiv-vatican-news-c589.jpg",
+    "hashDescripcion": "292303256ee4845b",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-12T05:56:05.046Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:56:05.046Z"
+}

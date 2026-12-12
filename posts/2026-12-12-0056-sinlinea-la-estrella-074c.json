@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-12-0056-sinlinea-la-estrella-074c",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/mulino-alerta-sobre-el-avance-del-narcotrafico-en-la-politica-regional-BK27967754",
+    "titulo": "Mulino alerta sobre el avance del narcotráfico en la política regional",
+    "publicado": "2026-12-12T03:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Mulino advierte que el narcotráfico penetra la política regional",
+  "bajada": "El presidente pidió más cooperación internacional en reunión de la OEA sobre crimen organizado en Panamá.",
+  "caption": "Durante la reunión interministerial con la OEA, el mandatario alertó sobre cómo las redes criminales buscan infiltrarse en instituciones democráticas del continente. El tema no es solo de drogas, sino de cómo protegen su poder económico y político. ¿Qué tan preparado está Panamá para enfrentar esta amenaza?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Seguridad",
+    "#Narcotráfico",
+    "#OEA",
+    "#Mulino"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-0056-sinlinea-la-estrella-074c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-0056-sinlinea-la-estrella-074c.jpg",
+    "hash": "ebe5168f3224011d",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-12T05:56:34.148Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Centro de Convenciones Atlapa con banderas internacionales ondeando, un podio presidencial en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-12T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:56:05.046Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-074c.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/WKML/img-20261211-150333-jpg_181-15243297_20261211181205.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-12T05:56:05.046Z"
+  }
+}
