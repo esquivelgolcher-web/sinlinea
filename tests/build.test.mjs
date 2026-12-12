@@ -39,3 +39,18 @@ test("construirDist copia imágenes, panel, módulos isomorfos e índice", () =>
   assert.equal(cfgPanel.cuentas[1].marca.usuario, "@prueba.diario");
   assert.equal(JSON.stringify(cfgPanel).includes("Secreto"), false, "el panel nunca recibe nombres de secretos ni claves");
 });
+
+test("los módulos que se copian al panel solo importan otros módulos que también se copian (si no, el panel no arranca)", () => {
+  const faltan = [];
+  const panel = ["panel/app.js", "panel/almacen.mjs"].filter((f) => fs.existsSync(f));
+  const deLib = MODULOS_ISOMORFOS.map((f) => `src/lib/${f}`);
+  for (const archivo of [...deLib, ...panel]) {
+    const texto = fs.readFileSync(archivo, "utf8");
+    for (const m of texto.matchAll(/^\s*import\s[^;]*?from\s+["'](\.{1,2}\/[^"']+)["']/gms)) {
+      const nombre = path.basename(m[1]);
+      const esLib = archivo.startsWith("src/lib/") || m[1].includes("lib/");
+      if (esLib && nombre.endsWith(".mjs") && !MODULOS_ISOMORFOS.includes(nombre)) faltan.push(`${archivo} → ${m[1]}`);
+    }
+  }
+  assert.deepEqual(faltan, []);
+});
