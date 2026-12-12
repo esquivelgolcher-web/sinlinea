@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-12T05:58:45.542Z",
         "actualizado": "2026-12-12T05:58:45.542Z",
-        "contenedorId": null,
+        "contenedorId": "f9b570d7-a6b7-43f1-85a0-014b000e9018",
         "via": "blotato",
         "hora": "2026-12-12T12:00:00.000Z",
         "huella": "6f90b94b3af15385",
@@ -76,7 +76,11 @@
         "extracto": "La Autoridad del Canal definió quiénes pujarán por las nuevas terminales portuarias, un proyecto de $2,600 millones que "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ACP)",
+        "fecha": "2026-12-12T05:58:45.542Z"
+      }
     }
   }
 }
