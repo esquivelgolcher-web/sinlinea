@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-12T22:21:56.916Z",
-  "actualizado": "2026-12-12T22:21:56.916Z",
+  "actualizado": "2026-12-12T22:24:12.251Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-12-1721-sinlinea-la-estrella-f333.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-12T22:21:56.916Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-12T22:24:12.251Z",
+        "actualizado": "2026-12-12T22:24:12.251Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-13T00:30:00.000Z",
+        "huella": "ed249b33a7927ce5",
+        "agendaId": null,
+        "extracto": "Una mujer de 57 años murió el viernes al salir de la Feria Internacional de La Chorrera, tras hacer sus compras navideña"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
