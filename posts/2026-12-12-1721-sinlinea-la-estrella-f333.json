@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-12T22:24:12.251Z",
         "actualizado": "2026-12-12T22:24:12.251Z",
-        "contenedorId": null,
+        "contenedorId": "20fb5962-2785-449c-b7ce-f6f0bc8860ad",
         "via": "blotato",
         "hora": "2026-12-13T00:30:00.000Z",
         "huella": "ed249b33a7927ce5",
@@ -76,7 +76,11 @@
         "extracto": "Una mujer de 57 años murió el viernes al salir de la Feria Internacional de La Chorrera, tras hacer sus compras navideña"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #SaludPública)",
+        "fecha": "2026-12-12T22:24:12.251Z"
+      }
     }
   }
 }
