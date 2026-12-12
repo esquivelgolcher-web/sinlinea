@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-12T05:56:05.046Z",
-  "actualizado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:58:45.542Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-074c.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-12T05:56:05.046Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-12T05:58:45.542Z",
+        "actualizado": "2026-12-12T05:58:45.542Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-12T14:30:00.000Z",
+        "huella": "d1d43b1b8f8348b1",
+        "agendaId": null,
+        "extracto": "Durante la reunión interministerial con la OEA, el mandatario alertó sobre cómo las redes criminales buscan infiltrarse "
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
