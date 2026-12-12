@@ -1,7 +1,7 @@
 {
   "id": "2026-12-12-0056-sinlinea-la-estrella-9cc9",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/tres-operadores-europeos-van-por-los-puertos-de-corozal-y-telfers-que-paso-con-el-gasoducto-LK27967950",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-12T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "f9b570d7-a6b7-43f1-85a0-014b000e9018",
+    "permalink": "https://www.instagram.com/p/Dg2QS0TEZeb/",
+    "fecha": "2026-12-12T22:24:12.251Z"
+  },
   "error": null,
   "creado": "2026-12-12T05:56:05.046Z",
-  "actualizado": "2026-12-12T05:58:45.542Z",
+  "actualizado": "2026-12-12T22:24:12.251Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-9cc9.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-12T05:58:45.542Z",
-        "actualizado": "2026-12-12T05:58:45.542Z",
-        "contenedorId": "f9b570d7-a6b7-43f1-85a0-014b000e9018",
-        "via": "blotato",
-        "hora": "2026-12-12T12:00:00.000Z",
-        "huella": "6f90b94b3af15385",
-        "agendaId": "8441747",
-        "extracto": "La Autoridad del Canal definió quiénes pujarán por las nuevas terminales portuarias, un proyecto de $2,600 millones que "
+      "estado": "publicado",
+      "publicacion": {
+        "id": "f9b570d7-a6b7-43f1-85a0-014b000e9018",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg2QS0TEZeb/",
+        "fecha": "2026-12-12T22:24:12.251Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
