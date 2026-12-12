@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-12T05:58:45.542Z",
         "actualizado": "2026-12-12T05:58:45.542Z",
-        "contenedorId": null,
+        "contenedorId": "5df4f8e4-06a1-43b7-a9ef-be618a50f398",
         "via": "blotato",
         "hora": "2026-12-12T14:30:00.000Z",
         "huella": "d1d43b1b8f8348b1",
@@ -76,7 +76,11 @@
         "extracto": "Durante la reunión interministerial con la OEA, el mandatario alertó sobre cómo las redes criminales buscan infiltrarse "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Mulino)",
+        "fecha": "2026-12-12T05:58:45.542Z"
+      }
     }
   }
 }
