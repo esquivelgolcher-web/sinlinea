@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-12T05:56:05.046Z",
-  "actualizado": "2026-12-12T05:56:05.046Z",
+  "actualizado": "2026-12-12T05:58:45.542Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-12-0056-sinlinea-la-estrella-fea9.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-12T05:56:05.046Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-12T05:58:45.542Z",
+        "actualizado": "2026-12-12T05:58:45.542Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-12T17:00:00.000Z",
+        "huella": "cb3c099b242736a9",
+        "agendaId": null,
+        "extracto": "Más de 1,000 funcionarios de la Contraloría han tenido problemas para trabajar por el cierre de estacionamientos, justo "
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
