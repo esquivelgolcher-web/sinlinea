@@ -91,7 +91,7 @@
     "usuarioIdSecreto": "IG_USER_ID_LEOPOPEXIV"
   },
   "metricas": {
-    "recoger": true
+    "recoger": false
   },
   "frases": {
     "activo": true,

@@ -117,7 +117,7 @@
     "usuarioIdSecreto": "IG_USER_ID_LUISESKIVELGOLCHER"
   },
   "metricas": {
-    "recoger": true
+    "recoger": false
   },
   "conexiones": {
     "facebook": {
