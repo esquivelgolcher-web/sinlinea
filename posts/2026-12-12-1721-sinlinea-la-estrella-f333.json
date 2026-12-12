@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-12-1721-sinlinea-la-estrella-f333",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/informacion-util/ima-emite-recomendaciones-para-asistir-a-las-naviferias-tras-muerte-de-mujer-en-la-chorrera-BL27974050",
+    "titulo": "IMA emite recomendaciones para asistir a las Naviferias tras muerte de mujer en La Chorrera",
+    "publicado": "2026-12-12T15:35:00.000Z"
+  },
+  "categoria": "SALUD",
+  "titular": "IMA pide cuidado en Naviferias tras muerte de mujer",
+  "bajada": "Refuerzan recomendaciones para adultos mayores y pacientes crónicos tras fallecer una mujer en La Chorrera",
+  "caption": "Una mujer de 57 años murió el viernes al salir de la Feria Internacional de La Chorrera, tras hacer sus compras navideñas. El IMA pide que adultos mayores y personas con enfermedades crónicas eviten exponerse a largas filas, aglomeraciones y altas temperaturas en las Naviferias. La entidad dice que reforzó sus equipos de atención y primeros auxilios en los puntos de venta. ¿Conoces a alguien que deba tomar estas precauciones antes de ir a una naviferia?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Naviferias",
+    "#IMA",
+    "#LaChorrera",
+    "#SaludPública"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-1721-sinlinea-la-estrella-f333.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-1721-sinlinea-la-estrella-f333.jpg",
+    "hash": "69e2d0f11304976f",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-12T22:22:25.005Z"
+  },
+  "ilustracion": {
+    "descripcion": "Entrada de una feria popular navideña con toldos y puestos de venta de productos agrícolas, gente haciendo fila bajo el sol; un puesto de primeros auxilios con bandera del IMA queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-12T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T22:21:56.916Z",
+  "actualizado": "2026-12-12T22:21:56.916Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-12-1721-sinlinea-la-estrella-f333.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/0c0/1203d802/none/199516884/IQDW/naviferias-del-ima-15248543-15248543_181-15248543_20261212104957.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-12T22:21:56.916Z"
+  }
+}
