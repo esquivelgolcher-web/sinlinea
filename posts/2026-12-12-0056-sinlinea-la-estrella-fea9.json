@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-12T05:58:45.542Z",
         "actualizado": "2026-12-12T05:58:45.542Z",
-        "contenedorId": null,
+        "contenedorId": "f512df1d-9543-49b6-b0d1-35eee6b91565",
         "via": "blotato",
         "hora": "2026-12-12T17:00:00.000Z",
         "huella": "cb3c099b242736a9",
@@ -76,7 +76,11 @@
         "extracto": "Más de 1,000 funcionarios de la Contraloría han tenido problemas para trabajar por el cierre de estacionamientos, justo "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Navidad)",
+        "fecha": "2026-12-12T05:58:45.542Z"
+      }
     }
   }
 }
