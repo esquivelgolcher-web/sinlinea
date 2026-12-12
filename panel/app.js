@@ -42,8 +42,11 @@ const configDeCuenta = (id) => configPanel.cuentas.find((c) => c.id === id) || c
 function elegirCuentaInicial() {
   let guardada = null;
   try { guardada = localStorage.getItem("sinlinea.cuenta"); } catch { /* sin almacenamiento */ }
-  const existe = (id) => configPanel.cuentas.some((c) => c.id === id);
-  estado.cuenta = existe(guardada) ? guardada : (existe(cuentaPrincipal()) ? cuentaPrincipal() : configPanel.cuentas[0].id);
+  // Al abrir, solo cuentas activas: una archivada se abre a mano desde Cuentas → Archivadas.
+  const activas = configPanel.cuentas.filter((c) => !c.archivada);
+  const lista = activas.length ? activas : configPanel.cuentas;
+  const existe = (id) => lista.some((c) => c.id === id);
+  estado.cuenta = existe(guardada) ? guardada : (existe(cuentaPrincipal()) ? cuentaPrincipal() : lista[0].id);
 }
 function seleccionarCuenta(id) {
   estado.cuenta = id;
@@ -284,9 +287,11 @@ function mostrarToken(info) {
 // --- Pintado ----------------------------------------------------------------
 function pintar() {
   const selector = $("cuentas");
-  if (configPanel.cuentas.length > 1) {
+  // Las archivadas no salen en el selector (salvo la que esté abierta); se reactivan desde Cuentas → Archivadas.
+  const enSelector = configPanel.cuentas.filter((c) => !c.archivada || c.id === estado.cuenta);
+  if (enSelector.length > 1) {
     selector.hidden = false;
-    selector.replaceChildren(...configPanel.cuentas.map((c) => el("button", {
+    selector.replaceChildren(...enSelector.map((c) => el("button", {
       type: "button", class: c.id === estado.cuenta ? "activa" : "", text: c.archivada ? `${c.nombre} (archivada)` : c.nombre, onclick: () => seleccionarCuenta(c.id),
     })));
   } else {

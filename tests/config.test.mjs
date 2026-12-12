@@ -188,9 +188,10 @@ test("(M2) la cuenta luiseskivelgolcher carga con sus propios interruptores (act
   assert.deepEqual(c.global.cuentas, ["sinlinea", "luiseskivelgolcher", "leopopexiv"]);
   assert.deepEqual(c.errores, []);
   const e = c.cuentas.find((x) => x.cuenta === "luiseskivelgolcher");
-  // Desde el 2026-10-31 las noticias automáticas salen solo en Threads y Facebook, no en el Instagram de @golcherx.
-  assert.deepEqual(e.automatico, { generar: true, publicar: false });
-  assert.deepEqual(destinosEncendidos(e), ["facebook", "threads"]);
+  // Archivada el 2026-12-12 por el operador (sus tokens de Instagram caducaron): nada se genera ni se publica.
+  assert.equal(e.archivada, true);
+  assert.deepEqual(e.automatico, { generar: false, publicar: false });
+  assert.deepEqual(destinosEncendidos(e), ["facebook", "threads"], "sus conexiones se conservan para cuando se reactive");
   assert.equal(e.generar.maxBorradoresPendientes, 3, "la generación recurrente sigue acotada por el tope de pendientes");
   assert.equal(e.marca.usuario, "@golcherx");
   // Fuentes aprobadas el 2026-09-09: ninguna coincide con las de Sin Línea.
@@ -225,7 +226,8 @@ test("(M2) fuentes puede estar vacía solo si la generación automática está a
 test("(M2) resumenParaPanel incluye automatico y colores de cada cuenta", () => {
   const c = cargarConfiguracion(".");
   const r = resumenParaPanel(c.cuentas);
-  assert.deepEqual(r.cuentas[1].automatico, { generar: true, publicar: false });
+  assert.deepEqual(r.cuentas[1].automatico, { generar: false, publicar: false });
+  assert.equal(r.cuentas[1].archivada, true);
   assert.equal(r.cuentas[1].marca.colores.acento, "#1F5FBF");
 });
 

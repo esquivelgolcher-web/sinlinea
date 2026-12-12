@@ -57,6 +57,8 @@ export function raizConCuentas({ cuentas = [CUENTA_PRINCIPAL], global = {}, pref
     // automatización apagada (la principal es la que ejercita los flujos completos). Una prueba puede encenderla después.
     if (id !== CUENTA_PRINCIPAL && fs.existsSync(path.join("cuentas", id))) {
       cfgIg.automatico = { generar: false, publicar: false };
+      // Una cuenta real archivada se ejercita como cuenta secundaria normal (las pruebas de archivo usan sus fixtures).
+      if (cfgIg.archivada !== undefined || cfgIg.archivadaEn !== undefined) { delete cfgIg.archivada; delete cfgIg.archivadaEn; }
       // Lo mismo con las conexiones multicanal (Facebook, Threads): se conservan sus identificadores, apagadas.
       for (const red of Object.keys(cfgIg.conexiones || {})) cfgIg.conexiones[red] = { ...cfgIg.conexiones[red], publicar: false };
       cambiada = true;

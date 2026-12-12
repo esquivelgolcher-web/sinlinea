@@ -2,7 +2,7 @@
   "nombre": "Luis Esquivel Golcher",
   "idioma": "es-PA",
   "automatico": {
-    "generar": true,
+    "generar": false,
     "publicar": false
   },
   "marca": {
@@ -189,5 +189,7 @@
         "Los enlaces a las fuentes se conservan hasta la publicación"
       ]
     }
-  }
+  },
+  "archivada": true,
+  "archivadaEn": "2026-12-12T10:00:19.967Z"
 }
