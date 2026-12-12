@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-12-0456-leopopexiv-vatican-news-0d0a",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-keep-doors-open-to-victims-of-abuse-in-consecrated-life.html",
+    "titulo": "Pope: Keep doors open to victims of abuse in consecrated life",
+    "publicado": "2026-12-11T10:38:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope urges open doors for abuse victims in Church",
+  "bajada": "Leo XIV tells 350 leaders in consecrated life: victims are not alone",
+  "caption": "Pope Leo XIV addressed 350 consecrated persons, bishops and experts at the Second Annual Meeting on the Prevention of Abuse in Consecrated Life, hosted by the Pontifical Commission for the Protection of Minors. He reassured victims of sexual, power or conscience abuse who have faced a \"closed door,\" saying \"You are not alone,\" and urged superiors not to be afraid to intervene and welcome the wounded. Source: Vatican News, Dec 11, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#AbusePrevention",
+    "#CatholicChurch",
+    "#SafeguardingMinors"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-12-0456-leopopexiv-vatican-news-0d0a.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-12-0456-leopopexiv-vatican-news-0d0a.jpg",
+    "hash": "7ab8f86341faf2d5",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-12T09:57:15.137Z"
+  },
+  "ilustracion": {
+    "descripcion": "A plain wooden door left slightly ajar in a quiet stone corridor of a Vatican building, soft daylight entering through the gap, a small lit candle resting on a nearby ledge in the upper right third, left and center space open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-12-0456-leopopexiv-vatican-news-0d0a.jpg",
+    "hashDescripcion": "2a022a3a34d99524",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-12T09:56:51.670Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-12T09:56:51.670Z",
+  "actualizado": "2026-12-12T09:56:51.670Z"
+}
