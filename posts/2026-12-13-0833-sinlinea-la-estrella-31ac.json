@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-13T13:33:46.287Z",
-  "actualizado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:36:20.855Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-31ac.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-13T13:33:46.287Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-13T13:36:20.855Z",
+        "actualizado": "2026-12-13T13:36:20.855Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-13T17:00:00.000Z",
+        "huella": "0776d2656e599acf",
+        "agendaId": null,
+        "extracto": "Países de toda la región se comprometieron en Panamá a perseguir el dinero detrás del crimen organizado, no solo a sus i"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
