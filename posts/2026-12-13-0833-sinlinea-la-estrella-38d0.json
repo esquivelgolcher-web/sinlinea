@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-13T13:36:20.855Z",
         "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": null,
+        "contenedorId": "68d7ca3c-6e26-415e-bf59-2d30e56452de",
         "via": "blotato",
         "hora": "2026-12-13T22:00:00.000Z",
         "huella": "77f11462642d3294",
@@ -76,7 +76,11 @@
         "extracto": "El Ministerio de Economía y Finanzas adelanta que a finales de 2027 presentará una hoja de ruta de largo plazo para el p"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #PolíticaPública)",
+        "fecha": "2026-12-13T13:36:20.855Z"
+      }
     }
   }
 }
