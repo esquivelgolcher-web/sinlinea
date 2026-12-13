@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-13T13:36:20.855Z",
         "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": null,
+        "contenedorId": "e98d86b6-174d-4ecd-a231-5d9ffa31738e",
         "via": "blotato",
         "hora": "2026-12-13T14:30:00.000Z",
         "huella": "7e69278d7afdf163",
@@ -76,7 +76,11 @@
         "extracto": "Un presupuesto de $326 millones y la ciudadanía sin saber a dónde va el dinero. El representante Luis Pérez denuncia que"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #MayerMizrachi)",
+        "fecha": "2026-12-13T13:36:20.855Z"
+      }
     }
   }
 }
