@@ -1,7 +1,7 @@
 {
   "id": "2026-12-12-1721-sinlinea-la-estrella-f333",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/informacion-util/ima-emite-recomendaciones-para-asistir-a-las-naviferias-tras-muerte-de-mujer-en-la-chorrera-BL27974050",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-12T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "20fb5962-2785-449c-b7ce-f6f0bc8860ad",
+    "permalink": "https://www.instagram.com/p/Dg3mDXOEQ2G/",
+    "fecha": "2026-12-13T09:57:47.554Z"
+  },
   "error": null,
   "creado": "2026-12-12T22:21:56.916Z",
-  "actualizado": "2026-12-12T22:24:12.251Z",
+  "actualizado": "2026-12-13T09:57:47.554Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-12-1721-sinlinea-la-estrella-f333.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-12T22:24:12.251Z",
-        "actualizado": "2026-12-12T22:24:12.251Z",
-        "contenedorId": "20fb5962-2785-449c-b7ce-f6f0bc8860ad",
-        "via": "blotato",
-        "hora": "2026-12-13T00:30:00.000Z",
-        "huella": "ed249b33a7927ce5",
-        "agendaId": "8474870",
-        "extracto": "Una mujer de 57 años murió el viernes al salir de la Feria Internacional de La Chorrera, tras hacer sus compras navideña"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "20fb5962-2785-449c-b7ce-f6f0bc8860ad",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg3mDXOEQ2G/",
+        "fecha": "2026-12-13T09:57:47.554Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
