@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-13T13:36:20.855Z",
         "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": null,
+        "contenedorId": "8f75452d-14ab-4fca-b70b-9c7c86fb80ee",
         "via": "blotato",
         "hora": "2026-12-13T17:00:00.000Z",
         "huella": "0776d2656e599acf",
@@ -76,7 +76,11 @@
         "extracto": "Países de toda la región se comprometieron en Panamá a perseguir el dinero detrás del crimen organizado, no solo a sus i"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ATLAPA)",
+        "fecha": "2026-12-13T13:36:20.855Z"
+      }
     }
   }
 }
