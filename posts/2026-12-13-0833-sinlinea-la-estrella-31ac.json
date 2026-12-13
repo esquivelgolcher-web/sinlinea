@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-13-0833-sinlinea-la-estrella-31ac",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/paises-de-la-oea-acuerdan-fortalecer-la-lucha-financiera-contra-el-crimen-organizado-BE27980450",
+    "titulo": "Países de la OEA acuerdan fortalecer la lucha financiera contra el crimen organizado",
+    "publicado": "2026-12-13T03:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Países de la OEA pactan en Panamá golpear finanzas del crimen",
+  "bajada": "La declaración busca rastrear activos y desarticular estructuras económicas criminales",
+  "caption": "Países de toda la región se comprometieron en Panamá a perseguir el dinero detrás del crimen organizado, no solo a sus integrantes. El acuerdo incluye investigaciones conjuntas y recuperación de bienes mal habidos.\n\nEs un paso que podría afectar directamente las redes que operan también en nuestro país.\n\n¿Crees que este tipo de acuerdos realmente se traducen en resultados?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#OEA",
+    "#CrimenOrganizado",
+    "#Seguridad",
+    "#ATLAPA"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-sinlinea-la-estrella-31ac.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-sinlinea-la-estrella-31ac.jpg",
+    "hash": "16d0f9479163fb35",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-13T13:34:19.444Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Centro de Convenciones ATLAPA con banderas de países americanas ondeando, el edificio ubicado en el tercio superior derecho y el resto del encuadre despejado.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-13T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-31ac.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/1c0/1203d802/none/199516884/RMES/1n5a0693-1-jpg_181-15249962_20261212164008.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-13T13:33:46.287Z"
+  }
+}

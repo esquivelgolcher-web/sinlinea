@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-13-0833-leopopexiv-vatican-news-fed4",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-announces-7-new-cardinals.html",
+    "titulo": "Pope Leo XIV to create 7 new Cardinals in February",
+    "publicado": "2026-12-13T11:19:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope Leo XIV to name 7 new cardinals in February",
+  "bajada": "Consistory set for February 22 will add new members to the College of Cardinals",
+  "caption": "Pope Leo XIV has announced he will create seven new Cardinals on February 22, at the start of a Consistory of Cardinals. The announcement marks one of the Pope's key decisions shaping the future leadership of the Catholic Church. Source: Vatican News, Dec 13, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#Cardinals",
+    "#Consistory",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-leopopexiv-vatican-news-fed4.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-leopopexiv-vatican-news-fed4.jpg",
+    "hash": "b8c2dbf754f68069",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-13T13:34:38.650Z"
+  },
+  "ilustracion": {
+    "descripcion": "St. Peter's Basilica facade under a grey winter sky, with the Pope depicted at mid-distance in papal vestments in the upper right third, left and center open.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-13-0833-leopopexiv-vatican-news-fed4.jpg",
+    "hashDescripcion": "599e7e08b2095afe",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-13T13:33:46.287Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z"
+}

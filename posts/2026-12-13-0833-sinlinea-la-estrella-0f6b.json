@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-13-0833-sinlinea-la-estrella-0f6b",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/poligrafo/pellentesque-convallis-placerat-OE27980428",
+    "titulo": "‘No tenemos información de cómo el presupuesto municipal va a repercutir en las comunidades’",
+    "publicado": "2026-12-13T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Edil denuncia falta de transparencia en presupuesto municipal",
+  "bajada": "Concejal de Pueblo Nuevo cuestiona reparto de los $326 millones que gestionará el alcalde Mizrachi en 2027.",
+  "caption": "Un presupuesto de $326 millones y la ciudadanía sin saber a dónde va el dinero. El representante Luis Pérez denuncia que las juntas comunales reciben fondos desiguales y que faltan obras concretas en varios corregimientos.\n\nEsto afecta directamente a los vecinos que esperan calles, parques o mejoras en su comunidad.\n\n¿Sabes en qué se está invirtiendo el presupuesto de tu corregimiento?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Municipio",
+    "#Presupuesto",
+    "#Transparencia",
+    "#MayerMizrachi"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-sinlinea-la-estrella-0f6b.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-sinlinea-la-estrella-0f6b.jpg",
+    "hash": "3c7de3c89c5ae562",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-13T13:34:17.023Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio Municipal de Panamá bajo un cielo nublado, con el edificio ubicado en el tercio superior derecho y la zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-13T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-0f6b.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/1c0/1203d802/none/199516884/ONAJ/ax7i0218_181-15235383_20261212163958.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-13T13:33:46.287Z"
+  }
+}

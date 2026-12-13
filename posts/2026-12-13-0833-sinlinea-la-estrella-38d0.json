@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-13-0833-sinlinea-la-estrella-38d0",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-presentara-su-estrategia-nacional-de-desarrollo-a-finales-de-2027-BE27980515",
+    "titulo": "Panamá presentará su Estrategia Nacional de Desarrollo a finales de 2027",
+    "publicado": "2026-12-13T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Gobierno prepara estrategia de desarrollo nacional para 2027",
+  "bajada": "MEF trabaja en plan sobre educación, salud, seguridad y gestión hídrica, según su director de Planificación",
+  "caption": "El Ministerio de Economía y Finanzas adelanta que a finales de 2027 presentará una hoja de ruta de largo plazo para el país, basada en datos y no en improvisación.\n\nEl plan tocará temas que golpean el día a día: desde el agua hasta la seguridad y la salud.\n\n¿Qué esperarías que incluya una estrategia nacional de desarrollo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#MEF",
+    "#Economía",
+    "#Desarrollo",
+    "#PolíticaPública"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-sinlinea-la-estrella-38d0.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-sinlinea-la-estrella-38d0.jpg",
+    "hash": "64d479ac9ecf80d6",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-13T13:34:22.280Z"
+  },
+  "ilustracion": {
+    "descripcion": "Oficinas del Ministerio de Economía y Finanzas de Panamá con mapas y gráficos sobre una mesa, el edificio ubicado en el tercio superior derecho y el resto despejado.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-13T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-38d0.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c0/1203d802/none/199516884/WOKT/panama-foto-roman-5_181-15245958_20261212164023.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-13T13:33:46.287Z"
+  }
+}

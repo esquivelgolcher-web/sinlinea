@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-13-0833-sinlinea-la-estrella-571d",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/mida-ejecuta-82-millones-de-emergencia-en-azuero-ante-el-nino-BE27980537",
+    "titulo": "MIDA ejecuta $8.2 millones de emergencia en Azuero ante El Niño",
+    "publicado": "2026-12-13T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "MIDA invierte $8.2 millones en Azuero por sequía de El Niño",
+  "bajada": "Fondos cubren insumos, maquinaria y obras hídricas para productores de Herrera y Los Santos.",
+  "caption": "Más de ocho millones de dólares para ayudar al campo de Azuero a enfrentar la sequía. El ministro Roberto Linares detalló la compra de alimento para ganado, equipos y la rehabilitación de represas.\n\nAdemás, en enero arrancará una jornada de vacunación para el ganado de la región.\n\n¿Crees que esta ayuda llegará a tiempo a los productores más afectados?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Azuero",
+    "#MIDA",
+    "#ElNiño",
+    "#Agro"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-sinlinea-la-estrella-571d.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-sinlinea-la-estrella-571d.jpg",
+    "hash": "fecb706ea51073d0",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-13T13:34:19.944Z"
+  },
+  "ilustracion": {
+    "descripcion": "Campo seco de Azuero con un abrevadero y maquinaria agrícola al fondo, elementos ubicados en el tercio superior derecho y el resto del paisaje despejado.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-13T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-571d.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c0/1203d802/none/199516884/ATAB/whatsapp-image-2026-12-10-at-4-17-44-pm_181-15245954_20261212164046.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-13T13:33:46.287Z"
+  }
+}

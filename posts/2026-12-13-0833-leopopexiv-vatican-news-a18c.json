@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-13-0833-leopopexiv-vatican-news-a18c",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "The Christian joy we share is rooted deep in the heart, in God’s presence among us, and nothing in this world can extinguish or take it away.",
+    "autor": "Pope Leo",
+    "fuente": "Angelus",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-may-our-hearts-filled-with-god-s-light-shine-on-world.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-may-our-hearts-filled-with-god-s-light-shine-on-world.html",
+    "titulo": "Pope Leo: May our hearts be filled with God's light shining on our world - Vatican News",
+    "publicado": "2026-12-13T12:27:00.000+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo",
+  "bajada": "Angelus · 2026",
+  "caption": "“The Christian joy we share is rooted deep in the heart, in God’s presence among us, and nothing in this world can extinguish or take it away.”\n\n— Pope Leo, Angelus (2026)\n\nVia Vatican News, 13 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-13-0833-leopopexiv-vatican-news-a18c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-13-0833-leopopexiv-vatican-news-a18c.jpg",
+    "hash": "a77186f81284ca56",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-13T13:34:41.143Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-13T13:33:46.287Z",
+  "actualizado": "2026-12-13T13:33:46.287Z"
+}
