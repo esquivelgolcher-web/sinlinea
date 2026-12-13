@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-13T13:36:20.855Z",
         "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": null,
+        "contenedorId": "1a6e1c95-a6b3-4fa0-8b35-15674ad7d5f3",
         "via": "blotato",
         "hora": "2026-12-13T19:30:00.000Z",
         "huella": "2b5b6dab0134aadd",
@@ -76,7 +76,11 @@
         "extracto": "Más de ocho millones de dólares para ayudar al campo de Azuero a enfrentar la sequía. El ministro Roberto Linares detall"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Agro)",
+        "fecha": "2026-12-13T13:36:20.855Z"
+      }
     }
   }
 }
