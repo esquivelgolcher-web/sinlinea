@@ -1,7 +1,7 @@
 {
   "id": "2026-12-13-0833-sinlinea-la-estrella-31ac",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/paises-de-la-oea-acuerdan-fortalecer-la-lucha-financiera-contra-el-crimen-organizado-BE27980450",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-13T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "8f75452d-14ab-4fca-b70b-9c7c86fb80ee",
+    "permalink": "https://www.instagram.com/p/Dg5XncUFKa_/",
+    "fecha": "2026-12-14T01:45:13.691Z"
+  },
   "error": null,
   "creado": "2026-12-13T13:33:46.287Z",
-  "actualizado": "2026-12-13T13:36:20.855Z",
+  "actualizado": "2026-12-14T01:45:13.691Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-31ac.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-13T13:36:20.855Z",
-        "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": "8f75452d-14ab-4fca-b70b-9c7c86fb80ee",
-        "via": "blotato",
-        "hora": "2026-12-13T17:00:00.000Z",
-        "huella": "0776d2656e599acf",
-        "agendaId": "8501613",
-        "extracto": "Países de toda la región se comprometieron en Panamá a perseguir el dinero detrás del crimen organizado, no solo a sus i"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "8f75452d-14ab-4fca-b70b-9c7c86fb80ee",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg5XncUFKa_/",
+        "fecha": "2026-12-14T01:45:13.691Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
