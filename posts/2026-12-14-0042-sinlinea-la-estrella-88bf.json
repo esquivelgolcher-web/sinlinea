@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-14T05:42:40.524Z",
-  "actualizado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:45:00.893Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-88bf.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-14T05:42:40.524Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-14T05:45:00.893Z",
+        "actualizado": "2026-12-14T05:45:00.893Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-14T14:30:00.000Z",
+        "huella": "c48ea298ab5e0b82",
+        "agendaId": null,
+        "extracto": "El turismo le deja al país más de $5,500 millones, pero un tiroteo cerca del Mercado de Mariscos encendió las alarmas. L"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
