@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-14-0042-sinlinea-la-estrella-9e62",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/panama-devuelve-a-colombiano-ligado-al-tren-de-aragua-AF27990426",
+    "titulo": "Panamá devuelve a colombiano ligado al Tren de Aragua",
+    "publicado": "2026-12-13T20:43:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Migración devuelve a colombiano ligado al Tren de Aragua",
+  "bajada": "El hombre fue rechazado en Tocumen tras detectarse presuntos nexos con la banda criminal venezolana.",
+  "caption": "Un pasajero que llegó de Bogotá no pudo pisar suelo panameño. Las autoridades migratorias en Tocumen detectaron alertas sobre sus presuntos vínculos con el Tren de Aragua y ordenaron su devolución inmediata. Migración asegura que refuerza los filtros en aeropuertos y fronteras para evitar el ingreso de estructuras criminales. ¿Es suficiente este tipo de controles para frenar al crimen organizado?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Seguridad",
+    "#Tocumen",
+    "#Migración",
+    "#TrenDeAragua"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-0042-sinlinea-la-estrella-9e62.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-0042-sinlinea-la-estrella-9e62.jpg",
+    "hash": "b287398d4bf9934f",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-14T05:43:10.851Z"
+  },
+  "ilustracion": {
+    "descripcion": "Área de control migratorio en la Terminal 1 del Aeropuerto Internacional de Tocumen, con mostradores y bandera de Panamá, elemento principal en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-14T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:42:40.524Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-9e62.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x1173/1c210/1203d802/none/199516884/CWBO/whatsapp-image-2026-12-13-at-4-31_181-15254861_20261213154959.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-14T05:42:40.524Z"
+  }
+}

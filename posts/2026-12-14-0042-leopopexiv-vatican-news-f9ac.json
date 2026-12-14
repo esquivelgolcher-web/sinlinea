@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-14-0042-leopopexiv-vatican-news-f9ac",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/cardinal-nemet-welcomes-pope-prayers-serbia.html",
+    "titulo": "Cardinal Nemet: Pope’s prayers give Serbia hope and strength",
+    "publicado": "2026-12-13T15:15:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Cardinal thanks Pope for prayers after Serbia blast",
+  "bajada": "Belgrade's Archbishop Nemet says papal closeness gives hope after deadly explosion",
+  "caption": "Cardinal Ladislav Nemet, Archbishop of Belgrade, thanked Pope Leo XIV for calling the faithful to pray following an explosion in Serbia, saying the Pope's closeness brings hope and strength to the country. Source: Vatican News, Dec. 13, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Serbia",
+    "#Vatican",
+    "#Prayer",
+    "#CardinalNemet"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-0042-leopopexiv-vatican-news-f9ac.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-0042-leopopexiv-vatican-news-f9ac.jpg",
+    "hash": "24a9c6861c2c4484",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-14T05:43:24.942Z"
+  },
+  "ilustracion": {
+    "descripcion": "A quiet Belgrade cathedral exterior at dusk, candles glowing near the entrance; an archbishop figure in vestments stands in the upper right third, left and center open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-14-0042-leopopexiv-vatican-news-f9ac.jpg",
+    "hashDescripcion": "ed53c01ebc91d520",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-14T05:42:40.524Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:42:40.524Z"
+}

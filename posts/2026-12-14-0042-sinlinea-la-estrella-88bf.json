@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-14-0042-sinlinea-la-estrella-88bf",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/camtur-sobre-panama-no-vamos-a-ser-un-destino-elegido-si-no-brindamos-seguridad-al-visitante-PE27982805",
+    "titulo": "Camtur sobre Panamá: ‘No vamos a ser un destino elegido si no brindamos seguridad al visitante’",
+    "publicado": "2026-12-14T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Camtur advierte que inseguridad amenaza el turismo en Panamá",
+  "bajada": "La presidenta de Camtur pide reforzar la justicia tras el tiroteo cerca del Mercado de Mariscos.",
+  "caption": "El turismo le deja al país más de $5,500 millones, pero un tiroteo cerca del Mercado de Mariscos encendió las alarmas. La presidenta de Camtur es clara: sin castigo efectivo a los delitos, Panamá pierde atractivo como destino seguro. El sector representa hasta el 15% del PIB y depende de la confianza del visitante. ¿Cómo afecta esto a los negocios que viven del turista?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Turismo",
+    "#Seguridad",
+    "#Camtur",
+    "#Economía"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-0042-sinlinea-la-estrella-88bf.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-0042-sinlinea-la-estrella-88bf.jpg",
+    "hash": "1921a25a7a194380",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-14T05:43:10.399Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista del Mercado de Mariscos de Panamá con el malecón al fondo, sin personas identificables, elemento principal en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-14T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:42:40.524Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-88bf.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1425x803/115c0/1203d802/none/199516884/IHWG/dsc05965-jpg-1_181-15251408_20261213080549.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-14T05:42:40.524Z"
+  }
+}

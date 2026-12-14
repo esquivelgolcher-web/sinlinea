@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-14-0042-sinlinea-la-estrella-b1bf",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/amortizacion-de-la-deuda-sera-mas-elevada-en-el-ano-de-transicion-gubernamental-AF27991331",
+    "titulo": "Amortización de la deuda será más elevada en el año de transición gubernamental",
+    "publicado": "2026-12-14T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Deuda pública tendrá pico de $7,000 millones en 2029",
+  "bajada": "Diputados y expresidentes advierten que el próximo gobierno enfrentará una fuerte carga de amortización.",
+  "caption": "El año en que termine el actual gobierno, Panamá deberá pagar $7,000 millones solo en amortización de deuda. Políticos de distintos partidos coinciden en que falta un plan claro para enfrentar ese compromiso sin sacrificar servicios básicos. El tercio del presupuesto ya se va en pagar deuda, dejando menos para la gente. ¿Qué tanto debería pesar esto en las decisiones económicas de hoy?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#DeudaPública",
+    "#MEF",
+    "#Presupuesto"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-0042-sinlinea-la-estrella-b1bf.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-0042-sinlinea-la-estrella-b1bf.jpg",
+    "hash": "c3702f16ed90a618",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-14T05:43:09.882Z"
+  },
+  "ilustracion": {
+    "descripcion": "Edificio del Ministerio de Economía y Finanzas de Panamá con gráficas financieras proyectadas sutilmente, elemento principal en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-14T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:42:40.524Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-b1bf.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x974/0c86/1203d802/none/199516884/TSWD/img-20261211-170916-jpg-1_181-15255062_20261213162635.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-14T05:42:40.524Z"
+  }
+}
