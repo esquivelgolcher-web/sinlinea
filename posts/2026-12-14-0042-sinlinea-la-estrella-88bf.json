@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-14T05:45:00.893Z",
         "actualizado": "2026-12-14T05:45:00.893Z",
-        "contenedorId": null,
+        "contenedorId": "88beba32-4fa6-426e-95f7-5803362fe00c",
         "via": "blotato",
         "hora": "2026-12-14T14:30:00.000Z",
         "huella": "c48ea298ab5e0b82",
@@ -76,7 +76,11 @@
         "extracto": "El turismo le deja al país más de $5,500 millones, pero un tiroteo cerca del Mercado de Mariscos encendió las alarmas. L"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Economía)",
+        "fecha": "2026-12-14T05:45:00.893Z"
+      }
     }
   }
 }
