@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-14T05:45:00.893Z",
         "actualizado": "2026-12-14T05:45:00.893Z",
-        "contenedorId": null,
+        "contenedorId": "74026f7c-a578-4b75-a7cb-ee84032e9fb0",
         "via": "blotato",
         "hora": "2026-12-14T17:00:00.000Z",
         "huella": "5c7c319691697f28",
@@ -76,7 +76,11 @@
         "extracto": "Un pasajero que llegó de Bogotá no pudo pisar suelo panameño. Las autoridades migratorias en Tocumen detectaron alertas "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #TrenDeAragua)",
+        "fecha": "2026-12-14T05:45:00.893Z"
+      }
     }
   }
 }
