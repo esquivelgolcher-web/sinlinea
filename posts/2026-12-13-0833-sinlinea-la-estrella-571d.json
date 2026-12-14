@@ -1,7 +1,7 @@
 {
   "id": "2026-12-13-0833-sinlinea-la-estrella-571d",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/mida-ejecuta-82-millones-de-emergencia-en-azuero-ante-el-nino-BE27980537",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-13T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "1a6e1c95-a6b3-4fa0-8b35-15674ad7d5f3",
+    "permalink": "https://www.instagram.com/p/Dg5og6BCYQm/",
+    "fecha": "2026-12-14T01:45:13.691Z"
+  },
   "error": null,
   "creado": "2026-12-13T13:33:46.287Z",
-  "actualizado": "2026-12-13T13:36:20.855Z",
+  "actualizado": "2026-12-14T01:45:13.691Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-13-0833-sinlinea-la-estrella-571d.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-13T13:36:20.855Z",
-        "actualizado": "2026-12-13T13:36:20.855Z",
-        "contenedorId": "1a6e1c95-a6b3-4fa0-8b35-15674ad7d5f3",
-        "via": "blotato",
-        "hora": "2026-12-13T19:30:00.000Z",
-        "huella": "2b5b6dab0134aadd",
-        "agendaId": "8501614",
-        "extracto": "Más de ocho millones de dólares para ayudar al campo de Azuero a enfrentar la sequía. El ministro Roberto Linares detall"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "1a6e1c95-a6b3-4fa0-8b35-15674ad7d5f3",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg5og6BCYQm/",
+        "fecha": "2026-12-14T01:45:13.691Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
