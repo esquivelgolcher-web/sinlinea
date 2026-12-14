@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-14T05:45:00.893Z",
         "actualizado": "2026-12-14T05:45:00.893Z",
-        "contenedorId": null,
+        "contenedorId": "d0b827ea-3279-4432-8855-48bf38fb8ac7",
         "via": "blotato",
         "hora": "2026-12-14T12:00:00.000Z",
         "huella": "bc2f06305020ed32",
@@ -76,7 +76,11 @@
         "extracto": "El año en que termine el actual gobierno, Panamá deberá pagar $7,000 millones solo en amortización de deuda. Políticos d"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Presupuesto)",
+        "fecha": "2026-12-14T05:45:00.893Z"
+      }
     }
   }
 }
