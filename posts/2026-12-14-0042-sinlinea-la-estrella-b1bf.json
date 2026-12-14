@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-14T05:42:40.524Z",
-  "actualizado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:45:00.893Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-b1bf.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-14T05:42:40.524Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-14T05:45:00.893Z",
+        "actualizado": "2026-12-14T05:45:00.893Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-14T12:00:00.000Z",
+        "huella": "bc2f06305020ed32",
+        "agendaId": null,
+        "extracto": "El año en que termine el actual gobierno, Panamá deberá pagar $7,000 millones solo en amortización de deuda. Políticos d"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
