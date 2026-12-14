@@ -1,7 +1,7 @@
 {
   "id": "2026-12-14-0042-sinlinea-la-estrella-88bf",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/camtur-sobre-panama-no-vamos-a-ser-un-destino-elegido-si-no-brindamos-seguridad-al-visitante-PE27982805",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-14T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "88beba32-4fa6-426e-95f7-5803362fe00c",
+    "permalink": "https://www.instagram.com/p/Dg7q-gCFM_l/",
+    "fecha": "2026-12-14T17:11:07.377Z"
+  },
   "error": null,
   "creado": "2026-12-14T05:42:40.524Z",
-  "actualizado": "2026-12-14T05:45:00.893Z",
+  "actualizado": "2026-12-14T17:11:07.377Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-88bf.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-14T05:45:00.893Z",
-        "actualizado": "2026-12-14T05:45:00.893Z",
-        "contenedorId": "88beba32-4fa6-426e-95f7-5803362fe00c",
-        "via": "blotato",
-        "hora": "2026-12-14T14:30:00.000Z",
-        "huella": "c48ea298ab5e0b82",
-        "agendaId": "8538795",
-        "extracto": "El turismo le deja al país más de $5,500 millones, pero un tiroteo cerca del Mercado de Mariscos encendió las alarmas. L"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "88beba32-4fa6-426e-95f7-5803362fe00c",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg7q-gCFM_l/",
+        "fecha": "2026-12-14T17:11:07.377Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
