@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-14T05:42:40.524Z",
-  "actualizado": "2026-12-14T05:42:40.524Z",
+  "actualizado": "2026-12-14T05:45:00.893Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-9e62.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-14T05:42:40.524Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-14T05:45:00.893Z",
+        "actualizado": "2026-12-14T05:45:00.893Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-14T17:00:00.000Z",
+        "huella": "5c7c319691697f28",
+        "agendaId": null,
+        "extracto": "Un pasajero que llegó de Bogotá no pudo pisar suelo panameño. Las autoridades migratorias en Tocumen detectaron alertas "
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
