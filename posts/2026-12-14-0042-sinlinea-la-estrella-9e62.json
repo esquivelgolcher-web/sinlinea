@@ -1,7 +1,7 @@
 {
   "id": "2026-12-14-0042-sinlinea-la-estrella-9e62",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/panama-devuelve-a-colombiano-ligado-al-tren-de-aragua-AF27990426",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-14T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "74026f7c-a578-4b75-a7cb-ee84032e9fb0",
+    "permalink": "https://www.instagram.com/p/Dg78Zq-GwLG/",
+    "fecha": "2026-12-14T17:11:07.377Z"
+  },
   "error": null,
   "creado": "2026-12-14T05:42:40.524Z",
-  "actualizado": "2026-12-14T05:45:00.893Z",
+  "actualizado": "2026-12-14T17:11:07.377Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-0042-sinlinea-la-estrella-9e62.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-14T05:45:00.893Z",
-        "actualizado": "2026-12-14T05:45:00.893Z",
-        "contenedorId": "74026f7c-a578-4b75-a7cb-ee84032e9fb0",
-        "via": "blotato",
-        "hora": "2026-12-14T17:00:00.000Z",
-        "huella": "5c7c319691697f28",
-        "agendaId": "8538797",
-        "extracto": "Un pasajero que llegó de Bogotá no pudo pisar suelo panameño. Las autoridades migratorias en Tocumen detectaron alertas "
+      "estado": "publicado",
+      "publicacion": {
+        "id": "74026f7c-a578-4b75-a7cb-ee84032e9fb0",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg78Zq-GwLG/",
+        "fecha": "2026-12-14T17:11:07.377Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
