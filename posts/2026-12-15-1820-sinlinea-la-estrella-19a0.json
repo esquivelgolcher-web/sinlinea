@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-15T23:22:55.000Z",
         "actualizado": "2026-12-15T23:22:55.000Z",
-        "contenedorId": null,
+        "contenedorId": "339f4db3-9e77-4936-bf9b-ea0af49236b7",
         "via": "blotato",
         "hora": "2026-12-16T00:30:00.000Z",
         "huella": "21bdd009df219d53",
@@ -76,7 +76,11 @@
         "extracto": "El Movimiento Panamá Vale Más Sin Minería denunció que el proceso de consulta sobre la mina de Donoso no cumple con el A"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #AcuerdoDeEscazú)",
+        "fecha": "2026-12-15T23:22:55.000Z"
+      }
     }
   }
 }
