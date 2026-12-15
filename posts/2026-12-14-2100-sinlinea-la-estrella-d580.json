@@ -1,7 +1,7 @@
 {
   "id": "2026-12-14-2100-sinlinea-la-estrella-d580",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/arranca-ampliacion-del-corredor-sur-con-inversion-de-269-millones-GK28005056",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-15T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "8f90ec76-ddbc-44f1-aa8b-d7043f0766c4",
+    "permalink": "https://www.instagram.com/p/Dg9-rQVoNt8/",
+    "fecha": "2026-12-15T13:27:45.999Z"
+  },
   "error": null,
   "creado": "2026-12-15T02:00:22.342Z",
-  "actualizado": "2026-12-15T02:02:29.078Z",
+  "actualizado": "2026-12-15T13:27:45.999Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-14-2100-sinlinea-la-estrella-d580.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-15T02:02:29.078Z",
-        "actualizado": "2026-12-15T02:02:29.078Z",
-        "contenedorId": "8f90ec76-ddbc-44f1-aa8b-d7043f0766c4",
-        "via": "blotato",
-        "hora": "2026-12-15T12:00:00.000Z",
-        "huella": "6e22b3a9844ac3cf",
-        "agendaId": "8592583",
-        "extracto": "Hoy comenzó oficialmente la ampliación del corredor Sur, una de las vías más transitadas del país. El proyecto, financia"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "8f90ec76-ddbc-44f1-aa8b-d7043f0766c4",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg9-rQVoNt8/",
+        "fecha": "2026-12-15T13:27:45.999Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
