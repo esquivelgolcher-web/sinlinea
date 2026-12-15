@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-15-1820-leopopexiv-vatican-news-a3f0",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/peace-message-politics-must-disarm-technology-to-serve-peace.html",
+    "titulo": "Pope’s World Peace Day Message: Politics must disarm technology to serve peace",
+    "publicado": "2026-12-15T11:01:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope warns AI could replace human decisions",
+  "bajada": "In Peace Day message, Leo XIV urges leaders to guide tech development responsibly",
+  "caption": "In his Message for the 60th World Day of Peace, Pope Leo XIV warned that military use of artificial intelligence could let it “make decisions in our place,” urging governments and civil society to “guide technological development in good time.” Source: Vatican News, Dec 15, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#WorldPeaceDay",
+    "#Vatican",
+    "#AI",
+    "#Peace"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-15-1820-leopopexiv-vatican-news-a3f0.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-15-1820-leopopexiv-vatican-news-a3f0.jpg",
+    "hash": "7bdd432442ece01a",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-15T23:21:11.786Z"
+  },
+  "ilustracion": {
+    "descripcion": "A dove and a stylized circuit-board pattern coexist над a world map in the upper right third; left and center areas remain open and uncluttered, editorial illustration style.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-15-1820-leopopexiv-vatican-news-a3f0.jpg",
+    "hashDescripcion": "02ef8688fb5926f2",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-15T23:20:29.849Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-15T23:20:29.849Z",
+  "actualizado": "2026-12-15T23:20:29.849Z"
+}

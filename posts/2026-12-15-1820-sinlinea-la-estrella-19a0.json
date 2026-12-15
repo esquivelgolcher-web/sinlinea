@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-15-1820-sinlinea-la-estrella-19a0",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/reactivacion-de-la-mina-de-donoso-organizaciones-denuncian-irregularidades-en-consulta-del-gobierno-NL28019774",
+    "titulo": "Reactivación de la mina de Donoso: organizaciones denuncian irregularidades en consulta del Gobierno",
+    "publicado": "2026-12-15T15:24:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Organizaciones denuncian irregularidades en consulta de Donoso",
+  "bajada": "Grupos ambientales cuestionan que el Gobierno busque legitimar la mina sin garantías de participación.",
+  "caption": "El Movimiento Panamá Vale Más Sin Minería denunció que el proceso de consulta sobre la mina de Donoso no cumple con el Acuerdo de Escazú, que garantiza información y participación pública en temas ambientales.\n\nSegún las organizaciones, el documento usado para contratar la auditoría ambiental de la empresa SGS fue distinto al que se sometió a consulta pública en 2025.\n\nEl tema toca una herida sensible para el país, marcada por las protestas de 2023 contra la minería.\n\n¿Cree que el Gobierno debería repetir el proceso de consulta sobre Donoso?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Donoso",
+    "#Minería",
+    "#MedioAmbiente",
+    "#AcuerdoDeEscazú"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-15-1820-sinlinea-la-estrella-19a0.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-15-1820-sinlinea-la-estrella-19a0.jpg",
+    "hash": "4ace6396bb79d954",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-15T23:20:56.470Z"
+  },
+  "ilustracion": {
+    "descripcion": "Entrada de un campamento minero en la selva de Donoso con maquinaria pesada al fondo, bajo cielo nublado; el letrero de acceso queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-15T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-15T23:20:29.849Z",
+  "actualizado": "2026-12-15T23:20:29.849Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-15-1820-sinlinea-la-estrella-19a0.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1116x744/0c0/1203d802/none/199516884/LEBL/4df549fb-5d3e-4cda-bf70-ca79743fd9d3_181-15267856_20261215104902.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1116,
+    "alto": 744
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-15T23:20:29.849Z"
+  }
+}
