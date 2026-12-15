@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-15T02:02:29.078Z",
         "actualizado": "2026-12-15T02:02:29.078Z",
-        "contenedorId": null,
+        "contenedorId": "8f90ec76-ddbc-44f1-aa8b-d7043f0766c4",
         "via": "blotato",
         "hora": "2026-12-15T12:00:00.000Z",
         "huella": "6e22b3a9844ac3cf",
@@ -76,7 +76,11 @@
         "extracto": "Hoy comenzó oficialmente la ampliación del corredor Sur, una de las vías más transitadas del país. El proyecto, financia"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Empleo)",
+        "fecha": "2026-12-15T02:02:29.078Z"
+      }
     }
   }
 }
