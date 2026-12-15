@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-15T23:20:29.849Z",
-  "actualizado": "2026-12-15T23:20:29.849Z",
+  "actualizado": "2026-12-15T23:22:55.000Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-15-1820-sinlinea-la-estrella-19a0.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-15T23:20:29.849Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-15T23:22:55.000Z",
+        "actualizado": "2026-12-15T23:22:55.000Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-16T00:30:00.000Z",
+        "huella": "21bdd009df219d53",
+        "agendaId": null,
+        "extracto": "El Movimiento Panamá Vale Más Sin Minería denunció que el proceso de consulta sobre la mina de Donoso no cumple con el A"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
