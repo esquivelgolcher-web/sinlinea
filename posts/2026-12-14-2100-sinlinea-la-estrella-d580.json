@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-14-2100-sinlinea-la-estrella-d580",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/arranca-ampliacion-del-corredor-sur-con-inversion-de-269-millones-GK28005056",
+    "titulo": "Arranca ampliación del corredor Sur con inversión de $269 millones",
+    "publicado": "2026-12-14T20:15:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Arranca ampliación del corredor Sur con $269 millones",
+  "bajada": "La obra añade carriles y un nuevo viaducto marino; generará 600 empleos directos en Panamá.",
+  "caption": "Hoy comenzó oficialmente la ampliación del corredor Sur, una de las vías más transitadas del país. El proyecto, financiado sin fondos estatales, promete aliviar el tráfico diario de miles de conductores entre Costa del Este, Paitilla y Atlapa.\n\nLa obra también generará cientos de empleos directos e indirectos en plena temporada de fin de año. ¿Creés que esta ampliación realmente reducirá los tacos en esa zona?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CorredorSur",
+    "#Infraestructura",
+    "#CostaDelEste",
+    "#Empleo"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-2100-sinlinea-la-estrella-d580.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-2100-sinlinea-la-estrella-d580.jpg",
+    "hash": "5a51f8d2a0e75120",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-15T02:00:42.173Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista general del viaducto del corredor Sur de Panamá junto al mar, con maquinaria de construcción en el tercio superior derecho; la zona izquierda y central del cielo despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-15T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-15T02:00:22.342Z",
+  "actualizado": "2026-12-15T02:00:22.342Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-14-2100-sinlinea-la-estrella-d580.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-3c-2/1203d802/none/199516884/ATPW/ampliacioncorredorsur-jpg-15263222-15263222_181-15263222_20261214152036.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-15T02:00:22.342Z"
+  }
+}

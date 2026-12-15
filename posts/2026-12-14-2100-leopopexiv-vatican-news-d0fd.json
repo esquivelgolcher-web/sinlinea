@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-14-2100-leopopexiv-vatican-news-d0fd",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-silence-can-disarm-violence-and-pave-the-way-for-peace.html",
+    "titulo": "Pope: Silence can disarm violence and pave the way for peace",
+    "publicado": "2026-12-14T12:52:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope Leo XIV: Silence can disarm violence",
+  "bajada": "At Vatican gathering, Pope links digital overload and AI to harder mutual understanding",
+  "caption": "Meeting with participants in a gathering on the cultural and spiritual value of silence, Pope Leo XIV said silence can help disarm violence and open paths to peace. He warned that in a world shaped by digital technology and artificial intelligence, the flood of messages is making it harder for people to truly understand one another. Source: Vatican News, Dec 14, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#Silence",
+    "#ArtificialIntelligence",
+    "#Peace"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-2100-leopopexiv-vatican-news-d0fd.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-2100-leopopexiv-vatican-news-d0fd.jpg",
+    "hash": "aa52468b6bcb7e21",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-15T02:00:57.505Z"
+  },
+  "ilustracion": {
+    "descripcion": "A quiet Vatican hall with empty wooden chairs, soft light through tall windows, a simple podium in the upper right third, left and center space open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-14-2100-leopopexiv-vatican-news-d0fd.jpg",
+    "hashDescripcion": "b1898daac6816654",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-15T02:00:22.342Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-15T02:00:22.342Z",
+  "actualizado": "2026-12-15T02:00:22.342Z"
+}

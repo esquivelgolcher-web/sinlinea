@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-14-2100-leopopexiv-vatican-news-87d6",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "Polyphony, in fact, produces harmony only if each part, as it unfolds, leaves sufficient room for the others, listening to the course they take",
+    "autor": "Pope Leo XIV",
+    "fuente": "Christmas Concert in the Paul VI Hall",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-artisans-silence-christmas-concert.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-artisans-silence-christmas-concert.html",
+    "titulo": "Pope at Christmas Concert: Rediscover silence to hear song of peace - Vatican News",
+    "publicado": "2026-12-14T19:03:29.879+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Christmas Concert in the Paul VI Hall · 2026",
+  "caption": "“Polyphony, in fact, produces harmony only if each part, as it unfolds, leaves sufficient room for the others, listening to the course they take”\n\n— Pope Leo XIV, Christmas Concert in the Paul VI Hall (2026)\n\nVia Vatican News, 14 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-14-2100-leopopexiv-vatican-news-87d6.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-14-2100-leopopexiv-vatican-news-87d6.jpg",
+    "hash": "bada157130ec798b",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-15T02:01:00.539Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-15T02:00:22.342Z",
+  "actualizado": "2026-12-15T02:00:22.342Z"
+}
