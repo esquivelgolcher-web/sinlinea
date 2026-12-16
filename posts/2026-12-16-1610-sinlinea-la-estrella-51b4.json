@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-16-1610-sinlinea-la-estrella-51b4",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/naviferias-instituto-de-mercadeo-agropecuario-revisara-mecanismo-de-venta-tras-el-fallecimiento-de-tres-mujeres-AJ28037654",
+    "titulo": "Naviferias: Instituto de Mercadeo Agropecuario revisará mecanismo de venta tras el fallecimiento de tres mujeres",
+    "publicado": "2026-12-16T15:27:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "IMA revisará mecanismo de Naviferias tras tres muertes",
+  "bajada": "El director del IMA anunció cambios en el sistema de venta tras fallecimientos en filas por bolsas navideñas.",
+  "caption": "Tres mujeres murieron esperando en fila para comprar sus bolsas navideñas en las Naviferias del IMA, incluyendo dos en los Silos de Pan de Azúcar. El director Nilo Murillo confirmó que la institución evaluará cambios en el mecanismo de venta una vez termine el calendario de actividades, el 23 de diciembre. Las largas filas desde la noche anterior y las condiciones de espera están en el centro del debate. ¿Qué cambios cree que debería hacer el IMA para evitar que esto vuelva a pasar?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Naviferias",
+    "#IMA",
+    "#PanAzúcar",
+    "#SeguridadCiudadana"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-1610-sinlinea-la-estrella-51b4.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-1610-sinlinea-la-estrella-51b4.jpg",
+    "hash": "78fc4abb7fe9a039",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-16T21:11:03.303Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fila extensa de personas esperando de madrugada frente a un centro de distribución de bolsas navideñas, con carpas y vallas; un funcionario con chaleco institucional aparece en el tercio superior derecho, de espaldas, observando la fila; zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-16T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-16T21:10:37.269Z",
+  "actualizado": "2026-12-16T21:10:37.269Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-16-1610-sinlinea-la-estrella-51b4.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-2c0/1203d802/none/199516884/MWDL/naviferias-jpg-15278523-15278523_181-15278523_20261216103344.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-16T21:10:37.269Z"
+  }
+}
