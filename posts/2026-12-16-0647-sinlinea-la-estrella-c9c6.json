@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-16-0647-sinlinea-la-estrella-c9c6",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/justicia-sin-fronteras-las-cifras-y-desafios-de-panama-en-la-lucha-contra-el-crimen-organizado-y-la-corrupcion-EI28029841",
+    "titulo": "Justicia sin fronteras: las cifras y desafíos de Panamá en la lucha contra el crimen organizado y la corrupción",
+    "publicado": "2026-12-16T03:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Panamá congela $116 millones de activos ligados al crimen",
+  "bajada": "La Procuraduría reporta 464 condenas por corrupción entre 2025 y 2026 en congreso internacional.",
+  "caption": "Fiscales de 8 países se reunieron en Panamá para fortalecer la lucha contra el crimen organizado y la corrupción. Las cifras muestran avances, pero también los retos de perseguir capitales ilícitos que se mueven más rápido que la justicia. ¿Alcanza esto para frenar la corrupción?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Corrupción",
+    "#CrimenOrganizado",
+    "#Justicia",
+    "#Procuraduría"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-0647-sinlinea-la-estrella-c9c6.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-0647-sinlinea-la-estrella-c9c6.jpg",
+    "hash": "fc293d90fb1c911e",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-16T11:48:24.513Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Palacio de Justicia de Panamá bajo cielo despejado, con la bandera nacional ondeando en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-16T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-16T11:47:53.083Z",
+  "actualizado": "2026-12-16T11:47:53.083Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-c9c6.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/951x532/0c0/1203d802/none/199516884/XABA/web-congreso-internacional-contra-delincuencia-organizada-y-corrupcion-01_181-15268657_20261215175143.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 951,
+    "alto": 532
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-16T11:47:53.083Z"
+  }
+}

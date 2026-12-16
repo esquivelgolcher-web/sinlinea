@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-16-0647-leopopexiv-vatican-news-f8b5",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-xiv-appeal-prayers-earthquake-china.html",
+    "titulo": "Pope Leo XIV prays for victims of earthquake in China",
+    "publicado": "2026-12-16T09:56:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope prays for China earthquake victims",
+  "bajada": "Leo XIV calls for prayers after quake hits Gansu and Ningxia, leaving dozens dead",
+  "caption": "Pope Leo XIV has appealed for prayers for the victims of an earthquake that struck China's Gansu Province and the neighboring Ningxia region, leaving dozens dead and thousands affected. Source: Vatican News, Dec 16, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#China",
+    "#Earthquake",
+    "#Vatican",
+    "#Prayer"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-0647-leopopexiv-vatican-news-f8b5.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-0647-leopopexiv-vatican-news-f8b5.jpg",
+    "hash": "8de643859095fa67",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-16T11:48:38.692Z"
+  },
+  "ilustracion": {
+    "descripcion": "A simple stone chapel altar with a single lit candle in the foreground, soft morning light; in the upper right third, a small world map highlighting the Gansu region, left and center kept open and uncluttered.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-16-0647-leopopexiv-vatican-news-f8b5.jpg",
+    "hashDescripcion": "2b595692457f3d3c",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-16T11:47:53.083Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-16T11:47:53.083Z",
+  "actualizado": "2026-12-16T11:47:53.083Z"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-16-0647-sinlinea-la-estrella-c937",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/gobierno-quintuplica-a-500-millones-el-techo-de-contrataciones-por-el-terremoto-DJ28030003",
+    "titulo": "Gobierno quintuplica a $500 millones el techo de contrataciones por el terremoto",
+    "publicado": "2026-12-16T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Gobierno eleva a $500 millones fondo para el terremoto",
+  "bajada": "El Consejo de Gabinete quintuplicó el techo de contratación para reparar daños del sismo del 9 de octubre.",
+  "caption": "La reconstrucción tras el terremoto que dejó tres muertos tendrá ahora $400 millones adicionales para contrataciones. El estado de emergencia se extiende hasta junio de 2027, mientras el viceministro de Vivienda renunció en medio de los cambios. ¿Llegará esta ayuda a las familias afectadas?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Terremoto",
+    "#Reconstrucción",
+    "#Vivienda",
+    "#ConsejoDeGabinete"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-0647-sinlinea-la-estrella-c937.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-0647-sinlinea-la-estrella-c937.jpg",
+    "hash": "7fce2826f9e650e0",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-16T11:48:23.951Z"
+  },
+  "ilustracion": {
+    "descripcion": "Cuadrilla de obreros y maquinaria reconstruyendo viviendas dañadas en una comunidad panameña, con casas en reparación en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-16T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-16T11:47:53.083Z",
+  "actualizado": "2026-12-16T11:47:53.083Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-c937.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c1/1203d802/none/199516884/LJAJ/ax7i8882_181-15268656_20261215175623.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-16T11:47:53.083Z"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-16-0647-sinlinea-la-estrella-314e",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/lago-artificial-del-parque-omar-costara-298-mil-y-ocupara-2500-metros-cuadrados-EI28027517",
+    "titulo": "Lago artificial del Parque Omar costará $298 mil y ocupará 2,500 metros cuadrados",
+    "publicado": "2026-12-16T03:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Lago artificial en Parque Omar costará casi $300 mil",
+  "bajada": "El Ministerio de la Presidencia detalla el estudio ambiental para la obra de 2,500 metros cuadrados.",
+  "caption": "El proyecto, promovido por el Ministerio de la Presidencia, busca fortalecer el espacio recreativo más visitado de la capital. El estudio ambiental ya detalla el costo y los riesgos de la construcción en un área de alto uso público. ¿Vale la pena esta inversión en el Parque Omar?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ParqueOmar",
+    "#MedioAmbiente",
+    "#InversiónPública",
+    "#CiudadDePanamá"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-0647-sinlinea-la-estrella-314e.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-0647-sinlinea-la-estrella-314e.jpg",
+    "hash": "05117afbc6758c75",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-16T11:48:25.748Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista general del Parque Recreativo Omar con áreas verdes y senderos, con un boceto del futuro espacio del lago artificial en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-16T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-16T11:47:53.083Z",
+  "actualizado": "2026-12-16T11:47:53.083Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-314e.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/WXVD/parque-omar_181-15269281_20261215153557.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-16T11:47:53.083Z"
+  }
+}
