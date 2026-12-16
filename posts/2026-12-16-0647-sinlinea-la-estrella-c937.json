@@ -1,7 +1,7 @@
 {
   "id": "2026-12-16-0647-sinlinea-la-estrella-c937",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/gobierno-quintuplica-a-500-millones-el-techo-de-contrataciones-por-el-terremoto-DJ28030003",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-16T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "f35ace17-347c-4707-8584-0f1c2ae6edd3",
+    "permalink": "https://www.instagram.com/p/DhA0kTeFfMq/",
+    "fecha": "2026-12-16T17:53:19.562Z"
+  },
   "error": null,
   "creado": "2026-12-16T11:47:53.083Z",
-  "actualizado": "2026-12-16T11:50:22.660Z",
+  "actualizado": "2026-12-16T17:53:19.562Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-c937.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-16T11:50:22.660Z",
-        "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": "f35ace17-347c-4707-8584-0f1c2ae6edd3",
-        "via": "blotato",
-        "hora": "2026-12-16T14:30:00.000Z",
-        "huella": "475947d6302dcad4",
-        "agendaId": "8670609",
-        "extracto": "La reconstrucción tras el terremoto que dejó tres muertos tendrá ahora $400 millones adicionales para contrataciones. El"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "f35ace17-347c-4707-8584-0f1c2ae6edd3",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhA0kTeFfMq/",
+        "fecha": "2026-12-16T17:53:19.562Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
