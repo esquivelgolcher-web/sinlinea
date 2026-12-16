@@ -1,7 +1,7 @@
 {
   "id": "2026-12-16-0647-sinlinea-la-estrella-c9c6",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/justicia-sin-fronteras-las-cifras-y-desafios-de-panama-en-la-lucha-contra-el-crimen-organizado-y-la-corrupcion-EI28029841",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-16T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "d23ac1a0-1694-477b-b459-30889df7ec39",
+    "permalink": "https://www.instagram.com/p/DhBGCxsib1x/",
+    "fecha": "2026-12-16T17:53:19.562Z"
+  },
   "error": null,
   "creado": "2026-12-16T11:47:53.083Z",
-  "actualizado": "2026-12-16T11:50:22.660Z",
+  "actualizado": "2026-12-16T17:53:19.562Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-c9c6.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-16T11:50:22.660Z",
-        "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": "d23ac1a0-1694-477b-b459-30889df7ec39",
-        "via": "blotato",
-        "hora": "2026-12-16T17:00:00.000Z",
-        "huella": "72c19b3d05e7a0ef",
-        "agendaId": "8670611",
-        "extracto": "Fiscales de 8 países se reunieron en Panamá para fortalecer la lucha contra el crimen organizado y la corrupción. Las ci"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "d23ac1a0-1694-477b-b459-30889df7ec39",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhBGCxsib1x/",
+        "fecha": "2026-12-16T17:53:19.562Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
