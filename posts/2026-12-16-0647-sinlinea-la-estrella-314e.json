@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-16T11:50:22.660Z",
         "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": null,
+        "contenedorId": "5f1eb8db-8d30-4d27-b552-bd33d00bd1b1",
         "via": "blotato",
         "hora": "2026-12-16T22:00:00.000Z",
         "huella": "287fe62580fc82d3",
@@ -76,7 +76,11 @@
         "extracto": "El proyecto, promovido por el Ministerio de la Presidencia, busca fortalecer el espacio recreativo más visitado de la ca"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #CiudadDePanamá)",
+        "fecha": "2026-12-16T11:50:22.660Z"
+      }
     }
   }
 }
