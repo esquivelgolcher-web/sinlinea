@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-16T11:47:53.083Z",
-  "actualizado": "2026-12-16T11:47:53.083Z",
+  "actualizado": "2026-12-16T11:50:22.660Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-c937.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-16T11:47:53.083Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-16T11:50:22.660Z",
+        "actualizado": "2026-12-16T11:50:22.660Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-16T14:30:00.000Z",
+        "huella": "475947d6302dcad4",
+        "agendaId": null,
+        "extracto": "La reconstrucción tras el terremoto que dejó tres muertos tendrá ahora $400 millones adicionales para contrataciones. El"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
