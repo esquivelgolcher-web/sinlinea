@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-16T21:12:35.324Z",
         "actualizado": "2026-12-16T21:12:35.324Z",
-        "contenedorId": null,
+        "contenedorId": "f3b5d5e0-ea10-4cd5-9fc5-3a02f413a0fb",
         "via": "blotato",
         "hora": "2026-12-17T00:30:00.000Z",
         "huella": "92c39e81543e98cf",
@@ -76,7 +76,11 @@
         "extracto": "Tres mujeres murieron esperando en fila para comprar sus bolsas navideñas en las Naviferias del IMA, incluyendo dos en l"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #SeguridadCiudadana)",
+        "fecha": "2026-12-16T21:12:35.324Z"
+      }
     }
   }
 }
