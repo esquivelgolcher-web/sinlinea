@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-16T11:50:22.660Z",
         "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": null,
+        "contenedorId": "d23ac1a0-1694-477b-b459-30889df7ec39",
         "via": "blotato",
         "hora": "2026-12-16T17:00:00.000Z",
         "huella": "72c19b3d05e7a0ef",
@@ -76,7 +76,11 @@
         "extracto": "Fiscales de 8 países se reunieron en Panamá para fortalecer la lucha contra el crimen organizado y la corrupción. Las ci"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Procuraduría)",
+        "fecha": "2026-12-16T11:50:22.660Z"
+      }
     }
   }
 }
