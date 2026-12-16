@@ -1,7 +1,7 @@
 {
   "id": "2026-12-16-0647-sinlinea-la-estrella-cf89",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/deportes/futbol/voto-de-confianza-para-thomas-christiansen-la-nueva-directiva-de-la-fpf-confirma-su-continuidad-en-panama-AJ28030707",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-16T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "db7376d2-f480-4a92-a710-9b8a46e42aa8",
+    "permalink": "https://www.instagram.com/p/DhBW5hMiR9e/",
+    "fecha": "2026-12-16T21:12:35.324Z"
+  },
   "error": null,
   "creado": "2026-12-16T11:47:53.083Z",
-  "actualizado": "2026-12-16T11:50:22.660Z",
+  "actualizado": "2026-12-16T21:12:35.324Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-16-0647-sinlinea-la-estrella-cf89.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-16T11:50:22.660Z",
-        "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": "db7376d2-f480-4a92-a710-9b8a46e42aa8",
-        "via": "blotato",
-        "hora": "2026-12-16T19:30:00.000Z",
-        "huella": "a63a281d0313d357",
-        "agendaId": "8670617",
-        "extracto": "Tras semanas de rumores por el cambio de directiva, la FPF decidió mantener a Thomas Christiansen al frente de la Selecc"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "db7376d2-f480-4a92-a710-9b8a46e42aa8",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhBW5hMiR9e/",
+        "fecha": "2026-12-16T21:12:35.324Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
