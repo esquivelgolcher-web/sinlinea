@@ -1,7 +1,7 @@
 {
   "id": "2026-12-15-1820-sinlinea-la-estrella-19a0",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/reactivacion-de-la-mina-de-donoso-organizaciones-denuncian-irregularidades-en-consulta-del-gobierno-NL28019774",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-15T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "339f4db3-9e77-4936-bf9b-ea0af49236b7",
+    "permalink": "https://www.instagram.com/p/Dg_UcX2FsiK/",
+    "fecha": "2026-12-16T06:46:33.120Z"
+  },
   "error": null,
   "creado": "2026-12-15T23:20:29.849Z",
-  "actualizado": "2026-12-15T23:22:55.000Z",
+  "actualizado": "2026-12-16T06:46:33.120Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-15-1820-sinlinea-la-estrella-19a0.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-15T23:22:55.000Z",
-        "actualizado": "2026-12-15T23:22:55.000Z",
-        "contenedorId": "339f4db3-9e77-4936-bf9b-ea0af49236b7",
-        "via": "blotato",
-        "hora": "2026-12-16T00:30:00.000Z",
-        "huella": "21bdd009df219d53",
-        "agendaId": "8645328",
-        "extracto": "El Movimiento Panamá Vale Más Sin Minería denunció que el proceso de consulta sobre la mina de Donoso no cumple con el A"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "339f4db3-9e77-4936-bf9b-ea0af49236b7",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/Dg_UcX2FsiK/",
+        "fecha": "2026-12-16T06:46:33.120Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
