@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-16T11:50:22.660Z",
         "actualizado": "2026-12-16T11:50:22.660Z",
-        "contenedorId": null,
+        "contenedorId": "f35ace17-347c-4707-8584-0f1c2ae6edd3",
         "via": "blotato",
         "hora": "2026-12-16T14:30:00.000Z",
         "huella": "475947d6302dcad4",
@@ -76,7 +76,11 @@
         "extracto": "La reconstrucción tras el terremoto que dejó tres muertos tendrá ahora $400 millones adicionales para contrataciones. El"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ConsejoDeGabinete)",
+        "fecha": "2026-12-16T11:50:22.660Z"
+      }
     }
   }
 }
