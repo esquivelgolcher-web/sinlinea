@@ -1,7 +1,7 @@
 {
   "id": "2026-12-17-0459-sinlinea-la-estrella-b3f1",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/tocumen-aplaza-hasta-enero-la-licitacion-para-remodelar-la-terminal-1-DI28027620",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-17T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "c74317c9-54fa-4fba-8d07-cc1bc473e82c",
+    "permalink": "https://www.instagram.com/p/DhD7saLH9F3/",
+    "fecha": "2026-12-17T22:24:55.631Z"
+  },
   "error": null,
   "creado": "2026-12-17T09:59:28.597Z",
-  "actualizado": "2026-12-17T10:02:00.174Z",
+  "actualizado": "2026-12-17T22:24:55.631Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-b3f1.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-17T10:02:00.174Z",
-        "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": "c74317c9-54fa-4fba-8d07-cc1bc473e82c",
-        "via": "blotato",
-        "hora": "2026-12-17T19:30:00.000Z",
-        "huella": "8921926c963782d6",
-        "agendaId": "8724659",
-        "extracto": "La remodelación de la Terminal 1, que aún recibe miles de pasajeros pese a la nueva Terminal 2, tendrá que esperar más t"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "c74317c9-54fa-4fba-8d07-cc1bc473e82c",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhD7saLH9F3/",
+        "fecha": "2026-12-17T22:24:55.631Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
