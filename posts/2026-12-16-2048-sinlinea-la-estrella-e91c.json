@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-16-2048-sinlinea-la-estrella-e91c",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/salida-de-abdul-waked-de-la-lista-clinton-genera-reacciones-de-expresidentes-y-del-alcalde-mizrachi-BO28044498",
+    "titulo": "Salida de Abdul Waked de la lista Clinton genera reacciones de expresidentes y del alcalde Mizrachi",
+    "publicado": "2026-12-16T19:02:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Abdul Waked sale de la lista Clinton tras una década",
+  "bajada": "EE.UU. eliminó las sanciones contra el empresario y generó reacciones de expresidentes panameños.",
+  "caption": "Después de más de diez años de restricciones financieras, el empresario Abdul Waked y sus empresas ya no figuran en la lista de sanciones de Estados Unidos. La medida reabre su acceso al sistema financiero internacional y reaviva el debate sobre cómo se manejó su caso en Panamá.\n\nExpresidentes como Martinelli y Torrijos celebraron la decisión, mientras crecen las preguntas sobre el impacto que tuvo esta designación en la economía local durante años.\n\n¿Qué opinas sobre el cierre de este capítulo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#AbdulWaked",
+    "#ListaClinton",
+    "#OFAC",
+    "#Economía"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-16-2048-sinlinea-la-estrella-e91c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-16-2048-sinlinea-la-estrella-e91c.jpg",
+    "hash": "a10dbab03bbb768a",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-17T01:48:59.109Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un edificio bancario moderno en la ciudad de Panamá al atardecer, con el skyline financiero despejado en el centro e izquierda, un elemento bancario discreto en el tercio superior derecho.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-17T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-17T01:48:36.252Z",
+  "actualizado": "2026-12-17T01:48:36.252Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-16-2048-sinlinea-la-estrella-e91c.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/0c0/0d0/none/199516884/LIDI/grupowisa-jpg-15280843-15280843_181-15280843_20261216140835.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-17T01:48:36.252Z"
+  }
+}
