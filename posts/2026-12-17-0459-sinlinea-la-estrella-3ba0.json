@@ -1,7 +1,7 @@
 {
   "id": "2026-12-17-0459-sinlinea-la-estrella-3ba0",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/politica/peru-respaldara-la-neutralidad-del-canal-y-acuerda-alianza-contra-el-narcotrafico-NO28049334",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-17T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "3665bfdd-5262-4c24-82d7-ad895ecb083a",
+    "permalink": "https://www.instagram.com/p/DhDq0hSkVuq/",
+    "fecha": "2026-12-17T17:59:25.686Z"
+  },
   "error": null,
   "creado": "2026-12-17T09:59:28.597Z",
-  "actualizado": "2026-12-17T10:02:00.174Z",
+  "actualizado": "2026-12-17T17:59:25.686Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-3ba0.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-17T10:02:00.174Z",
-        "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": "3665bfdd-5262-4c24-82d7-ad895ecb083a",
-        "via": "blotato",
-        "hora": "2026-12-17T17:00:00.000Z",
-        "huella": "47a6e303c3fd8ad5",
-        "agendaId": "8724653",
-        "extracto": "El respaldo diplomático de Perú refuerza la posición internacional de Panamá en torno al Canal, un tema clave para la so"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "3665bfdd-5262-4c24-82d7-ad895ecb083a",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhDq0hSkVuq/",
+        "fecha": "2026-12-17T17:59:25.686Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
