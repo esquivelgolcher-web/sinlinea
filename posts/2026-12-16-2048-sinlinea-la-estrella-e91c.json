@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T01:50:37.518Z",
         "actualizado": "2026-12-17T01:50:37.518Z",
-        "contenedorId": null,
+        "contenedorId": "d9ae9b3d-2d8c-4640-878e-396e398911d7",
         "via": "blotato",
         "hora": "2026-12-17T12:00:00.000Z",
         "huella": "5c8d8be5f77648e7",
@@ -76,7 +76,11 @@
         "extracto": "Después de más de diez años de restricciones financieras, el empresario Abdul Waked y sus empresas ya no figuran en la l"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Economía)",
+        "fecha": "2026-12-17T01:50:37.518Z"
+      }
     }
   }
 }
