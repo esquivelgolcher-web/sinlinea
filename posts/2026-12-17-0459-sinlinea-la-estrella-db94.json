@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T10:02:00.174Z",
         "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": null,
+        "contenedorId": "bc811445-c03d-4f5a-b6fb-30b7d6c99126",
         "via": "blotato",
         "hora": "2026-12-17T14:30:00.000Z",
         "huella": "0ae96b72072aa3d4",
@@ -76,7 +76,11 @@
         "extracto": "La economía panameña vuelve a destacar en la región, con un crecimiento muy por encima del promedio latinoamericano. El "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Crecimiento)",
+        "fecha": "2026-12-17T10:02:00.174Z"
+      }
     }
   }
 }
