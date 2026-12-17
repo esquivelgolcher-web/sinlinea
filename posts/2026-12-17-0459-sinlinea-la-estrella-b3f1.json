@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-17T09:59:28.597Z",
-  "actualizado": "2026-12-17T09:59:28.597Z",
+  "actualizado": "2026-12-17T10:02:00.174Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-b3f1.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-17T09:59:28.597Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-17T10:02:00.174Z",
+        "actualizado": "2026-12-17T10:02:00.174Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-17T19:30:00.000Z",
+        "huella": "8921926c963782d6",
+        "agendaId": null,
+        "extracto": "La remodelación de la Terminal 1, que aún recibe miles de pasajeros pese a la nueva Terminal 2, tendrá que esperar más t"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
