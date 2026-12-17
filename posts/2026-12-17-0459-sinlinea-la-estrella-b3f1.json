@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T10:02:00.174Z",
         "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": null,
+        "contenedorId": "c74317c9-54fa-4fba-8d07-cc1bc473e82c",
         "via": "blotato",
         "hora": "2026-12-17T19:30:00.000Z",
         "huella": "8921926c963782d6",
@@ -76,7 +76,11 @@
         "extracto": "La remodelación de la Terminal 1, que aún recibe miles de pasajeros pese a la nueva Terminal 2, tendrá que esperar más t"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Infraestructura)",
+        "fecha": "2026-12-17T10:02:00.174Z"
+      }
     }
   }
 }
