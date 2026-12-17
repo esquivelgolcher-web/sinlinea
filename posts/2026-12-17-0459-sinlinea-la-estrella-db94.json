@@ -1,7 +1,7 @@
 {
   "id": "2026-12-17-0459-sinlinea-la-estrella-db94",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/panama-liderara-crecimiento-regional-pese-a-alertas-en-el-canal-por-el-nino-cepal-IO28048404",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-17T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "bc811445-c03d-4f5a-b6fb-30b7d6c99126",
+    "permalink": "https://www.instagram.com/p/DhDZXK_EQRe/",
+    "fecha": "2026-12-17T17:59:25.686Z"
+  },
   "error": null,
   "creado": "2026-12-17T09:59:28.597Z",
-  "actualizado": "2026-12-17T10:02:00.174Z",
+  "actualizado": "2026-12-17T17:59:25.686Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-db94.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-17T10:02:00.174Z",
-        "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": "bc811445-c03d-4f5a-b6fb-30b7d6c99126",
-        "via": "blotato",
-        "hora": "2026-12-17T14:30:00.000Z",
-        "huella": "0ae96b72072aa3d4",
-        "agendaId": "8724651",
-        "extracto": "La economía panameña vuelve a destacar en la región, con un crecimiento muy por encima del promedio latinoamericano. El "
+      "estado": "publicado",
+      "publicacion": {
+        "id": "bc811445-c03d-4f5a-b6fb-30b7d6c99126",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhDZXK_EQRe/",
+        "fecha": "2026-12-17T17:59:25.686Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
