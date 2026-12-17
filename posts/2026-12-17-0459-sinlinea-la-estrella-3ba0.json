@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T10:02:00.174Z",
         "actualizado": "2026-12-17T10:02:00.174Z",
-        "contenedorId": null,
+        "contenedorId": "3665bfdd-5262-4c24-82d7-ad895ecb083a",
         "via": "blotato",
         "hora": "2026-12-17T17:00:00.000Z",
         "huella": "47a6e303c3fd8ad5",
@@ -76,7 +76,11 @@
         "extracto": "El respaldo diplomático de Perú refuerza la posición internacional de Panamá en torno al Canal, un tema clave para la so"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Neutralidad)",
+        "fecha": "2026-12-17T10:02:00.174Z"
+      }
     }
   }
 }
