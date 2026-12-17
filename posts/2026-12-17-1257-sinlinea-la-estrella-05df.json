@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T17:59:25.686Z",
         "actualizado": "2026-12-17T17:59:25.686Z",
-        "contenedorId": null,
+        "contenedorId": "dec7edb5-8977-4791-a74e-08fe43e432da",
         "via": "blotato",
         "hora": "2026-12-17T22:00:00.000Z",
         "huella": "9320ef1c869a896e",
@@ -76,7 +76,11 @@
         "extracto": "El presidente Mulino anunció que todo el aporte anual del Canal de Panamá, recibido en Agua Clara, se destinará a la rec"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Mulino)",
+        "fecha": "2026-12-17T17:59:25.686Z"
+      }
     }
   }
 }
