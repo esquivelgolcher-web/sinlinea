@@ -1,7 +1,7 @@
 {
   "id": "2026-12-16-2048-sinlinea-la-estrella-e91c",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/salida-de-abdul-waked-de-la-lista-clinton-genera-reacciones-de-expresidentes-y-del-alcalde-mizrachi-BO28044498",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-17T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "d9ae9b3d-2d8c-4640-878e-396e398911d7",
+    "permalink": "https://www.instagram.com/p/DhDIQLhFKnQ/",
+    "fecha": "2026-12-17T12:48:25.806Z"
+  },
   "error": null,
   "creado": "2026-12-17T01:48:36.252Z",
-  "actualizado": "2026-12-17T01:50:37.518Z",
+  "actualizado": "2026-12-17T12:48:25.806Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-16-2048-sinlinea-la-estrella-e91c.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-17T01:50:37.518Z",
-        "actualizado": "2026-12-17T01:50:37.518Z",
-        "contenedorId": "d9ae9b3d-2d8c-4640-878e-396e398911d7",
-        "via": "blotato",
-        "hora": "2026-12-17T12:00:00.000Z",
-        "huella": "5c8d8be5f77648e7",
-        "agendaId": "8709255",
-        "extracto": "Después de más de diez años de restricciones financieras, el empresario Abdul Waked y sus empresas ya no figuran en la l"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "d9ae9b3d-2d8c-4640-878e-396e398911d7",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhDIQLhFKnQ/",
+        "fecha": "2026-12-17T12:48:25.806Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
