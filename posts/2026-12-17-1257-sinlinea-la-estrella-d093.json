@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-17T17:59:25.686Z",
         "actualizado": "2026-12-17T17:59:25.686Z",
-        "contenedorId": null,
+        "contenedorId": "3efe10f0-c821-44a5-91b1-402cd8ef49f3",
         "via": "blotato",
         "hora": "2026-12-18T00:30:00.000Z",
         "huella": "e43f76cc174a15ee",
@@ -76,7 +76,11 @@
         "extracto": "El IMA confirmó la cuarta muerte relacionada con las Naviferias en lo que va de esta temporada navideña, esta vez en Tam"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Penonomé)",
+        "fecha": "2026-12-17T17:59:25.686Z"
+      }
     }
   }
 }
