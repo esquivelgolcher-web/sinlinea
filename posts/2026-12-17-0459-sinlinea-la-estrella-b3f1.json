@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-17-0459-sinlinea-la-estrella-b3f1",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/tocumen-aplaza-hasta-enero-la-licitacion-para-remodelar-la-terminal-1-DI28027620",
+    "titulo": "Tocumen aplaza hasta enero la licitación para remodelar la Terminal 1",
+    "publicado": "2026-12-17T03:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Tocumen aplaza a enero licitación para remodelar la Terminal 1",
+  "bajada": "El proyecto de $22.2 millones esperará hasta el 12 de enero tras un retraso de 28 días.",
+  "caption": "La remodelación de la Terminal 1, que aún recibe miles de pasajeros pese a la nueva Terminal 2, tendrá que esperar más tiempo. El aplazamiento retrasa mejoras en electricidad, aire acondicionado y seguridad del aeropuerto. ¿Debería agilizarse este tipo de procesos?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Tocumen",
+    "#Aeropuerto",
+    "#Licitación",
+    "#Infraestructura"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-17-0459-sinlinea-la-estrella-b3f1.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-17-0459-sinlinea-la-estrella-b3f1.jpg",
+    "hash": "3edf2c9effb91c24",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-17T09:59:52.412Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada exterior de una terminal aeroportuera moderna con aviones estacionados, la estructura en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-17T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-17T09:59:28.597Z",
+  "actualizado": "2026-12-17T09:59:28.597Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-b3f1.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x835/0c34/1203d802/none/199516884/VLRJ/airoporto_181-15269276_20261215153806.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-17T09:59:28.597Z"
+  }
+}

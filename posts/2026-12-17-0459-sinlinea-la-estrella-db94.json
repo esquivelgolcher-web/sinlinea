@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-17-0459-sinlinea-la-estrella-db94",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-liderara-crecimiento-regional-pese-a-alertas-en-el-canal-por-el-nino-cepal-IO28048404",
+    "titulo": "Panamá liderará crecimiento regional pese a alertas en el Canal por El Niño: CEPAL",
+    "publicado": "2026-12-17T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Panamá liderará crecimiento económico en Centroamérica en 2026",
+  "bajada": "La Cepal proyecta un 4.5% de expansión para Panamá, pese a riesgos climáticos en el Canal.",
+  "caption": "La economía panameña vuelve a destacar en la región, con un crecimiento muy por encima del promedio latinoamericano. El impulso viene del comercio, la banca y el turismo, aunque persisten riesgos por el fenómeno de El Niño en el Canal. ¿Sientes que este crecimiento se refleja en tu bolsillo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#Cepal",
+    "#Canal",
+    "#Crecimiento"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-17-0459-sinlinea-la-estrella-db94.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-17-0459-sinlinea-la-estrella-db94.jpg",
+    "hash": "9abf790b6fbb7e5d",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-17T09:59:51.215Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista aérea del Canal de Panamá con barcos en tránsito al atardecer, el horizonte de la ciudad en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-17T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-17T09:59:28.597Z",
+  "actualizado": "2026-12-17T09:59:28.597Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-17-0459-sinlinea-la-estrella-db94.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x902/0c50/1203d802/none/199516884/TVEB/view-of-panama-canal-from-depositphotos-342557090-xl_181-15278468_20261216184458.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-17T09:59:28.597Z"
+  }
+}
