@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-17T17:57:07.707Z",
-  "actualizado": "2026-12-17T17:57:07.707Z",
+  "actualizado": "2026-12-17T17:59:25.686Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-1257-sinlinea-la-estrella-d093.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-17T17:57:07.707Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-17T17:59:25.686Z",
+        "actualizado": "2026-12-17T17:59:25.686Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-18T00:30:00.000Z",
+        "huella": "e43f76cc174a15ee",
+        "agendaId": null,
+        "extracto": "El IMA confirmó la cuarta muerte relacionada con las Naviferias en lo que va de esta temporada navideña, esta vez en Tam"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
