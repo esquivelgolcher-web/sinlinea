@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-17-1257-sinlinea-la-estrella-d093",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/lamentable-cuarta-persona-fallece-en-medio-de-las-naviferias-del-ima-FP28053677",
+    "titulo": "Lamentable: cuarta persona fallece en medio de las Naviferias del IMA",
+    "publicado": "2026-12-17T11:45:00.000Z"
+  },
+  "categoria": "SALUD",
+  "titular": "Cuarta persona muere en medio de jornadas de Naviferias del IMA",
+  "bajada": "Un hombre se desmayó en la fila de una Naviferia en Tambo, Penonomé, y falleció pese a atención médica.",
+  "caption": "El IMA confirmó la cuarta muerte relacionada con las Naviferias en lo que va de esta temporada navideña, esta vez en Tambo, Penonomé. El hombre se desmayó mientras esperaba en la fila y murió pese a recibir atención hospitalaria. La cifra reaviva la preocupación por las condiciones de estas jornadas masivas que buscan aliviar el bolsillo de miles de familias. ¿Qué cambios urgentes debería hacer el IMA para proteger a quienes hacen fila?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Naviferias",
+    "#IMA",
+    "#Salud",
+    "#Penonomé"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-17-1257-sinlinea-la-estrella-d093.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-17-1257-sinlinea-la-estrella-d093.jpg",
+    "hash": "b3d70d0013bf9cd2",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-17T17:57:41.101Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fila extensa de personas bajo el sol frente a un puesto de venta navideño tipo feria popular en una comunidad panameña, con carpas y mesas, elemento principal en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-17T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-17T17:57:07.707Z",
+  "actualizado": "2026-12-17T17:57:07.707Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-17-1257-sinlinea-la-estrella-d093.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/0c-2/1203d802/none/199516884/JJTA/whatsapp-image-2026-12-17-at-8-30-49_181-15285916_20261217065433.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-17T17:57:07.707Z"
+  }
+}

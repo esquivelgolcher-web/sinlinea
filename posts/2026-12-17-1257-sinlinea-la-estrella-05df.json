@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-17-1257-sinlinea-la-estrella-05df",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/terremoto-en-panama-mulino-destinara-los-3726-millones-del-canal-a-reconstruir-zonas-afectadas-HP28056357",
+    "titulo": "Terremoto en Panamá: Mulino destinará los $3,726 millones del Canal a reconstruir zonas afectadas",
+    "publicado": "2026-12-17T14:02:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Mulino destinará aporte del Canal a reconstruir zonas del sismo",
+  "bajada": "Los $3,726 millones del Canal se usarán en viviendas, vías, escuelas y hospitales dañados por el terremoto.",
+  "caption": "El presidente Mulino anunció que todo el aporte anual del Canal de Panamá, recibido en Agua Clara, se destinará a la reconstrucción tras el sismo del 9 de octubre. Los fondos cubrirán viviendas, carreteras, puentes, escuelas y hospitales en las zonas afectadas, una vez se apruebe el crédito extraordinario. Para miles de familias de Los Santos, Herrera y Veraguas, este anuncio marca el ritmo de la reconstrucción. ¿Cree que estos recursos llegarán a tiempo a las comunidades más golpeadas?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Terremoto",
+    "#Canal",
+    "#Reconstrucción",
+    "#Mulino"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-17-1257-sinlinea-la-estrella-05df.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-17-1257-sinlinea-la-estrella-05df.jpg",
+    "hash": "40e1cb2633d99420",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-17T17:57:40.358Z"
+  },
+  "ilustracion": {
+    "descripcion": "Esclusas de Agua Clara en Colón con el Canal de Panamá al fondo, el mandatario en plano general de espaldas junto a infraestructura portuaria, en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-17T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-17T17:57:07.707Z",
+  "actualizado": "2026-12-17T17:57:07.707Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-17-1257-sinlinea-la-estrella-05df.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c0/1203d802/none/199516884/AASH/terremoto9octubre-jpeg-15286490-15286490_181-15286490_20261217091126.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-17T17:57:07.707Z"
+  }
+}
