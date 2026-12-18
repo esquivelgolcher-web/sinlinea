@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-0031-sinlinea-la-estrella-4d79",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/dos-denuncias-penales-exigen-investigar-las-cuatro-muertes-en-las-naviferias-del-ima-OM28069250",
+    "titulo": "Dos denuncias penales exigen investigar las cuatro muertes en las Naviferias del IMA",
+    "publicado": "2026-12-18T03:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "DENUNCIAN PENALMENTE AL IMA POR MUERTES EN NAVIFERIAS",
+  "bajada": "Dos abogados piden investigar homicidios culposos y abuso de autoridad del director Nilo Murillo.",
+  "caption": "Las cuatro muertes registradas durante las Naviferias del IMA ya tienen consecuencias legales. Dos denuncias penales piden que el Ministerio Público determine si hubo omisiones de funcionarios en la organización del programa. Las acciones no acusan de antemano, pero buscan respuestas para las familias afectadas. ¿Debe el Estado responder por fallas en operativos masivos como este?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#IMA",
+    "#Naviferias",
+    "#Justicia",
+    "#MinisterioPúblico"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0031-sinlinea-la-estrella-4d79.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0031-sinlinea-la-estrella-4d79.jpg",
+    "hash": "ff64d92501b5384b",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T05:32:17.989Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un juzgado panameño con una balanza de la justicia visible, edificio institucional en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:31:36.589Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-4d79.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x846/0c44/1203d802/none/199516884/RJTJ/ax7i1072_181-15288648_20261217185319.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T05:31:36.589Z"
+  }
+}

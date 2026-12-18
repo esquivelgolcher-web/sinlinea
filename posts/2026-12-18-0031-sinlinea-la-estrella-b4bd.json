@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-0031-sinlinea-la-estrella-b4bd",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/juan-diego-vasquez-denuncia-objeciones-de-miembros-de-rm-contra-vamos-JM28068760",
+    "titulo": "Juan Diego Vásquez denuncia objeciones de miembros de RM contra Vamos",
+    "publicado": "2026-12-18T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "VAMOS DENUNCIA OBJECIONES DE RM A SU FORMACIÓN COMO PARTIDO",
+  "bajada": "El exdiputado Juan Diego Vásquez acusa al partido de gobierno de frenar el proceso ante el Tribunal Electoral.",
+  "caption": "Vamos ya superó el mínimo de firmas exigido por el Tribunal Electoral para constituirse como partido, pero ahora enfrenta objeciones presentadas por miembros de RM, la agrupación que llevó a Mulino a la Presidencia. El exdiputado Vásquez asegura que el movimiento se defenderá ante las instancias correspondientes. ¿Qué tan libre es realmente la competencia política en Panamá?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Política",
+    "#Vamos",
+    "#TribunalElectoral",
+    "#RM"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0031-sinlinea-la-estrella-b4bd.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0031-sinlinea-la-estrella-b4bd.jpg",
+    "hash": "6507d3423a14c788",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T05:32:18.459Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Tribunal Electoral de Panamá con banderas panameñas ondeando, edificio en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:31:36.589Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-b4bd.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-3c0/1203d802/none/199516884/UWTU/vamos-partido_181-15287853_20261217182753.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T05:31:36.589Z"
+  }
+}

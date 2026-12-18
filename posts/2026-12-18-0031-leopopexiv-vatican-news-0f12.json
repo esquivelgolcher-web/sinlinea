@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-18-0031-leopopexiv-vatican-news-0f12",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/patriarch-pizzaballa-makes-christmas-visit-to-holy-family-parish.html",
+    "titulo": "Patriarch Pizzaballa makes Christmas visit to Holy Family Parish",
+    "publicado": "2026-12-17T15:18:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Patriarch Pizzaballa visits Gaza for Christmas",
+  "bajada": "Jerusalem's top Catholic leader to celebrate Mass with Holy Family Parish on Dec 20",
+  "caption": "Cardinal Pierbattista Pizzaballa, Latin Patriarch of Jerusalem, has arrived in the Gaza Strip for his traditional Christmas pastoral visit to Holy Family Parish, accompanied by the Superior General of the Missionaries of Charity. He will meet families, elderly residents, children and local aid workers before celebrating Mass on Sunday, December 20, when parish children will receive First Communion and Confirmation. Source: Vatican News, Dec 17, 2026.",
+  "hashtags": [
+    "#Gaza",
+    "#Christmas",
+    "#HolyFamilyParish",
+    "#Pizzaballa",
+    "#VaticanNews",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0031-leopopexiv-vatican-news-0f12.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0031-leopopexiv-vatican-news-0f12.jpg",
+    "hash": "948112fb1df8e7d9",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-18T05:32:34.105Z"
+  },
+  "ilustracion": {
+    "descripcion": "A modest stone church courtyard in Gaza decorated with a simple nativity scene, a clergyman in dark robes greeting parishioners in the upper right third, left and center open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-18-0031-leopopexiv-vatican-news-0f12.jpg",
+    "hashDescripcion": "d6d4d4f0b4c1d8fe",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-18T05:31:36.589Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:31:36.589Z"
+}

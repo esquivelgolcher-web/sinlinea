@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-0031-sinlinea-la-estrella-1568",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/pago-de-intereses-de-la-deuda-se-duplica-en-cuatro-anos-NM28069307",
+    "titulo": "Pago de intereses de la deuda se duplica en cuatro años",
+    "publicado": "2026-12-18T03:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "INTERESES DE LA DEUDA PÚBLICA SE DUPLICAN EN 4 AÑOS",
+  "bajada": "Pasaron de $1,113 millones en 2022 a $2,534 millones en 2026, según el MEF.",
+  "caption": "El Estado paga cada vez más solo para cubrir intereses de la deuda, dinero que no llega a salud, educación ni infraestructura. Economistas advierten que Panamá recibe tasas como si no tuviera grado de inversión, aunque formalmente lo mantiene. La deuda pública ya suma más de $62 mil millones. ¿Debería el Gobierno frenar el endeudamiento antes de que siga creciendo esta factura?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Deuda",
+    "#Economía",
+    "#MEF",
+    "#Finanzas"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0031-sinlinea-la-estrella-1568.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0031-sinlinea-la-estrella-1568.jpg",
+    "hash": "ed22e2fccec43792",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T05:32:17.391Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del Ministerio de Economía y Finanzas de Panamá con gráficas ascendentes proyectadas sutilmente, edificio en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:31:36.589Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-1568.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1215x802/6c0/1203d802/none/199516884/RTEN/ax7i5992-jpg_181-15286260_20261217165305.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T05:31:36.589Z"
+  }
+}
