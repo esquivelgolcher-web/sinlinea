@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-18T12:55:58.814Z",
-  "actualizado": "2026-12-18T12:55:58.814Z",
+  "actualizado": "2026-12-18T12:58:50.340Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0755-sinlinea-la-estrella-97d4.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-18T12:55:58.814Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-18T12:58:50.340Z",
+        "actualizado": "2026-12-18T12:58:50.340Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-18T22:00:00.000Z",
+        "huella": "4fe85c3a6267096c",
+        "agendaId": null,
+        "extracto": "El Instituto de Meteorología advierte sobre ráfagas que podrían superar los 65 km/h en el Pacífico panameño, además de m"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
