@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-18T05:31:36.589Z",
-  "actualizado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:34:05.016Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-b4bd.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-18T05:31:36.589Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-18T05:34:05.016Z",
+        "actualizado": "2026-12-18T05:34:05.016Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-18T17:00:00.000Z",
+        "huella": "fc62dce00f8122aa",
+        "agendaId": null,
+        "extracto": "Vamos ya superó el mínimo de firmas exigido por el Tribunal Electoral para constituirse como partido, pero ahora enfrent"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
