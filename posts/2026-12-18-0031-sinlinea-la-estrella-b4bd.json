@@ -1,7 +1,7 @@
 {
   "id": "2026-12-18-0031-sinlinea-la-estrella-b4bd",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/juan-diego-vasquez-denuncia-objeciones-de-miembros-de-rm-contra-vamos-JM28068760",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-18T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "fa62d9b8-969c-46ab-9de9-3781f1910483",
+    "permalink": "https://www.instagram.com/p/DhGPmyZIJHx/",
+    "fecha": "2026-12-18T19:39:22.086Z"
+  },
   "error": null,
   "creado": "2026-12-18T05:31:36.589Z",
-  "actualizado": "2026-12-18T05:34:05.016Z",
+  "actualizado": "2026-12-18T19:39:22.086Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-b4bd.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-18T05:34:05.016Z",
-        "actualizado": "2026-12-18T05:34:05.016Z",
-        "contenedorId": "fa62d9b8-969c-46ab-9de9-3781f1910483",
-        "via": "blotato",
-        "hora": "2026-12-18T17:00:00.000Z",
-        "huella": "fc62dce00f8122aa",
-        "agendaId": "8773606",
-        "extracto": "Vamos ya superó el mínimo de firmas exigido por el Tribunal Electoral para constituirse como partido, pero ahora enfrent"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "fa62d9b8-969c-46ab-9de9-3781f1910483",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhGPmyZIJHx/",
+        "fecha": "2026-12-18T19:39:22.086Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
