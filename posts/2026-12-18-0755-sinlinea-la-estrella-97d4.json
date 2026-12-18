@@ -1,7 +1,7 @@
 {
   "id": "2026-12-18-0755-sinlinea-la-estrella-97d4",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/informacion-util/clima-en-panama-pronostico-para-este-viernes-18-de-diciembre-HN28073433",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-18T17:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "b997d9e8-a1b5-45a7-ad5b-b49258e3a8a8",
+    "permalink": "https://www.instagram.com/p/DhGxwrJiXyG/",
+    "fecha": "2026-12-18T23:31:08.979Z"
+  },
   "error": null,
   "creado": "2026-12-18T12:55:58.814Z",
-  "actualizado": "2026-12-18T12:58:50.340Z",
+  "actualizado": "2026-12-18T23:31:08.979Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0755-sinlinea-la-estrella-97d4.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-18T12:58:50.340Z",
-        "actualizado": "2026-12-18T12:58:50.340Z",
-        "contenedorId": "b997d9e8-a1b5-45a7-ad5b-b49258e3a8a8",
-        "via": "blotato",
-        "hora": "2026-12-18T22:00:00.000Z",
-        "huella": "4fe85c3a6267096c",
-        "agendaId": "8786702",
-        "extracto": "El Instituto de Meteorología advierte sobre ráfagas que podrían superar los 65 km/h en el Pacífico panameño, además de m"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "b997d9e8-a1b5-45a7-ad5b-b49258e3a8a8",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhGxwrJiXyG/",
+        "fecha": "2026-12-18T23:31:08.979Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
