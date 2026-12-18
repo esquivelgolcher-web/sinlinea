@@ -1,7 +1,7 @@
 {
   "id": "2026-12-18-0031-sinlinea-la-estrella-1568",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/pago-de-intereses-de-la-deuda-se-duplica-en-cuatro-anos-NM28069307",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-18T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "279335c4-9bc2-4578-adf4-0c859bc334dd",
+    "permalink": "https://www.instagram.com/p/DhFtEWSFpU3/",
+    "fecha": "2026-12-18T12:58:50.340Z"
+  },
   "error": null,
   "creado": "2026-12-18T05:31:36.589Z",
-  "actualizado": "2026-12-18T05:34:05.016Z",
+  "actualizado": "2026-12-18T12:58:50.340Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-1568.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-18T05:34:05.016Z",
-        "actualizado": "2026-12-18T05:34:05.016Z",
-        "contenedorId": "279335c4-9bc2-4578-adf4-0c859bc334dd",
-        "via": "blotato",
-        "hora": "2026-12-18T12:00:00.000Z",
-        "huella": "17a04861da2e4e3f",
-        "agendaId": "8773594",
-        "extracto": "El Estado paga cada vez más solo para cubrir intereses de la deuda, dinero que no llega a salud, educación ni infraestru"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "279335c4-9bc2-4578-adf4-0c859bc334dd",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhFtEWSFpU3/",
+        "fecha": "2026-12-18T12:58:50.340Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
