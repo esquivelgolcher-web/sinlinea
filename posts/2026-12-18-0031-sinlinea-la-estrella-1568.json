@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-18T05:31:36.589Z",
-  "actualizado": "2026-12-18T05:31:36.589Z",
+  "actualizado": "2026-12-18T05:34:05.016Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-1568.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-18T05:31:36.589Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-18T05:34:05.016Z",
+        "actualizado": "2026-12-18T05:34:05.016Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-18T12:00:00.000Z",
+        "huella": "17a04861da2e4e3f",
+        "agendaId": null,
+        "extracto": "El Estado paga cada vez más solo para cubrir intereses de la deuda, dinero que no llega a salud, educación ni infraestru"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
