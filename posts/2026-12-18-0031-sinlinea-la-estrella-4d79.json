@@ -1,7 +1,7 @@
 {
   "id": "2026-12-18-0031-sinlinea-la-estrella-4d79",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/dos-denuncias-penales-exigen-investigar-las-cuatro-muertes-en-las-naviferias-del-ima-OM28069250",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-18T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "78d383bc-ce8b-446d-a0f2-6b9e28face40",
+    "permalink": "https://www.instagram.com/p/DhF-KCpFr41/",
+    "fecha": "2026-12-18T14:55:54.926Z"
+  },
   "error": null,
   "creado": "2026-12-18T05:31:36.589Z",
-  "actualizado": "2026-12-18T05:34:05.016Z",
+  "actualizado": "2026-12-18T14:55:54.926Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-0031-sinlinea-la-estrella-4d79.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-18T05:34:05.016Z",
-        "actualizado": "2026-12-18T05:34:05.016Z",
-        "contenedorId": "78d383bc-ce8b-446d-a0f2-6b9e28face40",
-        "via": "blotato",
-        "hora": "2026-12-18T14:30:00.000Z",
-        "huella": "86ddfbdbfbb8ccc1",
-        "agendaId": "8773602",
-        "extracto": "Las cuatro muertes registradas durante las Naviferias del IMA ya tienen consecuencias legales. Dos denuncias penales pid"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "78d383bc-ce8b-446d-a0f2-6b9e28face40",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhF-KCpFr41/",
+        "fecha": "2026-12-18T14:55:54.926Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
