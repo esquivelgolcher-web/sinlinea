@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-18T05:34:05.016Z",
         "actualizado": "2026-12-18T05:34:05.016Z",
-        "contenedorId": null,
+        "contenedorId": "279335c4-9bc2-4578-adf4-0c859bc334dd",
         "via": "blotato",
         "hora": "2026-12-18T12:00:00.000Z",
         "huella": "17a04861da2e4e3f",
@@ -76,7 +76,11 @@
         "extracto": "El Estado paga cada vez más solo para cubrir intereses de la deuda, dinero que no llega a salud, educación ni infraestru"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Finanzas)",
+        "fecha": "2026-12-18T05:34:05.016Z"
+      }
     }
   }
 }
