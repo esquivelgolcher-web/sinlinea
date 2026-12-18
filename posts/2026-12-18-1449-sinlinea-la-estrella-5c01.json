@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-1449-sinlinea-la-estrella-5c01",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/informacion-util/ifarhu-fija-fecha-limite-para-entregar-documentos-y-mantener-las-becas-en-2027-PN28075965",
+    "titulo": "IFARHU fija fecha límite para entregar documentos y mantener las becas en 2027",
+    "publicado": "2026-12-18T12:34:00.000Z"
+  },
+  "categoria": "EDUCACIÓN",
+  "titular": "IFARHU exige documentos antes del 1 de febrero por becas",
+  "bajada": "Estudiantes con becas y apoyos por discapacidad deben entregar papeles para seguir recibiendo el beneficio.",
+  "caption": "Miles de familias panameñas dependen de estas becas para que sus hijos sigan estudiando. El IFARHU advierte que no presentar el boletín, el recibo de matrícula y otros documentos antes del 1 de febrero puede significar perder el apoyo económico. La entrega se hace en las sucursales según la región educativa, de 8:00 a.m. a 2:00 p.m. ¿Conoces a alguien que deba hacer este trámite?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#IFARHU",
+    "#Becas",
+    "#Educación",
+    "#Estudiantes"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-1449-sinlinea-la-estrella-5c01.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-1449-sinlinea-la-estrella-5c01.jpg",
+    "hash": "a3a2123d8551469f",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T19:49:34.156Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de una sucursal del IFARHU en Panamá con una fila ordenada de personas esperando entregar documentos; el edificio y las personas quedan en el tercio superior derecho, con la zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T19:49:12.293Z",
+  "actualizado": "2026-12-18T19:49:12.293Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-1449-sinlinea-la-estrella-5c01.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/60c0/1203d802/none/199516884/FDKP/ifarhu-becas-15294897-15294897_181-15294897_20261218073652.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T19:49:12.293Z"
+  }
+}
