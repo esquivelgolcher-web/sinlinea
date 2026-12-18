@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-18T05:34:05.016Z",
         "actualizado": "2026-12-18T05:34:05.016Z",
-        "contenedorId": null,
+        "contenedorId": "78d383bc-ce8b-446d-a0f2-6b9e28face40",
         "via": "blotato",
         "hora": "2026-12-18T14:30:00.000Z",
         "huella": "86ddfbdbfbb8ccc1",
@@ -76,7 +76,11 @@
         "extracto": "Las cuatro muertes registradas durante las Naviferias del IMA ya tienen consecuencias legales. Dos denuncias penales pid"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #MinisterioPúblico)",
+        "fecha": "2026-12-18T05:34:05.016Z"
+      }
     }
   }
 }
