@@ -1,7 +1,7 @@
 {
   "id": "2026-12-17-1257-sinlinea-la-estrella-d093",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/lamentable-cuarta-persona-fallece-en-medio-de-las-naviferias-del-ima-FP28053677",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-17T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "3efe10f0-c821-44a5-91b1-402cd8ef49f3",
+    "permalink": "https://www.instagram.com/p/DhEeCAblsMl/",
+    "fecha": "2026-12-18T01:41:06.613Z"
+  },
   "error": null,
   "creado": "2026-12-17T17:57:07.707Z",
-  "actualizado": "2026-12-17T17:59:25.686Z",
+  "actualizado": "2026-12-18T01:41:06.613Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-17-1257-sinlinea-la-estrella-d093.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-17T17:59:25.686Z",
-        "actualizado": "2026-12-17T17:59:25.686Z",
-        "contenedorId": "3efe10f0-c821-44a5-91b1-402cd8ef49f3",
-        "via": "blotato",
-        "hora": "2026-12-18T00:30:00.000Z",
-        "huella": "e43f76cc174a15ee",
-        "agendaId": "8746439",
-        "extracto": "El IMA confirmó la cuarta muerte relacionada con las Naviferias en lo que va de esta temporada navideña, esta vez en Tam"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "3efe10f0-c821-44a5-91b1-402cd8ef49f3",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhEeCAblsMl/",
+        "fecha": "2026-12-18T01:41:06.613Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
