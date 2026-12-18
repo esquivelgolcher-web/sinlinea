@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-18T12:58:50.340Z",
         "actualizado": "2026-12-18T12:58:50.340Z",
-        "contenedorId": null,
+        "contenedorId": "b997d9e8-a1b5-45a7-ad5b-b49258e3a8a8",
         "via": "blotato",
         "hora": "2026-12-18T22:00:00.000Z",
         "huella": "4fe85c3a6267096c",
@@ -76,7 +76,11 @@
         "extracto": "El Instituto de Meteorología advierte sobre ráfagas que podrían superar los 65 km/h en el Pacífico panameño, además de m"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Caribe)",
+        "fecha": "2026-12-18T12:58:50.340Z"
+      }
     }
   }
 }
