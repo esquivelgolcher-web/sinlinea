@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-18-0755-leopopexiv-vatican-news-5111",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "When we encounter Jesus, our hearts open and we experience that sense of wonder which makes us feel loved, called by name and personally involved in His story.",
+    "autor": "Pope Leo XIV",
+    "fuente": "Address to children's branch of Italian Catholic Action (ACR)",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-to-children-be-artists-of-peace-and-friendship.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-to-children-be-artists-of-peace-and-friendship.html",
+    "titulo": "Pope to children: Be artists of peace and friendship - Vatican News",
+    "publicado": "2026-12-18T13:25:07.964+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Address to children's branch of Italian Catholic Action (ACR) · 2026",
+  "caption": "“When we encounter Jesus, our hearts open and we experience that sense of wonder which makes us feel loved, called by name and personally involved in His story.”\n\n— Pope Leo XIV, Address to children's branch of Italian Catholic Action (ACR) (2026)\n\nVia Vatican News, 18 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0755-leopopexiv-vatican-news-5111.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0755-leopopexiv-vatican-news-5111.jpg",
+    "hash": "fa148603fc40620d",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-18T12:56:44.297Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T12:55:58.814Z",
+  "actualizado": "2026-12-18T12:55:58.814Z"
+}

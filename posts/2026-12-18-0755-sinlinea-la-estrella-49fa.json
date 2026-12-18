@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-0755-sinlinea-la-estrella-49fa",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/nilo-murillo-se-pronuncia-sobre-las-denuncias-penales-por-cuatro-muertes-en-las-naviferias-yo-estoy-tranquilo-AN28074206",
+    "titulo": "Nilo Murillo se pronuncia sobre las denuncias penales por cuatro muertes en las Naviferias: ‘Yo estoy tranquilo’",
+    "publicado": "2026-12-18T10:31:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Director del IMA responde a denuncias por muertes en Naviferias",
+  "bajada": "Nilo Murillo dice estar tranquilo ante la investigación del Ministerio Público por los cuatro fallecidos.",
+  "caption": "El director del IMA, Nilo Murillo, habló por primera vez sobre las denuncias penales en su contra tras la muerte de cuatro personas en las Naviferias. Aseguró que está tranquilo y calificó la denuncia de infundada.\n\nEl tema sigue abierto mientras el Ministerio Público investiga qué pasó en La Chorrera, San Miguelito y Coclé.\n\n¿Qué responsabilidad crees que debe asumir el IMA?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#IMA",
+    "#Naviferias",
+    "#MinisterioPúblico",
+    "#SociedadPanameña"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0755-sinlinea-la-estrella-49fa.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0755-sinlinea-la-estrella-49fa.jpg",
+    "hash": "96857d2a25d58494",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T12:56:22.862Z"
+  },
+  "ilustracion": {
+    "descripcion": "Puesto de venta de cajas navideñas en una plaza pública de Panamá, con cajas apiladas y una fila de personas esperando, funcionario con chaleco institucional en el tercio superior derecho, zona izquierda despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T12:55:58.814Z",
+  "actualizado": "2026-12-18T12:55:58.814Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-0755-sinlinea-la-estrella-49fa.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-2c0/1203d802/none/199516884/NHIN/nilomurillo-jpg-15294718-15294718_181-15294718_20261218055305.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T12:55:58.814Z"
+  }
+}

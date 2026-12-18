@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-18-0755-sinlinea-la-estrella-97d4",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/informacion-util/clima-en-panama-pronostico-para-este-viernes-18-de-diciembre-HN28073433",
+    "titulo": "Clima en Panamá: Pronóstico para este viernes 18 de diciembre",
+    "publicado": "2026-12-18T09:08:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Alertan ráfagas de hasta 65 km/h y mar picado en el país",
+  "bajada": "El Imhpa pronostica vientos fuertes en el Pacífico y lluvias en el Caribe para este viernes.",
+  "caption": "El Instituto de Meteorología advierte sobre ráfagas que podrían superar los 65 km/h en el Pacífico panameño, además de mar picado y radiación UV extrema este viernes.\n\nLas autoridades piden precaución a quienes navegan o realizan actividades al aire libre, mientras el Caribe tendrá lluvias intermitentes durante el día.\n\n¿Ya tomaste tus precauciones para hoy?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Clima",
+    "#Imhpa",
+    "#Pacífico",
+    "#Caribe"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0755-sinlinea-la-estrella-97d4.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0755-sinlinea-la-estrella-97d4.jpg",
+    "hash": "2ac169236cf78b51",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-18T12:56:23.403Z"
+  },
+  "ilustracion": {
+    "descripcion": "Costa del Pacífico panameño con olas agitadas y cielo nublado con viento fuerte, bandera ondeando con intensidad en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-18T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T12:55:58.814Z",
+  "actualizado": "2026-12-18T12:55:58.814Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-18-0755-sinlinea-la-estrella-97d4.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/HMDL/elg21-sky-5534319-1920_181-15294593_20261218042413.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-18T12:55:58.814Z"
+  }
+}

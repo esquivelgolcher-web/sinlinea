@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-18-0755-leopopexiv-vatican-news-439c",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-to-children-be-artists-of-peace-and-friendship.html",
+    "titulo": "Pope to children: Be artists of peace and friendship",
+    "publicado": "2026-12-18T12:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope urges children to be 'artists of peace'",
+  "bajada": "Leo XIV meets Italian Catholic Action youth ahead of Christmas",
+  "caption": "Ahead of Christmas, Pope Leo XIV met with young members of Italian Catholic Action, urging them never to lose their sense of wonder at God's love and to use their talents to build a more just and fraternal world. Source: Vatican News, Dec 18, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#Christmas",
+    "#CatholicChurch",
+    "#Peace"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-18-0755-leopopexiv-vatican-news-439c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-18-0755-leopopexiv-vatican-news-439c.jpg",
+    "hash": "594f5369256af297",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-18T12:56:40.062Z"
+  },
+  "ilustracion": {
+    "descripcion": "A quiet Vatican courtyard decorated simply for Advent, with a nativity scene in the foreground; a pope figure in white greets a small group in the upper right third, left and center open.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-18-0755-leopopexiv-vatican-news-439c.jpg",
+    "hashDescripcion": "4154fbae820f9450",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-18T12:55:58.814Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-18T12:55:58.814Z",
+  "actualizado": "2026-12-18T12:55:58.814Z"
+}
