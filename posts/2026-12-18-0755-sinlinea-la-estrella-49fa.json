@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-18T12:58:50.340Z",
         "actualizado": "2026-12-18T12:58:50.340Z",
-        "contenedorId": null,
+        "contenedorId": "559217a3-7364-4c23-b996-a17222a23661",
         "via": "blotato",
         "hora": "2026-12-18T19:30:00.000Z",
         "huella": "a4e756a48b9d1a26",
@@ -76,7 +76,11 @@
         "extracto": "El director del IMA, Nilo Murillo, habló por primera vez sobre las denuncias penales en su contra tras la muerte de cuat"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #SociedadPanameña)",
+        "fecha": "2026-12-18T12:58:50.340Z"
+      }
     }
   }
 }
