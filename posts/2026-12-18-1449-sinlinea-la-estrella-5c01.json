@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-18T19:49:12.293Z",
-  "actualizado": "2026-12-18T19:49:12.293Z",
+  "actualizado": "2026-12-18T19:51:39.940Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-1449-sinlinea-la-estrella-5c01.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-18T19:49:12.293Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-18T19:51:39.940Z",
+        "actualizado": "2026-12-18T19:51:39.940Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-19T00:30:00.000Z",
+        "huella": "36cc368280901b28",
+        "agendaId": null,
+        "extracto": "Miles de familias panameñas dependen de estas becas para que sus hijos sigan estudiando. El IFARHU advierte que no prese"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
