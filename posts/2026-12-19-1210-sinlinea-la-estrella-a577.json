@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-19T17:10:08.339Z",
-  "actualizado": "2026-12-19T17:10:08.339Z",
+  "actualizado": "2026-12-19T17:12:25.958Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-1210-sinlinea-la-estrella-a577.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-19T17:10:08.339Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-19T17:12:25.958Z",
+        "actualizado": "2026-12-19T17:12:25.958Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-19T22:00:00.000Z",
+        "huella": "801eaffe84764978",
+        "agendaId": null,
+        "extracto": "La Casa Wilcox, símbolo del casco urbano de Colón, está tan dañada por años de abandono que el propio presidente reconoc"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
