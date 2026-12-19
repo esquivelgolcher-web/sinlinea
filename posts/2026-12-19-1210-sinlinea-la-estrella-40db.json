@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-19T17:12:25.958Z",
         "actualizado": "2026-12-19T17:12:25.958Z",
-        "contenedorId": null,
+        "contenedorId": "285ba7c0-717d-4281-bb0d-581539967345",
         "via": "blotato",
         "hora": "2026-12-20T00:30:00.000Z",
         "huella": "254eec67a57b3d19",
@@ -76,7 +76,11 @@
         "extracto": "Un juez ordenó detención provisional para tres hombres señalados de participar en el homicidio ocurrido en la barriada L"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Justicia)",
+        "fecha": "2026-12-19T17:12:25.958Z"
+      }
     }
   }
 }
