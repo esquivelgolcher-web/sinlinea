@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-1210-sinlinea-la-estrella-a577",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/casa-wilcox-anos-de-abandono-obligarian-a-demoler-y-reconstruir-el-edificio-HD28091633",
+    "titulo": "Casa Wilcox: años de abandono obligarían a demoler y reconstruir el edificio",
+    "publicado": "2026-12-19T14:24:00.000Z"
+  },
+  "categoria": "CULTURA",
+  "titular": "MULINO ADMITE QUE CASA WILCOX DEBE DEMOLERSE",
+  "bajada": "El presidente dijo que el deterioro obliga a reconstruir el edificio histórico de Colón.",
+  "caption": "La Casa Wilcox, símbolo del casco urbano de Colón, está tan dañada por años de abandono que el propio presidente reconoce que habría que demolerla para volver a construirla. El Gobierno promete mantener los colores originales y terminar la obra antes de que acabe este mandato. ¿Qué otros edificios históricos de Colón crees que necesitan atención urgente?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CasaWilcox",
+    "#Colón",
+    "#PatrimonioHistórico",
+    "#Mulino"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-1210-sinlinea-la-estrella-a577.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-1210-sinlinea-la-estrella-a577.jpg",
+    "hash": "8a110bd5b51ff97b",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T17:10:33.426Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada deteriorada de un edificio histórico colonial en Colón, con andamios y signos de abandono, bañada por luz de atardecer; el edificio ocupa el tercio superior derecho y la zona izquierda y central queda despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T17:10:08.339Z",
+  "actualizado": "2026-12-19T17:10:08.339Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-1210-sinlinea-la-estrella-a577.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-2c-1/1203d802/none/199516884/DMIG/casawilcox-jpg-15302430-15302430_181-15302430_20261219093000.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T17:10:08.339Z"
+  }
+}

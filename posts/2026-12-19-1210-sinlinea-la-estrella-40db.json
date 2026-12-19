@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-1210-sinlinea-la-estrella-40db",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/homicidio-en-veraguas-tres-hombres-quedan-bajo-detencion-provisional-y-buscan-a-otros-dos-sospechosos-OD28091197",
+    "titulo": "Homicidio en Veraguas: Tres hombres quedan bajo detención provisional y buscan a otros dos sospechosos",
+    "publicado": "2026-12-19T14:02:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "TRES DETENIDOS POR HOMICIDIO EN VERAGUAS, BUSCAN A DOS MÁS",
+  "bajada": "La Fiscalía investiga el crimen de un hombre de 53 años en La Forestal, Santiago.",
+  "caption": "Un juez ordenó detención provisional para tres hombres señalados de participar en el homicidio ocurrido en la barriada La Forestal, en Santiago de Veraguas. Las autoridades todavía buscan a otras dos personas vinculadas al caso, que incluye cargos de asociación ilícita para delinquir. ¿Qué medidas crees que hacen falta para frenar la violencia en estas comunidades?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Veraguas",
+    "#Santiago",
+    "#Seguridad",
+    "#Justicia"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-1210-sinlinea-la-estrella-40db.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-1210-sinlinea-la-estrella-40db.jpg",
+    "hash": "bbc57542972fbfdc",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T17:10:33.959Z"
+  },
+  "ilustracion": {
+    "descripcion": "Patrulla policial estacionada frente a una vivienda sencilla en una barriada de Santiago, Veraguas, durante la noche; la patrulla aparece en el tercio superior derecho y la zona izquierda y central queda despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T17:10:08.339Z",
+  "actualizado": "2026-12-19T17:10:08.339Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-1210-sinlinea-la-estrella-40db.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/0c0/0d0/none/199516884/FNLP/laflorestaveraguas-jpg-15302391-15302391_181-15302391_20261219091158.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T17:10:08.339Z"
+  }
+}
