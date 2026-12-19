@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-19T09:24:28.980Z",
         "actualizado": "2026-12-19T09:24:28.980Z",
-        "contenedorId": null,
+        "contenedorId": "f146b48b-4842-463d-a8c5-3593554f70fd",
         "via": "blotato",
         "hora": "2026-12-19T17:00:00.000Z",
         "huella": "e75b057a468e4fe0",
@@ -76,7 +76,11 @@
         "extracto": "La pelea por la inscripción de la Coalición Vamos suma un nuevo capítulo. Una dirigente de Realizando Metas asegura que "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #RM)",
+        "fecha": "2026-12-19T09:24:28.980Z"
+      }
     }
   }
 }
