@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-19T09:24:28.980Z",
         "actualizado": "2026-12-19T09:24:28.980Z",
-        "contenedorId": null,
+        "contenedorId": "b084c247-894c-42ac-b054-48f1189f42e1",
         "via": "blotato",
         "hora": "2026-12-19T12:00:00.000Z",
         "huella": "be9c978c459a78ea",
@@ -76,7 +76,11 @@
         "extracto": "Después de las críticas por las filas y las muertes en las Naviferias, el presidente admitió que el modelo de entrega de"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Mulino)",
+        "fecha": "2026-12-19T09:24:28.980Z"
+      }
     }
   }
 }
