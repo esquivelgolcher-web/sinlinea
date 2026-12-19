@@ -1,7 +1,7 @@
 {
   "id": "2026-12-18-1449-sinlinea-la-estrella-5c01",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/informacion-util/ifarhu-fija-fecha-limite-para-entregar-documentos-y-mantener-las-becas-en-2027-PN28075965",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-18T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "bf1ff336-5d75-45fd-b143-1c59fa17c89b",
+    "permalink": "https://www.instagram.com/p/DhHC19_CYdv/",
+    "fecha": "2026-12-19T02:36:49.842Z"
+  },
   "error": null,
   "creado": "2026-12-18T19:49:12.293Z",
-  "actualizado": "2026-12-18T19:51:39.940Z",
+  "actualizado": "2026-12-19T02:36:49.842Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-18-1449-sinlinea-la-estrella-5c01.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-18T19:51:39.940Z",
-        "actualizado": "2026-12-18T19:51:39.940Z",
-        "contenedorId": "bf1ff336-5d75-45fd-b143-1c59fa17c89b",
-        "via": "blotato",
-        "hora": "2026-12-19T00:30:00.000Z",
-        "huella": "36cc368280901b28",
-        "agendaId": "8805867",
-        "extracto": "Miles de familias panameñas dependen de estas becas para que sus hijos sigan estudiando. El IFARHU advierte que no prese"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "bf1ff336-5d75-45fd-b143-1c59fa17c89b",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhHC19_CYdv/",
+        "fecha": "2026-12-19T02:36:49.842Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
