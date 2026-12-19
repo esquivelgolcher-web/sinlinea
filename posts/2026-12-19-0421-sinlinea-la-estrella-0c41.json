@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-0421-sinlinea-la-estrella-0c41",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/politica/rm-niega-oposicion-a-vamos-pero-defiende-objeciones-contra-su-inscripcion-KC28084907",
+    "titulo": "RM niega oposición a Vamos, pero defiende objeciones contra su inscripción",
+    "publicado": "2026-12-19T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "RM NIEGA OPOSICIÓN A QUE VAMOS SE FORME COMO PARTIDO",
+  "bajada": "Dirigente de RM dice que las objeciones son técnicas y pide que el Tribunal Electoral decida.",
+  "caption": "La pelea por la inscripción de la Coalición Vamos suma un nuevo capítulo. Una dirigente de Realizando Metas asegura que no buscan bloquear al movimiento, sino que se resuelvan dudas técnicas sobre el proceso. El tema cobra peso de cara a las elecciones generales del próximo año. ¿Crees que el Tribunal Electoral debe acelerar esta decisión?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Política",
+    "#TribunalElectoral",
+    "#Elecciones2027",
+    "#RM"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-0421-sinlinea-la-estrella-0c41.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-0421-sinlinea-la-estrella-0c41.jpg",
+    "hash": "d4e74f798be48bab",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T09:22:23.764Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de un edificio institucional con columnas y banderas de Panamá en la zona izquierda despejada; en el tercio superior derecho, una persona con vestimenta formal entrega documentos en una mesa de registro, en plano general.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:21:42.934Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-0c41.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x1597/0c398/1203d802/none/199516884/IRBJ/vamos_181-15298191_20261218154303.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T09:21:42.934Z"
+  }
+}

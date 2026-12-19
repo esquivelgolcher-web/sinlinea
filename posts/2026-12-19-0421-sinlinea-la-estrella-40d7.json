@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-0421-sinlinea-la-estrella-40d7",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/sacrificio-porcino-en-panama-sube-101-hasta-noviembre-y-reses-crecen-40-MC28086903",
+    "titulo": "Sacrificio porcino en Panamá sube 10.1 % hasta noviembre y reses crecen 4.0 %",
+    "publicado": "2026-12-19T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "PRODUCCIÓN PORCINA EN PANAMÁ CRECE 10.1% EN 2026",
+  "bajada": "Sacrificio de cerdos llegó a 686,444 cabezas hasta noviembre, según cifras de la Contraloría.",
+  "caption": "La carne de cerdo que llega a tu mesa tiene cada vez más sello panameño. El sector generó más de 30,000 empleos directos y cubre buena parte del consumo nacional con producción local. En un año de costos altos, este crecimiento también es una noticia para el bolsillo. ¿Notas la diferencia en el precio o la calidad de la carne local?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#Porcicultura",
+    "#Empleo",
+    "#Agro"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-0421-sinlinea-la-estrella-40d7.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-0421-sinlinea-la-estrella-40d7.jpg",
+    "hash": "b215b7325abc59c4",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T09:22:23.210Z"
+  },
+  "ilustracion": {
+    "descripcion": "Granja porcina panameña con corrales y comederos en primer plano despejado; en el tercio superior derecho, un trabajador agropecuario revisa el ganado al amanecer, en plano general sin rostro reconocible.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:21:42.934Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-40d7.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x902/0c50/1203d802/none/199516884/HAIB/cancilleria-de-panama-matadero-cerdo_181-15301458_20261218205821.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T09:21:42.934Z"
+  }
+}

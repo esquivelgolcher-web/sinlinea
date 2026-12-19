@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-19-0421-leopopexiv-vatican-news-5e3c",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/alaska-missionaries-at-the-ends-of-the-earth.html",
+    "titulo": "Alaska: Missionaries at the ends of the Earth",
+    "publicado": "2026-12-18T13:30:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Alaska bishop describes life at Catholicism's edge",
+  "bajada": "Diocese of Fairbanks covers two-thirds of Alaska; some wait over a year for a priest",
+  "caption": "Bishop Steven John Maekawa leads the Diocese of Fairbanks, which spans roughly two-thirds of Alaska. He told Vatican News that in some remote communities, Catholics may wait a year or more for a priest to arrive by snowmobile, boat or small plane to celebrate the sacraments. Source: Vatican News, Dec. 18, 2026.",
+  "hashtags": [
+    "#Alaska",
+    "#Catholic",
+    "#Missionaries",
+    "#VaticanNews",
+    "#Faith"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-0421-leopopexiv-vatican-news-5e3c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-0421-leopopexiv-vatican-news-5e3c.jpg",
+    "hash": "09ad17a2c67663a8",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-19T09:22:38.499Z"
+  },
+  "ilustracion": {
+    "descripcion": "A snow-covered Alaskan landscape with a small plane parked near a frozen river at dusk, a distant wooden chapel visible in the upper right third, left and center open and empty.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-19-0421-leopopexiv-vatican-news-5e3c.jpg",
+    "hashDescripcion": "d39f94a5ae200e97",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-19T09:21:42.934Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:21:42.934Z"
+}

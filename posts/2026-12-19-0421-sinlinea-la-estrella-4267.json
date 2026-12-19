@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-0421-sinlinea-la-estrella-4267",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/vida-y-cultura/eventos/arranca-la-teleton-20-302026-con-una-meta-de-47-millones-para-neonatologia-en-veraguas-los-santos-herrera-y-cocle-GC28086347",
+    "titulo": "Arranca la Teletón 20-30 2026 con una meta de $4.7 millones para neonatología en Veraguas, Los Santos, Herrera y Coclé",
+    "publicado": "2026-12-18T23:54:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "TELETÓN 20-30 BUSCA $4.7 MILLONES PARA NEONATOLOGÍA",
+  "bajada": "La jornada solidaria en Atlapa apoya hospitales de Veraguas, Los Santos, Herrera y Coclé.",
+  "caption": "Desde el Teatro Anayansi, miles de panameños se unen otra vez por una causa que salva vidas: equipar la red de neonatología de las provincias centrales. La meta es ambiciosa, pero cada aporte cuenta para que más bebés tengan una mejor atención al nacer. La jornada sigue este sábado. ¿Ya hiciste tu donación este año?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Teletón",
+    "#Salud",
+    "#Solidaridad",
+    "#Neonatología"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-0421-sinlinea-la-estrella-4267.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-0421-sinlinea-la-estrella-4267.jpg",
+    "hash": "6e7891591ef20f1b",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T09:22:24.373Z"
+  },
+  "ilustracion": {
+    "descripcion": "Interior de un teatro con escenario iluminado y butacas vacías en la zona izquierda despejada; en el tercio superior derecho, un presentador con micrófono habla frente a una pantalla, en plano general sin rostro reconocible.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:21:42.934Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-4267.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1613x1075/0c0/1203d802/none/199516884/TBEB/imgl9392-opq3039414808_181-15301034_20261218190308.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T09:21:42.934Z"
+  }
+}

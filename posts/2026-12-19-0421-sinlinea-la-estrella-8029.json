@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-19-0421-sinlinea-la-estrella-8029",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/gobierno-promete-modernizar-las-naviferias-en-medio-de-la-controversia-BC28084885",
+    "titulo": "Gobierno promete modernizar las Naviferias en medio de la controversia",
+    "publicado": "2026-12-19T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "MULINO PROMETE REPLANTEAR EL MODELO DE LAS NAVIFERIAS",
+  "bajada": "El presidente dijo que el sistema actual está desfasado, tras las muertes registradas este año.",
+  "caption": "Después de las críticas por las filas y las muertes en las Naviferias, el presidente admitió que el modelo de entrega de jamones necesita cambiar. Habló de un esquema de los años sesenta que ya no funciona para el país actual. Aún no hay detalles de cómo ni cuándo se aplicarán los cambios. ¿Qué mejoras le pedirías tú al nuevo sistema?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Naviferias",
+    "#IMA",
+    "#Política",
+    "#Mulino"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-19-0421-sinlinea-la-estrella-8029.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-19-0421-sinlinea-la-estrella-8029.jpg",
+    "hash": "bb4c28970a4942d9",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-19T09:22:22.535Z"
+  },
+  "ilustracion": {
+    "descripcion": "Puesto de venta de alimentos navideños al aire libre con cajas y mostradores vacíos en la zona izquierda; en el tercio superior derecho, una figura con traje formal que representa a un mandatario observa el lugar, de espaldas, sin rostro reconocible.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-19T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:21:42.934Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-8029.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x862/1c60/1203d802/none/199516884/SVES/img-2130-jpg_181-15298206_20261218154227.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-19T09:21:42.934Z"
+  }
+}
