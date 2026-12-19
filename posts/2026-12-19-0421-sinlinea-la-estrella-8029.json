@@ -1,7 +1,7 @@
 {
   "id": "2026-12-19-0421-sinlinea-la-estrella-8029",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/gobierno-promete-modernizar-las-naviferias-en-medio-de-la-controversia-BC28084885",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-19T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "b084c247-894c-42ac-b054-48f1189f42e1",
+    "permalink": "https://www.instagram.com/p/DhIR25DoDxj/",
+    "fecha": "2026-12-19T15:08:41.965Z"
+  },
   "error": null,
   "creado": "2026-12-19T09:21:42.934Z",
-  "actualizado": "2026-12-19T09:24:28.980Z",
+  "actualizado": "2026-12-19T15:08:41.965Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-8029.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-19T09:24:28.980Z",
-        "actualizado": "2026-12-19T09:24:28.980Z",
-        "contenedorId": "b084c247-894c-42ac-b054-48f1189f42e1",
-        "via": "blotato",
-        "hora": "2026-12-19T12:00:00.000Z",
-        "huella": "be9c978c459a78ea",
-        "agendaId": "8831415",
-        "extracto": "Después de las críticas por las filas y las muertes en las Naviferias, el presidente admitió que el modelo de entrega de"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "b084c247-894c-42ac-b054-48f1189f42e1",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhIR25DoDxj/",
+        "fecha": "2026-12-19T15:08:41.965Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
