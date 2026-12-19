@@ -1,7 +1,7 @@
 {
   "id": "2026-12-19-0421-sinlinea-la-estrella-4267",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/vida-y-cultura/eventos/arranca-la-teleton-20-302026-con-una-meta-de-47-millones-para-neonatologia-en-veraguas-los-santos-herrera-y-cocle-GC28086347",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-19T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "cde569bd-5962-4ffa-bc26-44f36209d9af",
+    "permalink": "https://www.instagram.com/p/DhJFSH5iS19/",
+    "fecha": "2026-12-19T22:30:05.771Z"
+  },
   "error": null,
   "creado": "2026-12-19T09:21:42.934Z",
-  "actualizado": "2026-12-19T09:24:28.980Z",
+  "actualizado": "2026-12-19T22:30:05.771Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-4267.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-19T09:24:28.980Z",
-        "actualizado": "2026-12-19T09:24:28.980Z",
-        "contenedorId": "cde569bd-5962-4ffa-bc26-44f36209d9af",
-        "via": "blotato",
-        "hora": "2026-12-19T19:30:00.000Z",
-        "huella": "46544f003948ebae",
-        "agendaId": "8831424",
-        "extracto": "Desde el Teatro Anayansi, miles de panameños se unen otra vez por una causa que salva vidas: equipar la red de neonatolo"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "cde569bd-5962-4ffa-bc26-44f36209d9af",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhJFSH5iS19/",
+        "fecha": "2026-12-19T22:30:05.771Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
