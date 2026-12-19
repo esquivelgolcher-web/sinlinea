@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-19T09:24:28.980Z",
         "actualizado": "2026-12-19T09:24:28.980Z",
-        "contenedorId": null,
+        "contenedorId": "17a7d267-4d22-449e-84b8-1b108b6e2dbc",
         "via": "blotato",
         "hora": "2026-12-19T14:30:00.000Z",
         "huella": "7734df4ec1761c58",
@@ -76,7 +76,11 @@
         "extracto": "La carne de cerdo que llega a tu mesa tiene cada vez más sello panameño. El sector generó más de 30,000 empleos directos"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Agro)",
+        "fecha": "2026-12-19T09:24:28.980Z"
+      }
     }
   }
 }
