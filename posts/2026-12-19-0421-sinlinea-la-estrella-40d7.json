@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-19T09:21:42.934Z",
-  "actualizado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:24:28.980Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-40d7.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-19T09:21:42.934Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-19T09:24:28.980Z",
+        "actualizado": "2026-12-19T09:24:28.980Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-19T14:30:00.000Z",
+        "huella": "7734df4ec1761c58",
+        "agendaId": null,
+        "extracto": "La carne de cerdo que llega a tu mesa tiene cada vez más sello panameño. El sector generó más de 30,000 empleos directos"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
