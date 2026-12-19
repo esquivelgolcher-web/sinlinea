@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-19T09:21:42.934Z",
-  "actualizado": "2026-12-19T09:21:42.934Z",
+  "actualizado": "2026-12-19T09:24:28.980Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-0421-sinlinea-la-estrella-8029.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-19T09:21:42.934Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-19T09:24:28.980Z",
+        "actualizado": "2026-12-19T09:24:28.980Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-19T12:00:00.000Z",
+        "huella": "be9c978c459a78ea",
+        "agendaId": null,
+        "extracto": "Después de las críticas por las filas y las muertes en las Naviferias, el presidente admitió que el modelo de entrega de"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
