@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-19T17:12:25.958Z",
         "actualizado": "2026-12-19T17:12:25.958Z",
-        "contenedorId": null,
+        "contenedorId": "cbc945e8-d10b-4684-be36-a7cfe5200b82",
         "via": "blotato",
         "hora": "2026-12-19T22:00:00.000Z",
         "huella": "801eaffe84764978",
@@ -76,7 +76,11 @@
         "extracto": "La Casa Wilcox, símbolo del casco urbano de Colón, está tan dañada por años de abandono que el propio presidente reconoc"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Mulino)",
+        "fecha": "2026-12-19T17:12:25.958Z"
+      }
     }
   }
 }
