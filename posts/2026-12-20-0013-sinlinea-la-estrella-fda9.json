@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-20T05:15:46.556Z",
         "actualizado": "2026-12-20T05:15:46.556Z",
-        "contenedorId": null,
+        "contenedorId": "2567ae14-affe-49aa-9fa8-b522d329fbf0",
         "via": "blotato",
         "hora": "2026-12-20T17:00:00.000Z",
         "huella": "fcc8da3d00ce2d17",
@@ -76,7 +76,11 @@
         "extracto": "El turismo panameño sigue en ascenso: entre enero y septiembre llegaron más de 2.5 millones de visitantes, un 18.7% más "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Canal)",
+        "fecha": "2026-12-20T05:15:46.556Z"
+      }
     }
   }
 }
