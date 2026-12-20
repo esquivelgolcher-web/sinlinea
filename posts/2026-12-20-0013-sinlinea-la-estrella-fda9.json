@@ -1,7 +1,7 @@
 {
   "id": "2026-12-20-0013-sinlinea-la-estrella-fda9",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/panama-apuesta-por-atraer-mas-cruceros-tras-un-salto-de-269-a-septiembre-MD28096587",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-20T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "2567ae14-affe-49aa-9fa8-b522d329fbf0",
+    "permalink": "https://www.instagram.com/p/DhLZJibFTh5/",
+    "fecha": "2026-12-20T17:55:19.845Z"
+  },
   "error": null,
   "creado": "2026-12-20T05:13:05.360Z",
-  "actualizado": "2026-12-20T05:15:46.556Z",
+  "actualizado": "2026-12-20T17:55:19.845Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-0013-sinlinea-la-estrella-fda9.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-20T05:15:46.556Z",
-        "actualizado": "2026-12-20T05:15:46.556Z",
-        "contenedorId": "2567ae14-affe-49aa-9fa8-b522d329fbf0",
-        "via": "blotato",
-        "hora": "2026-12-20T17:00:00.000Z",
-        "huella": "fcc8da3d00ce2d17",
-        "agendaId": "8870514",
-        "extracto": "El turismo panameño sigue en ascenso: entre enero y septiembre llegaron más de 2.5 millones de visitantes, un 18.7% más "
+      "estado": "publicado",
+      "publicacion": {
+        "id": "2567ae14-affe-49aa-9fa8-b522d329fbf0",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhLZJibFTh5/",
+        "fecha": "2026-12-20T17:55:19.845Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
