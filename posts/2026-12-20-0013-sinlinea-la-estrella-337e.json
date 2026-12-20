@@ -43,11 +43,34 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-20T05:13:05.360Z",
-  "actualizado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:15:46.556Z",
   "plantilla": "escrita",
   "foto": null,
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-20T05:13:05.360Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-20T05:15:46.556Z",
+        "actualizado": "2026-12-20T05:15:46.556Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-20T12:00:00.000Z",
+        "huella": "422acaa4c2718c7e",
+        "agendaId": null,
+        "extracto": "Cuatro exfuncionarios investigados por corrupción cambiaron de cárcel este sábado. Todos permanecen con detención provis"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
