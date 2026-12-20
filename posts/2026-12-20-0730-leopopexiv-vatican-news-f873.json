@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-20-0730-leopopexiv-vatican-news-f873",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-angelus-christmas-truce-ukraine-russia-cuba-detainees-peace.html",
+    "titulo": "Pope welcomes Russia-Ukraine Christmas truce and urges lasting peace",
+    "publicado": "2026-12-20T11:29:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Pope hails Russia-Ukraine Christmas truce",
+  "bajada": "He also welcomed Cuba prisoner releases and urged lasting peace",
+  "caption": "Pope Leo XIV welcomed the announced Christmas truce between Russia and Ukraine, along with the release of prisoners in Cuba, urging further steps toward lasting peace and reconciliation. Source: Vatican News, Dec 20, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#Peace",
+    "#Ukraine",
+    "#Russia",
+    "#Cuba",
+    "#Christmas"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0730-leopopexiv-vatican-news-f873.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0730-leopopexiv-vatican-news-f873.jpg",
+    "hash": "d6d246fb3de3b1d9",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-20T12:30:59.936Z"
+  },
+  "ilustracion": {
+    "descripcion": "Pope Leo XIV stands at a window of the Apostolic Palace overlooking a quiet St Peter's Square at dusk, doves flying in the sky; he is placed in the upper right, left and center areas open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-20-0730-leopopexiv-vatican-news-f873.jpg",
+    "hashDescripcion": "7931935e87721598",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-20T12:30:37.674Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T12:30:37.674Z",
+  "actualizado": "2026-12-20T12:30:37.674Z"
+}

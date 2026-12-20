@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-20-0730-leopopexiv-vatican-news-5d82",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "formato": "frase",
+  "frase": {
+    "texto": "God does not abandon us in the face of evil, but comes to heal our infirmities and to overcome sin and death.",
+    "autor": "Pope Leo XIV",
+    "fuente": "Angelus",
+    "anio": 2026,
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-angelus-fourth-sunday-advent-christmas-hope.html",
+    "origen": "texto"
+  },
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-angelus-fourth-sunday-advent-christmas-hope.html",
+    "titulo": "Pope at Angelus: God never abandons us in the face of evil - Vatican News",
+    "publicado": "2026-12-20T12:11:48.631+01:00"
+  },
+  "categoria": "CULTURA",
+  "titular": "Pope Leo XIV",
+  "bajada": "Angelus · 2026",
+  "caption": "“God does not abandon us in the face of evil, but comes to heal our infirmities and to overcome sin and death.”\n\n— Pope Leo XIV, Angelus (2026)\n\nVia Vatican News, 20 December 2026\n\n#PopeLeoXIV #Vatican #CatholicChurch",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#CatholicChurch"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0730-leopopexiv-vatican-news-5d82.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0730-leopopexiv-vatican-news-5d82.jpg",
+    "hash": "321d3f503cd1a95e",
+    "version": 1,
+    "estilo": "a0a82c85f495517b",
+    "renderizada": "2026-12-20T12:31:02.510Z"
+  },
+  "ilustracion": null,
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T12:30:37.674Z",
+  "actualizado": "2026-12-20T12:30:37.674Z"
+}
