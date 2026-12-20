@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-20T19:25:35.768Z",
         "actualizado": "2026-12-20T19:25:35.768Z",
-        "contenedorId": null,
+        "contenedorId": "2ffe3022-3ac1-4935-9ddb-0c81414518cd",
         "via": "blotato",
         "hora": "2026-12-21T00:30:00.000Z",
         "huella": "df2e09ae1bc963f8",
@@ -76,7 +76,11 @@
         "extracto": "Los apagones y las fallas en el alumbrado público son una de las quejas más frecuentes de los panameños ante la Defensor"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ServiciosPúblicos)",
+        "fecha": "2026-12-20T19:25:35.768Z"
+      }
     }
   }
 }
