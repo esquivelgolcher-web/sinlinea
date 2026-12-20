@@ -1,7 +1,7 @@
 {
   "id": "2026-12-20-0013-sinlinea-la-estrella-bd8c",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/poligrafo/rolando-murgas-sobre-las-victimas-a-37-anos-de-la-invasion-se-trata-mas-que-de-numeros-de-seres-humanos-FC28085918",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-20T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "52d32b4b-b12d-4aa8-8add-38ef0968d55d",
+    "permalink": "https://www.instagram.com/p/DhLHvvDlPUm/",
+    "fecha": "2026-12-20T17:55:19.845Z"
+  },
   "error": null,
   "creado": "2026-12-20T05:13:05.360Z",
-  "actualizado": "2026-12-20T05:15:46.556Z",
+  "actualizado": "2026-12-20T17:55:19.845Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-0013-sinlinea-la-estrella-bd8c.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-20T05:15:46.556Z",
-        "actualizado": "2026-12-20T05:15:46.556Z",
-        "contenedorId": "52d32b4b-b12d-4aa8-8add-38ef0968d55d",
-        "via": "blotato",
-        "hora": "2026-12-20T14:30:00.000Z",
-        "huella": "43e58a45d358383f",
-        "agendaId": "8870513",
-        "extracto": "A más de tres décadas de la invasión de Estados Unidos a Panamá, la Comisión 20 de Diciembre de 1989 enfrenta falta de f"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "52d32b4b-b12d-4aa8-8add-38ef0968d55d",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhLHvvDlPUm/",
+        "fecha": "2026-12-20T17:55:19.845Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
