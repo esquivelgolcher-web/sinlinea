@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-20-1423-sinlinea-la-estrella-44a9",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-crece-61-pero-familias-aun-hacen-filas-por-alimentos-alerta-la-camara-de-comercio-CL28101452",
+    "titulo": "Panamá crece 6.1%, pero familias aún hacen filas por alimentos, alerta la Cámara de Comercio",
+    "publicado": "2026-12-20T15:58:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "ECONOMÍA CRECE 6.1% PERO FAMILIAS SIGUEN EN FILAS",
+  "bajada": "La Cámara de Comercio pide que el crecimiento económico se traduzca en mejores condiciones para los hogares.",
+  "caption": "Panamá creció 6.1% este año y el Canal aportó un récord de B/.3,726 millones al Tesoro. Pero la Cámara de Comercio advierte que esa bonanza no llega a todos: miles de familias todavía hacen fila por alimentos subsidiados en estas fechas. El gremio pide que el dinamismo económico se sienta en la mesa de cada hogar. ¿Sientes que el crecimiento del país ha mejorado tu economía familiar?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Economía",
+    "#CostoDeVida",
+    "#Canal",
+    "#CámaraDeComercio"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-1423-sinlinea-la-estrella-44a9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-1423-sinlinea-la-estrella-44a9.jpg",
+    "hash": "09c44e50c9bc7516",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-20T19:23:45.526Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fila de personas esperando frente a un puesto de venta de alimentos subsidiados en una calle de Panamá, con bolsas de compra, el puesto y la fila en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-20T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T19:23:17.955Z",
+  "actualizado": "2026-12-20T19:23:17.955Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-20-1423-sinlinea-la-estrella-44a9.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/699x466/0c0/0d0/none/199516884/TWER/000dbe6a-f9b4-4959-a8db-735c449e3ad7_181-15305604_20261220085941.webp",
+    "medio": "La Estrella de Panamá",
+    "ancho": 699,
+    "alto": 466
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-20T19:23:17.955Z"
+  }
+}

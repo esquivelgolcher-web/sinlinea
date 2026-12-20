@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-20-1423-sinlinea-la-estrella-bfe9",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/apagones-en-panama-defensoria-instala-mesa-tecnica-para-atender-fallas-electricas-AL28103065",
+    "titulo": "Apagones en Panamá: Defensoría instala mesa técnica para atender fallas eléctricas",
+    "publicado": "2026-12-20T14:49:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "DEFENSORÍA CREA MESA TÉCNICA PARA ATENDER APAGONES",
+  "bajada": "Ángela Russo reunió a distribuidoras eléctricas y la Asamblea para coordinar soluciones a los cortes de luz.",
+  "caption": "Los apagones y las fallas en el alumbrado público son una de las quejas más frecuentes de los panameños ante la Defensoría del Pueblo. Ahora, la institución instaló una mesa técnica con Naturgy, ENSA y la Oficina de Electrificación Rural para buscar soluciones concretas. La idea es identificar qué necesita cada comunidad y exigir respuestas a las distribuidoras. ¿Has sufrido apagones frecuentes en tu zona últimamente?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Apagones",
+    "#Electricidad",
+    "#DefensoríaDelPueblo",
+    "#ServiciosPúblicos"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-1423-sinlinea-la-estrella-bfe9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-1423-sinlinea-la-estrella-bfe9.jpg",
+    "hash": "7e0f35105a8586be",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-20T19:23:46.055Z"
+  },
+  "ilustracion": {
+    "descripcion": "Técnico revisando un poste de tendido eléctrico en una calle residencial de Panamá durante el día, con cables y transformador visibles, ubicado en el tercio superior derecho, resto de la imagen despejado.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-20T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T19:23:17.955Z",
+  "actualizado": "2026-12-20T19:23:17.955Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-20-1423-sinlinea-la-estrella-bfe9.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1024x683/0c0/1203d802/none/199516884/CTGB/reunion-mesa-de-electricidad-2-1024x_181-15305888_20261220101016.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1024,
+    "alto": 683
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-20T19:23:17.955Z"
+  }
+}
