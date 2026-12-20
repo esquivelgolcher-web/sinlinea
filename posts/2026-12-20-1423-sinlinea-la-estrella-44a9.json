@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-20T19:23:17.955Z",
-  "actualizado": "2026-12-20T19:23:17.955Z",
+  "actualizado": "2026-12-20T19:25:35.768Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-1423-sinlinea-la-estrella-44a9.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-20T19:23:17.955Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-20T19:25:35.768Z",
+        "actualizado": "2026-12-20T19:25:35.768Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-20T22:00:00.000Z",
+        "huella": "5324b08b7dbc1c11",
+        "agendaId": null,
+        "extracto": "Panamá creció 6.1% este año y el Canal aportó un récord de B/.3,726 millones al Tesoro. Pero la Cámara de Comercio advie"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
