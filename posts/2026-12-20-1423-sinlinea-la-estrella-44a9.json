@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-20T19:25:35.768Z",
         "actualizado": "2026-12-20T19:25:35.768Z",
-        "contenedorId": null,
+        "contenedorId": "8be8c951-17ce-46fe-ac10-51f9198408fe",
         "via": "blotato",
         "hora": "2026-12-20T22:00:00.000Z",
         "huella": "5324b08b7dbc1c11",
@@ -76,7 +76,11 @@
         "extracto": "Panamá creció 6.1% este año y el Canal aportó un récord de B/.3,726 millones al Tesoro. Pero la Cámara de Comercio advie"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #CámaraDeComercio)",
+        "fecha": "2026-12-20T19:25:35.768Z"
+      }
     }
   }
 }
