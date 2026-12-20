@@ -59,10 +59,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-20T05:15:46.556Z",
         "actualizado": "2026-12-20T05:15:46.556Z",
-        "contenedorId": null,
+        "contenedorId": "cf8923fa-9785-42ae-b1c0-df1f9dafeb04",
         "via": "blotato",
         "hora": "2026-12-20T12:00:00.000Z",
         "huella": "422acaa4c2718c7e",
@@ -70,7 +70,11 @@
         "extracto": "Cuatro exfuncionarios investigados por corrupción cambiaron de cárcel este sábado. Todos permanecen con detención provis"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Ifarhu)",
+        "fecha": "2026-12-20T05:15:46.556Z"
+      }
     }
   }
 }
