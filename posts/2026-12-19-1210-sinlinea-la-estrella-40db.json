@@ -1,7 +1,7 @@
 {
   "id": "2026-12-19-1210-sinlinea-la-estrella-40db",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/homicidio-en-veraguas-tres-hombres-quedan-bajo-detencion-provisional-y-buscan-a-otros-dos-sospechosos-OD28091197",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-19T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "285ba7c0-717d-4281-bb0d-581539967345",
+    "permalink": "https://www.instagram.com/p/DhJnoL7G9Mu/",
+    "fecha": "2026-12-20T01:24:39.598Z"
+  },
   "error": null,
   "creado": "2026-12-19T17:10:08.339Z",
-  "actualizado": "2026-12-19T17:12:25.958Z",
+  "actualizado": "2026-12-20T01:24:39.598Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-19-1210-sinlinea-la-estrella-40db.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-19T17:12:25.958Z",
-        "actualizado": "2026-12-19T17:12:25.958Z",
-        "contenedorId": "285ba7c0-717d-4281-bb0d-581539967345",
-        "via": "blotato",
-        "hora": "2026-12-20T00:30:00.000Z",
-        "huella": "254eec67a57b3d19",
-        "agendaId": "8847970",
-        "extracto": "Un juez ordenó detención provisional para tres hombres señalados de participar en el homicidio ocurrido en la barriada L"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "285ba7c0-717d-4281-bb0d-581539967345",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhJnoL7G9Mu/",
+        "fecha": "2026-12-20T01:24:39.598Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
