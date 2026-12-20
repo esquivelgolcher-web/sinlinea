@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-20-0013-sinlinea-la-estrella-bd8c",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/poligrafo/rolando-murgas-sobre-las-victimas-a-37-anos-de-la-invasion-se-trata-mas-que-de-numeros-de-seres-humanos-FC28085918",
+    "titulo": "Rolando Murgas, sobre las víctimas, a 37 años de la invasión: ‘Se trata. más que de números, de seres humanos’",
+    "publicado": "2026-12-20T03:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Comisión del 20 de Diciembre advierte agotamiento de recursos",
+  "bajada": "A 37 años de la invasión, persisten dudas sobre el número final de víctimas y el futuro de la investigación.",
+  "caption": "A más de tres décadas de la invasión de Estados Unidos a Panamá, la Comisión 20 de Diciembre de 1989 enfrenta falta de fondos y un mandato próximo a vencer. Rolando Murgas insiste en que detrás de cada caso hay personas, no solo cifras. Miles de familias aún esperan respuestas sobre sus seres queridos. ¿Qué papel debe jugar el Estado para cerrar esta herida?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#InvasiónPanamá",
+    "#MemoriaHistórica",
+    "#DerechosHumanos",
+    "#20Diciembre"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0013-sinlinea-la-estrella-bd8c.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0013-sinlinea-la-estrella-bd8c.jpg",
+    "hash": "b5b39e2ede66f7a0",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-20T05:13:37.971Z"
+  },
+  "ilustracion": {
+    "descripcion": "Placa conmemorativa y flores frente a un monumento sencillo en un parque de Ciudad de Panamá, con la estructura en el tercio superior derecho; zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-20T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:13:05.360Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-20-0013-sinlinea-la-estrella-bd8c.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c0/1203d802/none/199516884/BFCN/1r0a9833-jpg_181-15300440_20261219141935.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-20T05:13:05.360Z"
+  }
+}

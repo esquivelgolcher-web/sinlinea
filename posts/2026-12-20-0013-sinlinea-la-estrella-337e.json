@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-20-0013-sinlinea-la-estrella-337e",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/trasladan-a-el-renacer-a-bernardo-meneses-luis-oliva-hector-brands-y-publio-de-gracia-ND28096931",
+    "titulo": "Trasladan a El Renacer a Bernardo Meneses, Luis Oliva, Héctor Brands y Publio De Gracia",
+    "publicado": "2026-12-19T20:35:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "Trasladan a 4 exfuncionarios y otros presos a El Renacer",
+  "bajada": "Meneses, Oliva, Brands y De Gracia fueron movidos junto a 17 reclusos desde La Nueva Joya",
+  "caption": "Cuatro exfuncionarios investigados por corrupción cambiaron de cárcel este sábado. Todos permanecen con detención provisional mientras avanzan los procesos por peculado y manejo irregular de fondos públicos. El traslado se dio junto a otras 17 personas privadas de libertad. ¿Debería haber más transparencia sobre estos procesos?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Justicia",
+    "#Corrupción",
+    "#ElRenacer",
+    "#Ifarhu"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0013-sinlinea-la-estrella-337e.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0013-sinlinea-la-estrella-337e.jpg",
+    "hash": "0d965d03e3e6d4a1",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-20T05:13:37.582Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista exterior de un centro penitenciario rodeado de vegetación tropical en Gamboa, con una torre de vigilancia visible en el tercio superior derecho; la zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-20T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:13:05.360Z",
+  "plantilla": "escrita",
+  "foto": null,
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-20T05:13:05.360Z"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-20-0013-leopopexiv-vatican-news-f017",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/world/news/2026-12/ukraine-cuba-venezuela-prisoner-releases-christmas.html",
+    "titulo": "Ukraine, Cuba and Venezuela: Prisoner releases bring hope at Christmas",
+    "publicado": "2026-12-19T15:56:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Prisoner releases spark hope this Christmas",
+  "bajada": "Ukraine-Russia swap over 3,000 captives; Cuba, Venezuela free 1,700+ detainees",
+  "caption": "As Christmas approaches, thousands of prisoners are returning home. Russia and Ukraine have exchanged more than 3,000 prisoners of war, while Cuba and Venezuela have announced the release of over 1,700 detainees. The Vatican has welcomed these developments as signs of hope for peace and reconciliation. Source: Vatican News, Dec 19, 2026.",
+  "hashtags": [
+    "#Peace",
+    "#Ukraine",
+    "#Cuba",
+    "#Venezuela",
+    "#Christmas",
+    "#VaticanNews",
+    "#Reconciliation"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0013-leopopexiv-vatican-news-f017.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0013-leopopexiv-vatican-news-f017.jpg",
+    "hash": "397afe0399b81b09",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-20T05:13:55.162Z"
+  },
+  "ilustracion": {
+    "descripcion": "A dove flies over a quiet border checkpoint at dawn, empty road in the foreground, small group of silhouetted figures walking toward freedom in the upper right third, left and center open and calm",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-20-0013-leopopexiv-vatican-news-f017.jpg",
+    "hashDescripcion": "ee75d80f394014a1",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-20T05:13:05.360Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:13:05.360Z"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-20-0013-sinlinea-la-estrella-fda9",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-apuesta-por-atraer-mas-cruceros-tras-un-salto-de-269-a-septiembre-MD28096587",
+    "titulo": "Panamá apuesta por atraer más cruceros tras un salto de 26.9% a septiembre",
+    "publicado": "2026-12-20T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Panamá busca consolidarse como destino de cruceros todo el año",
+  "bajada": "La ATP destaca alianza con Royal Caribbean tras crecer 26.9% el turismo de cruceros a septiembre.",
+  "caption": "El turismo panameño sigue en ascenso: entre enero y septiembre llegaron más de 2.5 millones de visitantes, un 18.7% más que el año anterior. La ATP apuesta por una alianza con Royal Caribbean para que los cruceros lleguen todo el año, aprovechando el Canal y los puertos en ambos océanos. Más turistas también significa más empleo e ingresos para comercios locales. ¿Sientes el impacto del turismo en tu zona?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Turismo",
+    "#Economía",
+    "#Cruceros",
+    "#Canal"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-0013-sinlinea-la-estrella-fda9.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-0013-sinlinea-la-estrella-fda9.jpg",
+    "hash": "20c00c280c27ac9a",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-20T05:13:38.424Z"
+  },
+  "ilustracion": {
+    "descripcion": "Barco crucero atracado en un puerto panameño con el Canal de fondo al atardecer, el buque en el tercio superior derecho; zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-20T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:13:05.360Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-20-0013-sinlinea-la-estrella-fda9.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/LWLG/cruise-ship-depositphotos-23146976-x_181-15303837_20261219152823.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-20T05:13:05.360Z"
+  }
+}
