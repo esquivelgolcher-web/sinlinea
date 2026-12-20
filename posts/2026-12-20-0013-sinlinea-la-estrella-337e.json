@@ -1,7 +1,7 @@
 {
   "id": "2026-12-20-0013-sinlinea-la-estrella-337e",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/trasladan-a-el-renacer-a-bernardo-meneses-luis-oliva-hector-brands-y-publio-de-gracia-ND28096931",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-20T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "cf8923fa-9785-42ae-b1c0-df1f9dafeb04",
+    "permalink": "https://www.instagram.com/p/DhK2nibkTWJ/",
+    "fecha": "2026-12-20T12:32:50.785Z"
+  },
   "error": null,
   "creado": "2026-12-20T05:13:05.360Z",
-  "actualizado": "2026-12-20T05:15:46.556Z",
+  "actualizado": "2026-12-20T12:32:50.785Z",
   "plantilla": "escrita",
   "foto": null,
   "aprobacion": {
@@ -54,21 +58,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-20T05:15:46.556Z",
-        "actualizado": "2026-12-20T05:15:46.556Z",
-        "contenedorId": "cf8923fa-9785-42ae-b1c0-df1f9dafeb04",
-        "via": "blotato",
-        "hora": "2026-12-20T12:00:00.000Z",
-        "huella": "422acaa4c2718c7e",
-        "agendaId": "8870510",
-        "extracto": "Cuatro exfuncionarios investigados por corrupción cambiaron de cárcel este sábado. Todos permanecen con detención provis"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "cf8923fa-9785-42ae-b1c0-df1f9dafeb04",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhK2nibkTWJ/",
+        "fecha": "2026-12-20T12:32:50.785Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
