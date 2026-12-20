@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-20T05:13:05.360Z",
-  "actualizado": "2026-12-20T05:13:05.360Z",
+  "actualizado": "2026-12-20T05:15:46.556Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-0013-sinlinea-la-estrella-fda9.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-20T05:13:05.360Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-20T05:15:46.556Z",
+        "actualizado": "2026-12-20T05:15:46.556Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-20T17:00:00.000Z",
+        "huella": "fcc8da3d00ce2d17",
+        "agendaId": null,
+        "extracto": "El turismo panameño sigue en ascenso: entre enero y septiembre llegaron más de 2.5 millones de visitantes, un 18.7% más "
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
