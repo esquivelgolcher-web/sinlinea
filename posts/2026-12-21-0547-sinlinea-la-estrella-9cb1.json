@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-21T10:47:05.112Z",
-  "actualizado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:50:31.702Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-9cb1.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-21T10:47:05.112Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-21T10:50:31.702Z",
+        "actualizado": "2026-12-21T10:50:31.702Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-21T14:30:00.000Z",
+        "huella": "084c7685f5a61397",
+        "agendaId": null,
+        "extracto": "El sistema portuario nacional está a punto de alcanzar una cifra histórica en movimiento de contenedores. Para lograrlo,"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
