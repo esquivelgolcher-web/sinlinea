@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-20-1927-sinlinea-la-estrella-d7bc",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/informacion-util/atencion-jubilados-pagos-por-cheque-se-entregaran-el-martes-22-de-diciembre-debido-al-feriado-BL28107644",
+    "titulo": "¡Atención, jubilados! Pagos por cheque se entregarán el martes 22 de diciembre debido al feriado",
+    "publicado": "2026-12-20T18:20:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "CSS APLAZA PAGO DE CHEQUES A JUBILADOS HASTA EL MARTES",
+  "bajada": "El feriado del 20 de diciembre corrió el calendario; quienes cobran por cheque deberán esperar al 22.",
+  "caption": "Miles de jubilados y pensionados que cobran por cheque tendrán que ajustar sus planes esta semana. La CSS confirmó que, por el feriado del Día de Duelo Nacional, el pago programado para el lunes se moverá al martes 22 de diciembre. Quienes reciben su pago por banco ya lo cobraron desde el viernes. ¿Te afecta este cambio de fecha?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#CSS",
+    "#Jubilados",
+    "#Pensionados",
+    "#ServiciosPúblicos"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-20-1927-sinlinea-la-estrella-d7bc.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-20-1927-sinlinea-la-estrella-d7bc.jpg",
+    "hash": "a9171a40a0ff8f06",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T00:28:12.357Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de una oficina de la Caja de Seguro Social en Panamá con fila de personas mayores esperando afuera, el edificio institucional en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T00:27:45.832Z",
+  "actualizado": "2026-12-21T00:27:45.832Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-20-1927-sinlinea-la-estrella-d7bc.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/33c0/1203d802/none/199516884/QRDH/dinero-15306620-15306620_181-15306620_20261220133204.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T00:27:45.832Z"
+  }
+}
