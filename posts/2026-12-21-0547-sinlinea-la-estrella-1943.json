@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-21T10:50:31.702Z",
         "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": null,
+        "contenedorId": "5b5d7210-3350-495f-be5b-d2a023955bb0",
         "via": "blotato",
         "hora": "2026-12-21T19:30:00.000Z",
         "huella": "31342589b045282b",
@@ -76,7 +76,11 @@
         "extracto": "El Gobierno busca diversificar la economía panameña atrayendo inversión tecnológica de mayor valor agregado. Las convers"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Economía)",
+        "fecha": "2026-12-21T10:50:31.702Z"
+      }
     }
   }
 }
