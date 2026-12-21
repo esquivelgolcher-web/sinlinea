@@ -1,7 +1,7 @@
 {
   "id": "2026-12-21-0547-sinlinea-la-estrella-9cb1",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/puertos-de-panama-se-encaminan-a-cerrar-2026-con-mas-de-10-millones-de-teu-JL28109572",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-21T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "44c1df29-3381-4a0c-852c-cd9e8acae655",
+    "permalink": "https://www.instagram.com/p/DhNsivxFo1p/",
+    "fecha": "2026-12-21T17:07:59.987Z"
+  },
   "error": null,
   "creado": "2026-12-21T10:47:05.112Z",
-  "actualizado": "2026-12-21T10:50:31.702Z",
+  "actualizado": "2026-12-21T17:07:59.987Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-9cb1.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-21T10:50:31.702Z",
-        "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": "44c1df29-3381-4a0c-852c-cd9e8acae655",
-        "via": "blotato",
-        "hora": "2026-12-21T14:30:00.000Z",
-        "huella": "084c7685f5a61397",
-        "agendaId": "8932495",
-        "extracto": "El sistema portuario nacional está a punto de alcanzar una cifra histórica en movimiento de contenedores. Para lograrlo,"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "44c1df29-3381-4a0c-852c-cd9e8acae655",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhNsivxFo1p/",
+        "fecha": "2026-12-21T17:07:59.987Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
