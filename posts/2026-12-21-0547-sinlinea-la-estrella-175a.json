@@ -1,7 +1,7 @@
 {
   "id": "2026-12-21-0547-sinlinea-la-estrella-175a",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/familias-expuestas-al-fuego-que-hay-detras-de-una-realidad-que-persiste-DK28111174",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-21T17:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "89b95fe2-f9e7-47c4-8e9c-c3b0c7e1ff53",
+    "permalink": "https://www.instagram.com/p/DhOgGCaFTQj/",
+    "fecha": "2026-12-21T23:47:04.579Z"
+  },
   "error": null,
   "creado": "2026-12-21T10:47:05.112Z",
-  "actualizado": "2026-12-21T10:50:31.702Z",
+  "actualizado": "2026-12-21T23:47:04.579Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-175a.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-21T10:50:31.702Z",
-        "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": "89b95fe2-f9e7-47c4-8e9c-c3b0c7e1ff53",
-        "via": "blotato",
-        "hora": "2026-12-21T22:00:00.000Z",
-        "huella": "5a43c3f8d99d84fa",
-        "agendaId": "8932514",
-        "extracto": "Perder una vivienda en un incendio no solo deja sin techo: deja sin pertenencias y obliga a empezar de cero. Eliezer Muñ"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "89b95fe2-f9e7-47c4-8e9c-c3b0c7e1ff53",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhOgGCaFTQj/",
+        "fecha": "2026-12-21T23:47:04.579Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
