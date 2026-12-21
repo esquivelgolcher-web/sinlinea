@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-21-1607-sinlinea-la-estrella-3237",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/estados-unidos-revoca-visas-a-cinco-panamenos-por-presuntos-nexos-con-china-PJ28121806",
+    "titulo": "Estados Unidos revoca visas a cinco panameños por presuntos nexos con China",
+    "publicado": "2026-12-21T17:13:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "EE.UU. revoca visas a 5 panameños por nexos con China",
+  "bajada": "Entre los señalados están dos exfuncionarios: de Energía y de la Autoridad Marítima de Panamá.",
+  "caption": "El Departamento de Estado de EE.UU. retiró las visas a cinco panameños, entre ellos dos exfuncionarios públicos, por presuntamente favorecer intereses del Partido Comunista Chino en sectores estratégicos del país. La medida se enmarca en la política de Washington de vigilar la influencia china en infraestructura, energía y telecomunicaciones de la región. ¿Qué opinas de esta decisión de Estados Unidos sobre funcionarios panameños?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#EstadosUnidos",
+    "#China",
+    "#Diplomacia",
+    "#Visas"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-1607-sinlinea-la-estrella-3237.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-1607-sinlinea-la-estrella-3237.jpg",
+    "hash": "effc3fda3f7d58e4",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T21:08:18.949Z"
+  },
+  "ilustracion": {
+    "descripcion": "Edificio de la Embajada de Estados Unidos en la Ciudad de Panamá bajo un cielo despejado, con la bandera ondeando; el edificio ubicado en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T21:07:52.902Z",
+  "actualizado": "2026-12-21T21:07:52.902Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-21-1607-sinlinea-la-estrella-3237.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x808/0c3/1203d802/none/199516884/IUWI/united-states-visa-document-united-d_181-15312772_20261221122818.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T21:07:52.902Z"
+  }
+}
