@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-21-0547-sinlinea-la-estrella-9cb1",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/puertos-de-panama-se-encaminan-a-cerrar-2026-con-mas-de-10-millones-de-teu-JL28109572",
+    "titulo": "Puertos de Panamá se encaminan a cerrar 2026 con más de 10 millones de TEU",
+    "publicado": "2026-12-21T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Panamá cerraría 2026 con récord de 10 millones de TEU",
+  "bajada": "Puertos movieron 9.3 millones de contenedores hasta noviembre y Aduanas amplía horarios.",
+  "caption": "El sistema portuario nacional está a punto de alcanzar una cifra histórica en movimiento de contenedores. Para lograrlo, Aduanas extenderá su horario de atención hasta las 10 de la noche en los principales puertos del país. Más eficiencia logística puede traducirse en más empleo y competitividad para Panamá. ¿Crees que estas medidas bastan para sostener el crecimiento del comercio?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Puertos",
+    "#Comercio",
+    "#Economía",
+    "#Logística"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-0547-sinlinea-la-estrella-9cb1.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-0547-sinlinea-la-estrella-9cb1.jpg",
+    "hash": "a789e216293c1f94",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T10:47:47.564Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista de un puerto panameño con grúas pórtico y contenedores apilados junto al mar; una grúa de carga queda en el tercio superior derecho, con el cielo y el agua despejados a la izquierda y el centro.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:47:05.112Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-9cb1.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/FONG/6ac77586-ea9c-4be3-8a2e-9f48279012a4_181-15307193_20261220145448.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T10:47:05.112Z"
+  }
+}

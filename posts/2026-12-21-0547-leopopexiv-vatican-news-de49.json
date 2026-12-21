@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-21-0547-leopopexiv-vatican-news-de49",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/church/news/2026-12/cardinal-pizzaballa-in-gaza-you-have-not-been-abandoned.html",
+    "titulo": "Cardinal Pizzaballa in Gaza: 'You have not been abandoned'",
+    "publicado": "2026-12-20T14:57:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "Cardinal Pizzaballa leads Christmas Mass for Gaza families",
+  "bajada": "Latin Patriarch presides over First Communion rites amid war, urges hope",
+  "caption": "At the Church of the Holy Family in Gaza, Cardinal Pierbattista Pizzaballa, Latin Patriarch of Jerusalem, celebrated Mass where children received First Communion and Confirmation. He told the community, 'You have not been abandoned,' praying the Christ Child would bring light into their lives 'despite everything.' Source: Vatican News, Dec 20, 2026.",
+  "hashtags": [
+    "#Gaza",
+    "#Christmas",
+    "#Pizzaballa",
+    "#HolyFamily",
+    "#Vatican",
+    "#Faith"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-0547-leopopexiv-vatican-news-de49.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-0547-leopopexiv-vatican-news-de49.jpg",
+    "hash": "38197d9de94ba7b3",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-21T10:48:07.205Z"
+  },
+  "ilustracion": {
+    "descripcion": "Interior of a modest stone church in Gaza, candlelight, rows of empty wooden pews in the clear foreground and center, a bishop figure in white vestments standing near a simple altar in the upper right third, no visible faces, editorial illustration style",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-21-0547-leopopexiv-vatican-news-de49.jpg",
+    "hashDescripcion": "bfb36e2eb484e4e0",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-21T10:47:05.112Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:47:05.112Z"
+}

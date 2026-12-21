@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-21-0547-sinlinea-la-estrella-c071",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/cuatro-paises-se-suman-al-tratado-de-neutralidad-del-canal-de-panama-en-2026-EK28111533",
+    "titulo": "Cuatro países se suman al Tratado de Neutralidad del Canal de Panamá en 2026",
+    "publicado": "2026-12-21T03:00:00.000Z"
+  },
+  "categoria": "POLÍTICA",
+  "titular": "Cuatro países se suman al Tratado de Neutralidad del Canal",
+  "bajada": "Suiza, Singapur, Perú y Guyana respaldaron en 2026 la neutralidad de la vía interoceánica.",
+  "caption": "La estrategia diplomática del Gobierno busca reforzar las garantías internacionales sobre el Canal de Panamá de cara al cincuentenario de los Tratados Torrijos-Carter. Más países respaldando la neutralidad fortalece la posición panameña ante tensiones geopolíticas globales. El canciller confirmó que hay más naciones interesadas en sumarse. ¿Por qué crees que importa este respaldo internacional?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Canal",
+    "#Diplomacia",
+    "#Tratados",
+    "#Neutralidad"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-0547-sinlinea-la-estrella-c071.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-0547-sinlinea-la-estrella-c071.jpg",
+    "hash": "d08fc17cb5ec8336",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T10:47:48.112Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista del Canal de Panamá con un buque de carga cruzando las esclusas al atardecer; el buque queda en el tercio superior derecho, con el cielo y el agua despejados a la izquierda y el centro.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:47:05.112Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-c071.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/KIBG/from-gatun-lake-to-the-depositphotos_181-15308074_20261220171654.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T10:47:05.112Z"
+  }
+}

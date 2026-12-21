@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-21-0547-sinlinea-la-estrella-175a",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/familias-expuestas-al-fuego-que-hay-detras-de-una-realidad-que-persiste-DK28111174",
+    "titulo": "Familias expuestas al fuego: ¿qué hay detrás de una realidad que persiste?",
+    "publicado": "2026-12-21T03:00:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Familias afectadas por incendios aún buscan vivienda estable",
+  "bajada": "Eliezer Muñoz perdió su casa en Curundú y relata la difícil reconstrucción de su hogar.",
+  "caption": "Perder una vivienda en un incendio no solo deja sin techo: deja sin pertenencias y obliga a empezar de cero. Eliezer Muñoz y su familia de siete pasaron ocho días en un estadio habilitado como refugio antes de poder alquilar un pequeño apartamento. Su historia refleja una realidad que enfrentan muchas familias panameñas tras perderlo todo. ¿Qué apoyo crees que necesitan estas familias para recuperarse?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Vivienda",
+    "#Incendios",
+    "#Curundú",
+    "#Sociedad"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-0547-sinlinea-la-estrella-175a.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-0547-sinlinea-la-estrella-175a.jpg",
+    "hash": "ecbf1f64d4c5332e",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T10:47:49.305Z"
+  },
+  "ilustracion": {
+    "descripcion": "Calle de un barrio popular panameño con casas de madera y zinc, una de ellas con marcas de un incendio reciente; la vivienda afectada queda en el tercio superior derecho, con la calle despejada a la izquierda y el centro.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:47:05.112Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-175a.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x1604/0c401/1203d802/none/199516884/AQDF/whatsapp-image-2026-12-20-at-11_181-15305715_20261220165350.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T10:47:05.112Z"
+  }
+}

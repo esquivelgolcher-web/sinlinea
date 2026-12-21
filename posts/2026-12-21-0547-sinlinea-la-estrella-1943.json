@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-21-0547-sinlinea-la-estrella-1943",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/panama-negocia-con-tres-empresas-de-ee-uu-para-impulsar-la-industria-de-semiconductores-en-2027-KL28109298",
+    "titulo": "Panamá negocia con tres empresas de EE.UU. para impulsar la industria de semiconductores en 2027",
+    "publicado": "2026-12-21T05:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Panamá negocia con tres empresas de EE.UU. en semiconductores",
+  "bajada": "Senacyt espera concretar inversión en microelectrónica en el primer trimestre de 2027.",
+  "caption": "El Gobierno busca diversificar la economía panameña atrayendo inversión tecnológica de mayor valor agregado. Las conversaciones con empresas estadounidenses podrían traer nuevas oportunidades laborales si se concretan el próximo año. Aún no hay nombres ni montos confirmados, pero la apuesta ya está en marcha. ¿Qué tan preparado está Panamá para una industria de este tipo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Tecnología",
+    "#Inversión",
+    "#Semiconductores",
+    "#Economía"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-21-0547-sinlinea-la-estrella-1943.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-21-0547-sinlinea-la-estrella-1943.jpg",
+    "hash": "c34c4d5ea97be6a8",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-21T10:47:48.682Z"
+  },
+  "ilustracion": {
+    "descripcion": "Interior de una oficina tecnológica moderna con placas de circuitos y pantallas sobre una mesa; un microchip ampliado aparece en el tercio superior derecho, dejando el resto del espacio despejado.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-21T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:47:05.112Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-1943.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1203x802/0c0/0d0/none/199516884/LBWG/2b7473d2-6f4d-452c-8949-fe690d6d3126_181-15307156_20261220144428.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-21T10:47:05.112Z"
+  }
+}
