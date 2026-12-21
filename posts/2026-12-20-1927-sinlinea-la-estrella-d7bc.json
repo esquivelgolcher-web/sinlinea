@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-21T00:30:26.712Z",
         "actualizado": "2026-12-21T00:30:26.712Z",
-        "contenedorId": null,
+        "contenedorId": "447e0a98-9fcc-480c-adb7-53da09712519",
         "via": "blotato",
         "hora": "2026-12-21T12:00:00.000Z",
         "huella": "1abd700fe1a1b1a5",
@@ -76,7 +76,11 @@
         "extracto": "Miles de jubilados y pensionados que cobran por cheque tendrán que ajustar sus planes esta semana. La CSS confirmó que, "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ServiciosPúblicos)",
+        "fecha": "2026-12-21T00:30:26.712Z"
+      }
     }
   }
 }
