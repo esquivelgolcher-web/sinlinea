@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-21T21:07:52.902Z",
-  "actualizado": "2026-12-21T21:07:52.902Z",
+  "actualizado": "2026-12-21T21:10:10.886Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-1607-sinlinea-la-estrella-3237.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-21T21:07:52.902Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-21T21:10:10.886Z",
+        "actualizado": "2026-12-21T21:10:10.886Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-22T00:30:00.000Z",
+        "huella": "564424220ff92d50",
+        "agendaId": null,
+        "extracto": "El Departamento de Estado de EE.UU. retiró las visas a cinco panameños, entre ellos dos exfuncionarios públicos, por pre"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
