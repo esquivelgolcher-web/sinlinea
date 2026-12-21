@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-21T00:27:45.832Z",
-  "actualizado": "2026-12-21T00:27:45.832Z",
+  "actualizado": "2026-12-21T00:30:26.712Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-1927-sinlinea-la-estrella-d7bc.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-21T00:27:45.832Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-21T00:30:26.712Z",
+        "actualizado": "2026-12-21T00:30:26.712Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-21T12:00:00.000Z",
+        "huella": "1abd700fe1a1b1a5",
+        "agendaId": null,
+        "extracto": "Miles de jubilados y pensionados que cobran por cheque tendrán que ajustar sus planes esta semana. La CSS confirmó que, "
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
