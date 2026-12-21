@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-21T10:50:31.702Z",
         "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": null,
+        "contenedorId": "e10d1077-4c7a-4bae-b9f7-34cbd237dcc6",
         "via": "blotato",
         "hora": "2026-12-21T17:00:00.000Z",
         "huella": "b73e143c84cb2c0a",
@@ -76,7 +76,11 @@
         "extracto": "La estrategia diplomática del Gobierno busca reforzar las garantías internacionales sobre el Canal de Panamá de cara al "
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Neutralidad)",
+        "fecha": "2026-12-21T10:50:31.702Z"
+      }
     }
   }
 }
