@@ -1,7 +1,7 @@
 {
   "id": "2026-12-21-0547-sinlinea-la-estrella-1943",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/panama-negocia-con-tres-empresas-de-ee-uu-para-impulsar-la-industria-de-semiconductores-en-2027-KL28109298",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-21T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "5b5d7210-3350-495f-be5b-d2a023955bb0",
+    "permalink": "https://www.instagram.com/p/DhOO35ZIxnx/",
+    "fecha": "2026-12-21T21:10:10.886Z"
+  },
   "error": null,
   "creado": "2026-12-21T10:47:05.112Z",
-  "actualizado": "2026-12-21T10:50:31.702Z",
+  "actualizado": "2026-12-21T21:10:10.886Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-1943.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-21T10:50:31.702Z",
-        "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": "5b5d7210-3350-495f-be5b-d2a023955bb0",
-        "via": "blotato",
-        "hora": "2026-12-21T19:30:00.000Z",
-        "huella": "31342589b045282b",
-        "agendaId": "8932507",
-        "extracto": "El Gobierno busca diversificar la economía panameña atrayendo inversión tecnológica de mayor valor agregado. Las convers"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "5b5d7210-3350-495f-be5b-d2a023955bb0",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhOO35ZIxnx/",
+        "fecha": "2026-12-21T21:10:10.886Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
