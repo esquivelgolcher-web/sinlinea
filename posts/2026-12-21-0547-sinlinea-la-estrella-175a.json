@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-21T10:50:31.702Z",
         "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": null,
+        "contenedorId": "89b95fe2-f9e7-47c4-8e9c-c3b0c7e1ff53",
         "via": "blotato",
         "hora": "2026-12-21T22:00:00.000Z",
         "huella": "5a43c3f8d99d84fa",
@@ -76,7 +76,11 @@
         "extracto": "Perder una vivienda en un incendio no solo deja sin techo: deja sin pertenencias y obliga a empezar de cero. Eliezer Muñ"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Sociedad)",
+        "fecha": "2026-12-21T10:50:31.702Z"
+      }
     }
   }
 }
