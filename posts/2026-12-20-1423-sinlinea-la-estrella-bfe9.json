@@ -1,7 +1,7 @@
 {
   "id": "2026-12-20-1423-sinlinea-la-estrella-bfe9",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/apagones-en-panama-defensoria-instala-mesa-tecnica-para-atender-fallas-electricas-AL28103065",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-20T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "2ffe3022-3ac1-4935-9ddb-0c81414518cd",
+    "permalink": "https://www.instagram.com/p/DhMMaVKG53w/",
+    "fecha": "2026-12-21T00:39:37.379Z"
+  },
   "error": null,
   "creado": "2026-12-20T19:23:17.955Z",
-  "actualizado": "2026-12-20T19:25:35.768Z",
+  "actualizado": "2026-12-21T00:39:37.379Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-20-1423-sinlinea-la-estrella-bfe9.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-20T19:25:35.768Z",
-        "actualizado": "2026-12-20T19:25:35.768Z",
-        "contenedorId": "2ffe3022-3ac1-4935-9ddb-0c81414518cd",
-        "via": "blotato",
-        "hora": "2026-12-21T00:30:00.000Z",
-        "huella": "df2e09ae1bc963f8",
-        "agendaId": "8900795",
-        "extracto": "Los apagones y las fallas en el alumbrado público son una de las quejas más frecuentes de los panameños ante la Defensor"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "2ffe3022-3ac1-4935-9ddb-0c81414518cd",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhMMaVKG53w/",
+        "fecha": "2026-12-21T00:39:37.379Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
