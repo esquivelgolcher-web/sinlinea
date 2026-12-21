@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-21T10:47:05.112Z",
-  "actualizado": "2026-12-21T10:47:05.112Z",
+  "actualizado": "2026-12-21T10:50:31.702Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-0547-sinlinea-la-estrella-175a.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-21T10:47:05.112Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-21T10:50:31.702Z",
+        "actualizado": "2026-12-21T10:50:31.702Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-21T22:00:00.000Z",
+        "huella": "5a43c3f8d99d84fa",
+        "agendaId": null,
+        "extracto": "Perder una vivienda en un incendio no solo deja sin techo: deja sin pertenencias y obliga a empezar de cero. Eliezer Muñ"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
