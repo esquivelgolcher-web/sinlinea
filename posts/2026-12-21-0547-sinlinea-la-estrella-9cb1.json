@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-21T10:50:31.702Z",
         "actualizado": "2026-12-21T10:50:31.702Z",
-        "contenedorId": null,
+        "contenedorId": "44c1df29-3381-4a0c-852c-cd9e8acae655",
         "via": "blotato",
         "hora": "2026-12-21T14:30:00.000Z",
         "huella": "084c7685f5a61397",
@@ -76,7 +76,11 @@
         "extracto": "El sistema portuario nacional está a punto de alcanzar una cifra histórica en movimiento de contenedores. Para lograrlo,"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Logística)",
+        "fecha": "2026-12-21T10:50:31.702Z"
+      }
     }
   }
 }
