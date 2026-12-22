@@ -1,7 +1,7 @@
 {
   "id": "2026-12-22-0524-sinlinea-la-estrella-9281",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/contrabando-de-cigarrillos-deja-ganancias-de-700-y-lava-narco-en-panama-MJ28128602",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-22T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "10d7750b-dcef-4cb8-b452-062375c198bd",
+    "permalink": "https://www.instagram.com/p/DhQRVlwEWrW/",
+    "fecha": "2026-12-22T19:27:07.210Z"
+  },
   "error": null,
   "creado": "2026-12-22T10:24:19.863Z",
-  "actualizado": "2026-12-22T10:27:06.414Z",
+  "actualizado": "2026-12-22T19:27:07.210Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-22-0524-sinlinea-la-estrella-9281.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-22T10:27:06.414Z",
-        "actualizado": "2026-12-22T10:27:06.414Z",
-        "contenedorId": "10d7750b-dcef-4cb8-b452-062375c198bd",
-        "via": "blotato",
-        "hora": "2026-12-22T14:30:00.000Z",
-        "huella": "64b832ea57b4b298",
-        "agendaId": "8993878",
-        "extracto": "El contrabando de cigarrillos se ha vuelto uno de los negocios más rentables para el crimen organizado en Panamá. Aduana"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "10d7750b-dcef-4cb8-b452-062375c198bd",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhQRVlwEWrW/",
+        "fecha": "2026-12-22T19:27:07.210Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
