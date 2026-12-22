@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-22-1424-leopopexiv-vatican-news-c00f",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-merges-pontifical-academies-of-sciences-and-social-sciences.html",
+    "titulo": "Pope merges Pontifical Academies of Sciences and Social Sciences",
+    "publicado": "2026-12-22T11:09:00.000Z"
+  },
+  "categoria": "INVESTIGACIÓN",
+  "titular": "Pope Leo XIV merges two Vatican science academies",
+  "bajada": "New statutes unite Sciences and Social Sciences academies under one Chancellery",
+  "caption": "Pope Leo XIV has approved new statutes merging the Pontifical Academy of Sciences and the Pontifical Academy of Social Sciences into a single institution. The new body will share a common Chancellery and Secretariat, while keeping two distinct sections—each with its own president—to preserve their separate scientific identities and heritage. Source: Vatican News, Dec 22, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Vatican",
+    "#PontificalAcademy",
+    "#VaticanNews",
+    "#ScienceAndFaith"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-1424-leopopexiv-vatican-news-c00f.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-1424-leopopexiv-vatican-news-c00f.jpg",
+    "hash": "1fa99a9f238116a5",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-22T19:25:10.623Z"
+  },
+  "ilustracion": {
+    "descripcion": "Interior of a Vatican academic hall with classical columns and bookshelves, an ornate papal seal medallion placed in the upper right third, left and center space open and calm.",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-22-1424-leopopexiv-vatican-news-c00f.jpg",
+    "hashDescripcion": "5e0bbdf0643d29be",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-22T19:24:33.639Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-22T19:24:33.639Z",
+  "actualizado": "2026-12-22T19:24:33.639Z"
+}

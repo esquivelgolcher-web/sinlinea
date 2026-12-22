@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-22-1424-sinlinea-la-estrella-9198",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/salario-pretendido-en-panama-cae-a-981-su-nivel-mas-bajo-desde-2021-JI28135268",
+    "titulo": "Salario pretendido en Panamá cae a $981, su nivel más bajo desde 2021",
+    "publicado": "2026-12-22T17:40:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Salario que piden los panameños cae a $981 mensuales",
+  "bajada": "La cifra es la más baja desde 2021 y queda muy por debajo de la inflación del año.",
+  "caption": "Los panameños que buscan trabajo están pidiendo menos dinero que antes, justo cuando todo cuesta más. El salario que esperan ganar bajó casi 10% en el último año, mientras los precios siguen subiendo. La brecha entre lo que la gente necesita y lo que el mercado ofrece se hace más grande. ¿Sientes que tu salario ya no alcanza como antes?",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Empleo",
+    "#Salarios",
+    "#CostoDeVida",
+    "#Economía"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-1424-sinlinea-la-estrella-9198.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-1424-sinlinea-la-estrella-9198.jpg",
+    "hash": "4d1fda3cc5936666",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-22T19:24:55.368Z"
+  },
+  "ilustracion": {
+    "descripcion": "Oficina de reclutamiento con un tablero de ofertas de empleo en segundo plano, una persona revisando anuncios de trabajo en el tercio superior derecho, zona izquierda y central despejada.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-22T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-22T19:24:33.639Z",
+  "actualizado": "2026-12-22T19:24:33.639Z",
+  "plantilla": "escrita",
+  "foto": null,
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-22T19:24:33.639Z"
+  }
+}
