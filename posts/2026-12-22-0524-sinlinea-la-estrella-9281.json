@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-22-0524-sinlinea-la-estrella-9281",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/economia/contrabando-de-cigarrillos-deja-ganancias-de-700-y-lava-narco-en-panama-MJ28128602",
+    "titulo": "Contrabando de cigarrillos deja ganancias de 700 % y lava narco en Panamá",
+    "publicado": "2026-12-22T05:00:00.000Z"
+  },
+  "categoria": "SEGURIDAD",
+  "titular": "CONTRABANDO DE CIGARRILLOS DEJA GANANCIAS DE 700%",
+  "bajada": "Aduanas retuvo $31.6 millones en tabaco ilícito en 2026 y advierte que financia al narcotráfico.",
+  "caption": "El contrabando de cigarrillos se ha vuelto uno de los negocios más rentables para el crimen organizado en Panamá. Aduanas confirma que estas redes usan la venta ilegal de tabaco para lavar dinero del narcotráfico, con márgenes de hasta 700%. Solo este año se decomisaron más de $31 millones en mercancía ilícita. ¿Cree que las autoridades hacen lo suficiente para frenar este negocio?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Contrabando",
+    "#Aduanas",
+    "#Narcotráfico",
+    "#Economía"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-0524-sinlinea-la-estrella-9281.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-0524-sinlinea-la-estrella-9281.jpg",
+    "hash": "95bc6b3293cb2934",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-22T10:24:59.393Z"
+  },
+  "ilustracion": {
+    "descripcion": "Contenedores de carga y cajas de cigarrillos retenidas en una bodega de aduanas panameña, con oficiales revisando la mercancía; el elemento principal queda en el tercio superior derecho, izquierda y centro despejados.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-22T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-22T10:24:19.863Z",
+  "actualizado": "2026-12-22T10:24:19.863Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-22-0524-sinlinea-la-estrella-9281.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/0c0/1203d802/none/199516884/GKKW/imagen-1r0a9395-jpg-1_181-15311737_20261221175650.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-22T10:24:19.863Z"
+  }
+}

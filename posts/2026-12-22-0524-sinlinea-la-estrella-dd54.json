@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-22-0524-sinlinea-la-estrella-dd54",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/la-inversion-inicial-de-la-app-centenario-aumenta-1718-millones-FK28110720",
+    "titulo": "La inversión inicial de la APP Centenario aumenta $171.8 millones",
+    "publicado": "2026-12-22T03:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "INVERSIÓN DE LA APP CENTENARIO SUBE A $439 MILLONES",
+  "bajada": "El valor de referencia aumentó 64% en seis meses tras una nueva adenda a la licitación.",
+  "caption": "El costo inicial para rehabilitar la Autopista Centenario y el corredor Arraiján-La Chorrera casi se duplicó en medio año, según los valores oficiales de la licitación. El compromiso semestral del Estado se mantiene igual, pero la cifra total preocupa por su impacto en las finanzas públicas a 30 años. La entrega de ofertas se movió para febrero de 2027. ¿Qué opina de este aumento en el costo del proyecto?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Centenario",
+    "#Infraestructura",
+    "#APP",
+    "#Economía"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-0524-sinlinea-la-estrella-dd54.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-0524-sinlinea-la-estrella-dd54.jpg",
+    "hash": "876af31e610ec2bc",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-22T10:25:00.169Z"
+  },
+  "ilustracion": {
+    "descripcion": "Vista de la Autopista Centenario con vehículos circulando y maquinaria de construcción al borde de la vía; el elemento principal queda en el tercio superior derecho, izquierda y centro despejados.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-22T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-22T10:24:19.863Z",
+  "actualizado": "2026-12-22T10:24:19.863Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-22-0524-sinlinea-la-estrella-dd54.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/0c-1/1203d802/none/199516884/DRHD/img-20260630-wa0304-181-13812824-202_181-15307638_20261220161315.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-22T10:24:19.863Z"
+  }
+}

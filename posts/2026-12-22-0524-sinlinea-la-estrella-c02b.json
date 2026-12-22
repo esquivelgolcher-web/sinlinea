@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-22-0524-sinlinea-la-estrella-c02b",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/panama-cierra-dos-anos-de-participacion-en-el-consejo-de-seguridad-de-la-onu-EJ28124440",
+    "titulo": "Panamá cierra dos años de participación en el Consejo de Seguridad de la ONU",
+    "publicado": "2026-12-22T03:00:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "PANAMÁ CONCLUYE MANDATO EN EL CONSEJO DE SEGURIDAD DE LA ONU",
+  "bajada": "El país cierra dos años como miembro no permanente del organismo hasta el 31 de diciembre.",
+  "caption": "Panamá finaliza este año su participación de dos años en el Consejo de Seguridad de la ONU, un espacio donde promovió el diálogo, el desarme y la seguridad marítima. El canciller Martínez-Acha pidió además el retorno de los panameños atrapados en la guerra entre Rusia y Ucrania. ¿Cree que esta experiencia fortalece la voz de Panamá en el mundo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ONU",
+    "#Diplomacia",
+    "#Internacional",
+    "#ConsejoDeSeguridad"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-0524-sinlinea-la-estrella-c02b.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-0524-sinlinea-la-estrella-c02b.jpg",
+    "hash": "773e39ce0dafcf20",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-22T10:25:01.640Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del edificio de la sede de la ONU con la bandera de Panamá ondeando junto a otras banderas; el elemento principal queda en el tercio superior derecho, izquierda y centro despejados.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-22T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-22T10:24:19.863Z",
+  "actualizado": "2026-12-22T10:24:19.863Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-22-0524-sinlinea-la-estrella-c02b.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/635x390/0c0/0d0/none/199516884/YXEU/consejo-de-seguridad_181-15313057_20261221130541.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 635,
+    "alto": 390
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-22T10:24:19.863Z"
+  }
+}
