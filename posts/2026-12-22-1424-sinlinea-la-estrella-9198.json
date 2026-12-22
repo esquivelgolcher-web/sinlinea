@@ -59,10 +59,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-22T19:27:07.210Z",
         "actualizado": "2026-12-22T19:27:07.210Z",
-        "contenedorId": null,
+        "contenedorId": "02c2d3e7-496a-4850-942c-ce0fb4d84d9c",
         "via": "blotato",
         "hora": "2026-12-23T00:30:00.000Z",
         "huella": "62bdcf2dd053ea3b",
@@ -70,7 +70,11 @@
         "extracto": "Los panameños que buscan trabajo están pidiendo menos dinero que antes, justo cuando todo cuesta más. El salario que esp"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Economía)",
+        "fecha": "2026-12-22T19:27:07.210Z"
+      }
     }
   }
 }
