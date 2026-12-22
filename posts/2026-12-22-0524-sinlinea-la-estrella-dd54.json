@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-22T10:27:06.414Z",
         "actualizado": "2026-12-22T10:27:06.414Z",
-        "contenedorId": null,
+        "contenedorId": "163400d3-1db3-48f6-ab16-6d588bae7c28",
         "via": "blotato",
         "hora": "2026-12-22T17:00:00.000Z",
         "huella": "2e237d4af365feac",
@@ -76,7 +76,11 @@
         "extracto": "El costo inicial para rehabilitar la Autopista Centenario y el corredor Arraiján-La Chorrera casi se duplicó en medio añ"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Economía)",
+        "fecha": "2026-12-22T10:27:06.414Z"
+      }
     }
   }
 }
