@@ -1,7 +1,7 @@
 {
   "id": "2026-12-21-2143-sinlinea-la-estrella-f9b0",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/mundo/america/escudo-de-las-americas-presidente-mulino-asistira-a-encuentro-en-florida-este-29-de-diciembre-MJ28126794",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-22T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "6f373683-a14f-408d-9949-457fe513e77d",
+    "permalink": "https://www.instagram.com/p/DhQAO9IHGfx/",
+    "fecha": "2026-12-22T14:31:31.358Z"
+  },
   "error": null,
   "creado": "2026-12-22T02:43:33.106Z",
-  "actualizado": "2026-12-22T02:45:31.779Z",
+  "actualizado": "2026-12-22T14:31:31.358Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-21-2143-sinlinea-la-estrella-f9b0.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-22T02:45:31.779Z",
-        "actualizado": "2026-12-22T02:45:31.779Z",
-        "contenedorId": "6f373683-a14f-408d-9949-457fe513e77d",
-        "via": "blotato",
-        "hora": "2026-12-22T12:00:00.000Z",
-        "huella": "eca0cb07b68a81bd",
-        "agendaId": "8978726",
-        "extracto": "El presidente José Raúl Mulino viajará a Florida para participar en una reunión con otros mandatarios de la región, conv"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "6f373683-a14f-408d-9949-457fe513e77d",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhQAO9IHGfx/",
+        "fecha": "2026-12-22T14:31:31.358Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
