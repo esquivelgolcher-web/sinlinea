@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-22T10:24:19.863Z",
-  "actualizado": "2026-12-22T10:24:19.863Z",
+  "actualizado": "2026-12-22T10:27:06.414Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-22-0524-sinlinea-la-estrella-6468.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-22T10:24:19.863Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-22T10:27:06.414Z",
+        "actualizado": "2026-12-22T10:27:06.414Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-22T19:30:00.000Z",
+        "huella": "8fdd91c94875671b",
+        "agendaId": null,
+        "extracto": "Las remesas que llegan a América Latina y el Caribe siguen creciendo, impulsadas por mejores salarios de los migrantes e"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
