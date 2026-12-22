@@ -43,11 +43,34 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-22T19:24:33.639Z",
-  "actualizado": "2026-12-22T19:24:33.639Z",
+  "actualizado": "2026-12-22T19:27:07.210Z",
   "plantilla": "escrita",
   "foto": null,
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-22T19:24:33.639Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-22T19:27:07.210Z",
+        "actualizado": "2026-12-22T19:27:07.210Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-23T00:30:00.000Z",
+        "huella": "62bdcf2dd053ea3b",
+        "agendaId": null,
+        "extracto": "Los panameños que buscan trabajo están pidiendo menos dinero que antes, justo cuando todo cuesta más. El salario que esp"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
