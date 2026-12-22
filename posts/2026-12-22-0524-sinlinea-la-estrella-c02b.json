@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-22T10:27:06.414Z",
         "actualizado": "2026-12-22T10:27:06.414Z",
-        "contenedorId": null,
+        "contenedorId": "a6817362-cfb3-477d-ae81-3e8626874d9b",
         "via": "blotato",
         "hora": "2026-12-22T22:00:00.000Z",
         "huella": "e4530c36003c058c",
@@ -76,7 +76,11 @@
         "extracto": "Panamá finaliza este año su participación de dos años en el Consejo de Seguridad de la ONU, un espacio donde promovió el"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #ConsejoDeSeguridad)",
+        "fecha": "2026-12-22T10:27:06.414Z"
+      }
     }
   }
 }
