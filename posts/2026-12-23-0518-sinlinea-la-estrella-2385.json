@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-23-0518-sinlinea-la-estrella-2385",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/inflacion-urbana-en-su-punto-mas-alto-en-11-anos-se-cuestionan-las-politicas-publicas-DP28143176",
+    "titulo": "Inflación urbana en su punto más alto en 11 años, se cuestionan las políticas públicas",
+    "publicado": "2026-12-23T03:00:00.000Z"
+  },
+  "categoria": "ECONOMÍA",
+  "titular": "Inflación urbana llega a su nivel más alto en 11 años",
+  "bajada": "El indicador se ubicó en 3.3% en septiembre, la cifra más alta desde 2015, según Apede.",
+  "caption": "El costo de vida sigue golpeando el bolsillo de las familias panameñas. Aunque la economía crece a buen ritmo, casi la mitad de los hogares comió menos de tres veces al día este año por falta de dinero. La brecha entre las cifras macroeconómicas y la realidad en la mesa sigue sin cerrarse. ¿Sientes que el crecimiento del país se refleja en tu bolsillo?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Inflación",
+    "#CostoDeVida",
+    "#Economía",
+    "#Apede"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-0518-sinlinea-la-estrella-2385.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-0518-sinlinea-la-estrella-2385.jpg",
+    "hash": "ab709e729e006254",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T10:19:04.000Z"
+  },
+  "ilustracion": {
+    "descripcion": "Góndola de un mercado panameño con etiquetas de precios visibles, canasta básica en primer plano difuminado; el cliente revisando precios queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T09:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:18:32.669Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-2385.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1204x802/1c0/1203d802/none/199516884/OIWE/img-20260728-103806-jpg-1_181-15318410_20261222170201.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T10:18:32.669Z"
+  }
+}

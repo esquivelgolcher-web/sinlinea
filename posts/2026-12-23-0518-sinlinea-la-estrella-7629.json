@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-23-0518-sinlinea-la-estrella-7629",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/mundo/america/la-onu-enfrenta-un-escenario-sin-precedentes-una-secretaria-general-interina-y-el-futuro-incierto-de-america-latina-EP28143799",
+    "titulo": "La ONU enfrenta un escenario sin precedentes: una secretaria general interina y el futuro incierto de América Latina",
+    "publicado": "2026-12-23T03:00:00.000Z"
+  },
+  "categoria": "INTERNACIONAL",
+  "titular": "ONU designa a Catherine Pollard como secretaria general interina",
+  "bajada": "La Asamblea General vota este miércoles tras falta de consenso en el Consejo de Seguridad para el cargo.",
+  "caption": "La ONU vive un momento inédito: por primera vez no logra consenso para elegir a su máximo líder y debe nombrar una figura interina. El embajador panameño ante el organismo explica qué significa esto para América Latina, que aspiraba a ocupar el cargo. La decisión abre dudas sobre el futuro del organismo en 2027. ¿Qué papel debería jugar la región en este proceso?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ONU",
+    "#Internacional",
+    "#AméricaLatina",
+    "#Diplomacia"
+  ],
+  "variante": "rojo",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-0518-sinlinea-la-estrella-7629.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-0518-sinlinea-la-estrella-7629.jpg",
+    "hash": "892d4643667110b1",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T10:19:04.715Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada del edificio de la Asamblea General de la ONU en Nueva York con las banderas de los países miembros ondeando; la sede queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T12:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:18:32.669Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-7629.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1464x802/130c0/1203d802/none/199516884/FEMN/afp-20260923-187519826-v1-highre_181-15323289_20261222173112.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T10:18:32.669Z"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-23-0518-sinlinea-la-estrella-4600",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/vida-y-cultura/cine/clint-eastwood-el-legado-de-una-leyenda-que-transformo-el-cine-de-hollywood-GP28144507",
+    "titulo": "Clint Eastwood: el legado de una leyenda que transformó el cine de Hollywood",
+    "publicado": "2026-12-23T01:12:00.000Z"
+  },
+  "categoria": "CULTURA",
+  "titular": "Muere el actor y cineasta Clint Eastwood a los 96 años",
+  "bajada": "El ícono de Hollywood falleció por causas naturales en su residencia de California, según AP.",
+  "caption": "Clint Eastwood deja un legado de más de siete décadas, desde los westerns hasta películas premiadas con el Óscar como dirigió. Su trabajo marcó a generaciones de cinéfilos en todo el mundo, incluido Panamá. Una era del cine se despide con su partida. ¿Cuál es tu película favorita de Eastwood?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#ClintEastwood",
+    "#Cine",
+    "#Hollywood",
+    "#Cultura"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-0518-sinlinea-la-estrella-4600.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-0518-sinlinea-la-estrella-4600.jpg",
+    "hash": "93be7e2806c95fd6",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T10:19:05.272Z"
+  },
+  "ilustracion": {
+    "descripcion": "Sala de cine clásica con una pantalla iluminada mostrando una silueta de vaquero al atardecer, sin rostros reconocibles; la pantalla queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T14:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:18:32.669Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-4600.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-2c-2/1203d802/none/199516884/CYTJ/afp-20261223-ar-20261223110831-ap-30_181-15324408_20261222202332.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T10:18:32.669Z"
+  }
+}

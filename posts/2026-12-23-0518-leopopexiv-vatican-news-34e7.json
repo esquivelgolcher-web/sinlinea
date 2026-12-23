@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-23-0518-leopopexiv-vatican-news-34e7",
+  "cuenta": "leopopexiv",
+  "estado": "borrador",
+  "fuente": {
+    "medio": "Vatican News",
+    "url": "https://www.vaticannews.va/en/pope/news/2026-12/pope-at-audience-let-us-be-filled-with-wonder-at-baby-jesus.html",
+    "titulo": "Pope at Audience: Let us be filled with wonder at Baby Jesus",
+    "publicado": "2026-12-23T09:40:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Pope Leo XIV: 'Be filled with wonder' this Christmas",
+  "bajada": "In his last Audience before Christmas, the Pope reflects on the meaning of Christ's birth",
+  "caption": "At his final General Audience before Christmas, Pope Leo XIV invited the faithful to rediscover a sense of wonder at the birth of Jesus, reflecting on the deeper meaning of the holiday. Source: Vatican News, Dec 23, 2026.",
+  "hashtags": [
+    "#PopeLeoXIV",
+    "#Christmas",
+    "#Vatican",
+    "#GeneralAudience",
+    "#Advent"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-0518-leopopexiv-vatican-news-34e7.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-0518-leopopexiv-vatican-news-34e7.jpg",
+    "hash": "e615075fd0627949",
+    "version": 11,
+    "estilo": "b18ca074001a6ad6",
+    "renderizada": "2026-12-23T10:19:22.490Z"
+  },
+  "ilustracion": {
+    "descripcion": "St Peter's Square decorated for Christmas, a nativity scene softly lit in the foreground; the Pope stands at a podium in the upper right third, left and center areas open and uncluttered",
+    "usar": true,
+    "ruta": "public/ilus/2026-12-23-0518-leopopexiv-vatican-news-34e7.jpg",
+    "hashDescripcion": "b3e442cae26f5da4",
+    "proveedor": "gemini",
+    "modelo": "gemini-3.1-flash-lite-image",
+    "generada": "2026-12-23T10:18:32.669Z",
+    "error": null
+  },
+  "programado": null,
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:18:32.669Z"
+}

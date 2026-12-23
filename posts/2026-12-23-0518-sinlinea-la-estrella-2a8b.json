@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-23-0518-sinlinea-la-estrella-2a8b",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/vida-y-cultura/cultura/2026-un-ano-de-despedidas-para-la-cultura-panamena-estos-son-sus-protagonistas-HP28142858",
+    "titulo": "2026, un año de despedidas para la cultura panameña: estos son sus protagonistas",
+    "publicado": "2026-12-23T03:00:00.000Z"
+  },
+  "categoria": "CULTURA",
+  "titular": "Panamá despide a referentes de la cultura durante 2026",
+  "bajada": "Teatro, música típica, periodismo y gastronomía perdieron a figuras que marcaron la identidad nacional.",
+  "caption": "Este año el país dijo adiós a nombres como Agustín Clément, Griselda López y Bertha de Peláez, quienes dejaron huella en distintas disciplinas artísticas. Sus trayectorias ayudaron a construir la identidad cultural panameña que hoy se reconoce dentro y fuera del país. Un repaso necesario para no olvidar su aporte. ¿Cuál de estas figuras marcó tu vida?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Cultura",
+    "#Homenaje",
+    "#ArtePanameño",
+    "#2026"
+  ],
+  "variante": "amarillo",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-0518-sinlinea-la-estrella-2a8b.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-0518-sinlinea-la-estrella-2a8b.jpg",
+    "hash": "712d14fe93ebace4",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T10:19:05.860Z"
+  },
+  "ilustracion": {
+    "descripcion": "Teatro Nacional de Panamá iluminado de noche con las butacas vacías en primer plano; la fachada del teatro queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T17:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:18:32.669Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-2a8b.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1200x800/-2c0/1203d802/none/199516884/BCVA/homenajes-2026-jpg-15322611-15322611_181-15322611_20261222164608.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T10:18:32.669Z"
+  }
+}
