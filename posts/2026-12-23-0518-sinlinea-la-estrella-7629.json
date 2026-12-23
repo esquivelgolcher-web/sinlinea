@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:22:07.562Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-7629.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-23T10:18:32.669Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-23T10:22:07.562Z",
+        "actualizado": "2026-12-23T10:22:07.562Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-23T17:00:00.000Z",
+        "huella": "fb78eb4364a0a831",
+        "agendaId": null,
+        "extracto": "La ONU vive un momento inédito: por primera vez no logra consenso para elegir a su máximo líder y debe nombrar una figur"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
