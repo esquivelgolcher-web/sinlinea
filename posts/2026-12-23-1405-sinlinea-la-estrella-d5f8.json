@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-23-1405-sinlinea-la-estrella-d5f8",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/informacion-util/meduca-habilita-90-sedes-para-el-programa-de-recuperacion-academica-2026-DP28148038",
+    "titulo": "Meduca habilita 90 sedes para el Programa de Recuperación Académica 2026",
+    "publicado": "2026-12-23T14:04:00.000Z"
+  },
+  "categoria": "EDUCACIÓN",
+  "titular": "Meduca abre 90 sedes para recuperación académica 2026",
+  "bajada": "Inscripciones del 22 al 30 de diciembre; clases inician el 4 de enero, B/.7 por materia.",
+  "caption": "El Ministerio de Educación habilitó 90 sedes en todo el país para que estudiantes que quedaron con materias pendientes puedan recuperarlas antes de iniciar el nuevo año escolar. El programa cuesta B/.7 por asignatura y las clases se extenderán hasta inicios de febrero. Para muchas familias esta es una segunda oportunidad para que sus hijos no pierdan el año. ¿Conoces a algún estudiante que necesite este programa?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Meduca",
+    "#Educación",
+    "#RecuperaciónAcadémica",
+    "#Estudiantes"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-23-1405-sinlinea-la-estrella-d5f8.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-23-1405-sinlinea-la-estrella-d5f8.jpg",
+    "hash": "c10f653d41233c83",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T19:05:49.254Z"
+  },
+  "ilustracion": {
+    "descripcion": "Fachada de una escuela pública panameña con estudiantes caminando hacia la entrada, el edificio escolar en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T19:30:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T19:05:30.645Z",
+  "actualizado": "2026-12-23T19:05:30.645Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-23-1405-sinlinea-la-estrella-d5f8.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1270x802/67c1/1203d802/none/199516884/KTWB/estudiantes-panama-15325548-15325548_181-15325548_20261223091016.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1200,
+    "alto": 800
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T19:05:30.645Z"
+  }
+}
