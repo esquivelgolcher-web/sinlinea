@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-23T10:22:07.562Z",
         "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": null,
+        "contenedorId": "6e5ae9a3-50de-46f0-ba39-745e2481702a",
         "via": "blotato",
         "hora": "2026-12-23T22:00:00.000Z",
         "huella": "ce1614e7498eaed5",
@@ -76,7 +76,11 @@
         "extracto": "Este año el país dijo adiós a nombres como Agustín Clément, Griselda López y Bertha de Peláez, quienes dejaron huella en"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #2026)",
+        "fecha": "2026-12-23T10:22:07.562Z"
+      }
     }
   }
 }
