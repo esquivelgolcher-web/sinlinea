@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-22-2027-sinlinea-la-estrella-85b8",
+  "cuenta": "sinlinea",
+  "estado": "programado",
+  "fuente": {
+    "medio": "La Estrella de Panamá",
+    "url": "https://www.laestrella.com.pa/panama/nacional/tenian-carros-y-cobraban-ayuda-social-cruce-con-la-attt-y-mides-destapa-inconsistencia-GI28137661",
+    "titulo": "¿Tenían carros y cobraban ayuda social? Cruce con la ATTT y Mides destapa inconsistencia",
+    "publicado": "2026-12-22T17:19:00.000Z"
+  },
+  "categoria": "SOCIEDAD",
+  "titular": "Mides halla beneficiarios con carros y cupos de taxi",
+  "bajada": "Cruce con la ATTT detectó inconsistencias; afectados podrán presentar descargos antes de ser excluidos",
+  "caption": "El Mides cruzó por primera vez sus registros con la ATTT y encontró beneficiarios de ayudas sociales que tienen varios vehículos o cupos de taxi y buses a su nombre. La ministra explicó que esto no implica expulsión automática: hay un proceso de separación temporal mientras se revisan los casos. La medida busca que el dinero del Estado llegue a quienes realmente lo necesitan. ¿Crees que estos controles deberían aplicarse a todos los programas sociales?\n\nFoto: La Estrella de Panamá",
+  "hashtags": [
+    "#Panamá",
+    "#SinLínea",
+    "#Mides",
+    "#AyudaSocial",
+    "#ATTT",
+    "#Transparencia"
+  ],
+  "variante": "negro",
+  "imagen": {
+    "ruta": "public/img/2026-12-22-2027-sinlinea-la-estrella-85b8.jpg",
+    "url": "https://esquivelgolcher-web.github.io/sinlinea/img/2026-12-22-2027-sinlinea-la-estrella-85b8.jpg",
+    "hash": "4f789ee1ef77155f",
+    "version": 1,
+    "estilo": "314475f960e9108f",
+    "renderizada": "2026-12-23T01:28:00.018Z"
+  },
+  "ilustracion": {
+    "descripcion": "Oficina de atención al público del Ministerio de Desarrollo Social con fila de personas esperando trámites, un funcionario revisando documentos en un escritorio queda en el tercio superior derecho, zona izquierda y central despejadas.",
+    "usar": false,
+    "ruta": null,
+    "hashDescripcion": null,
+    "proveedor": null,
+    "modelo": null,
+    "generada": null,
+    "error": null
+  },
+  "programado": "2026-12-23T07:00:00-05:00",
+  "publicacion": null,
+  "error": null,
+  "creado": "2026-12-23T01:27:35.632Z",
+  "actualizado": "2026-12-23T01:27:35.632Z",
+  "plantilla": "escrita",
+  "foto": {
+    "ruta": "fotos/2026-12-22-2027-sinlinea-la-estrella-85b8.jpg",
+    "origen": "https://www.laestrella.com.pa/binrepository/1116x744/0c-58/1203d802/none/199516884/EXFS/f9aa8fdc-8968-40ff-9e59-d6e96b8bf67e_181-15320102_20261222122718.jpg",
+    "medio": "La Estrella de Panamá",
+    "ancho": 1116,
+    "alto": 744
+  },
+  "aprobacion": {
+    "modo": "automatico",
+    "fecha": "2026-12-23T01:27:35.632Z"
+  }
+}
