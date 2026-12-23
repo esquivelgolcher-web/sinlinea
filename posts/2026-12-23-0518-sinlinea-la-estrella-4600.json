@@ -65,10 +65,10 @@
       "error": null,
       "intento": {
         "n": 1,
-        "fase": "agendando",
+        "fase": "agendado",
         "inicio": "2026-12-23T10:22:07.562Z",
         "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": null,
+        "contenedorId": "228286ed-b4f9-4704-bb84-6dc6e2c912ec",
         "via": "blotato",
         "hora": "2026-12-23T19:30:00.000Z",
         "huella": "7c0f070196a4d75f",
@@ -76,7 +76,11 @@
         "extracto": "Clint Eastwood deja un legado de más de siete décadas, desde los westerns hasta películas premiadas con el Óscar como di"
       },
       "omitido": null,
-      "espera": null
+      "espera": null,
+      "nota": {
+        "mensaje": "caption recortado a 5 hashtags por Blotato (se quitaron #Cultura)",
+        "fecha": "2026-12-23T10:22:07.562Z"
+      }
     }
   }
 }
