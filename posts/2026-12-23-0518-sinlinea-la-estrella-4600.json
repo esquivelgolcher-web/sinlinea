@@ -1,7 +1,7 @@
 {
   "id": "2026-12-23-0518-sinlinea-la-estrella-4600",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/vida-y-cultura/cine/clint-eastwood-el-legado-de-una-leyenda-que-transformo-el-cine-de-hollywood-GP28144507",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T14:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "228286ed-b4f9-4704-bb84-6dc6e2c912ec",
+    "permalink": "https://www.instagram.com/p/DhTYduLmK7d/",
+    "fecha": "2026-12-23T21:12:42.726Z"
+  },
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:22:07.562Z",
+  "actualizado": "2026-12-23T21:12:42.726Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-4600.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T10:22:07.562Z",
-        "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": "228286ed-b4f9-4704-bb84-6dc6e2c912ec",
-        "via": "blotato",
-        "hora": "2026-12-23T19:30:00.000Z",
-        "huella": "7c0f070196a4d75f",
-        "agendaId": "9055134",
-        "extracto": "Clint Eastwood deja un legado de más de siete décadas, desde los westerns hasta películas premiadas con el Óscar como di"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "228286ed-b4f9-4704-bb84-6dc6e2c912ec",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhTYduLmK7d/",
+        "fecha": "2026-12-23T21:12:42.726Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
