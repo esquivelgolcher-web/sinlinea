@@ -1,7 +1,7 @@
 {
   "id": "2026-12-22-2027-sinlinea-la-estrella-85b8",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/tenian-carros-y-cobraban-ayuda-social-cruce-con-la-attt-y-mides-destapa-inconsistencia-GI28137661",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T07:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "6a3380a2-eccf-4397-9626-f42013fe4a52",
+    "permalink": "https://www.instagram.com/p/DhSlBlem23d/",
+    "fecha": "2026-12-23T15:41:14.701Z"
+  },
   "error": null,
   "creado": "2026-12-23T01:27:35.632Z",
-  "actualizado": "2026-12-23T01:30:03.284Z",
+  "actualizado": "2026-12-23T15:41:14.701Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-22-2027-sinlinea-la-estrella-85b8.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T01:30:03.284Z",
-        "actualizado": "2026-12-23T01:30:03.284Z",
-        "contenedorId": "6a3380a2-eccf-4397-9626-f42013fe4a52",
-        "via": "blotato",
-        "hora": "2026-12-23T12:00:00.000Z",
-        "huella": "a4e31fec465cea82",
-        "agendaId": "9036882",
-        "extracto": "El Mides cruzó por primera vez sus registros con la ATTT y encontró beneficiarios de ayudas sociales que tienen varios v"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "6a3380a2-eccf-4397-9626-f42013fe4a52",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhSlBlem23d/",
+        "fecha": "2026-12-23T15:41:14.701Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
