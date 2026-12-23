@@ -1,7 +1,7 @@
 {
   "id": "2026-12-23-0518-sinlinea-la-estrella-7629",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/mundo/america/la-onu-enfrenta-un-escenario-sin-precedentes-una-secretaria-general-interina-y-el-futuro-incierto-de-america-latina-EP28143799",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T12:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "36feed76-a602-4f69-b61e-8a983e2ce30f",
+    "permalink": "https://www.instagram.com/p/DhTHm1Qle_z/",
+    "fecha": "2026-12-23T19:07:49.346Z"
+  },
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:22:07.562Z",
+  "actualizado": "2026-12-23T19:07:49.346Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-7629.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T10:22:07.562Z",
-        "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": "36feed76-a602-4f69-b61e-8a983e2ce30f",
-        "via": "blotato",
-        "hora": "2026-12-23T17:00:00.000Z",
-        "huella": "fb78eb4364a0a831",
-        "agendaId": "9055132",
-        "extracto": "La ONU vive un momento inédito: por primera vez no logra consenso para elegir a su máximo líder y debe nombrar una figur"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "36feed76-a602-4f69-b61e-8a983e2ce30f",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhTHm1Qle_z/",
+        "fecha": "2026-12-23T19:07:49.346Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
