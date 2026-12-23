@@ -1,7 +1,7 @@
 {
   "id": "2026-12-23-0518-sinlinea-la-estrella-2385",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/nacional/inflacion-urbana-en-su-punto-mas-alto-en-11-anos-se-cuestionan-las-politicas-publicas-DP28143176",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T09:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "691b9886-e520-4456-97b5-83b46c7dd9aa",
+    "permalink": "https://www.instagram.com/p/DhS2IfXFTfq/",
+    "fecha": "2026-12-23T15:41:14.701Z"
+  },
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:22:07.562Z",
+  "actualizado": "2026-12-23T15:41:14.701Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-2385.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T10:22:07.562Z",
-        "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": "691b9886-e520-4456-97b5-83b46c7dd9aa",
-        "via": "blotato",
-        "hora": "2026-12-23T14:30:00.000Z",
-        "huella": "a81ceb89d03c3c23",
-        "agendaId": "9055126",
-        "extracto": "El costo de vida sigue golpeando el bolsillo de las familias panameñas. Aunque la economía crece a buen ritmo, casi la m"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "691b9886-e520-4456-97b5-83b46c7dd9aa",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhS2IfXFTfq/",
+        "fecha": "2026-12-23T15:41:14.701Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
