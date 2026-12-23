@@ -1,7 +1,7 @@
 {
   "id": "2026-12-22-1424-sinlinea-la-estrella-9198",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/economia/salario-pretendido-en-panama-cae-a-981-su-nivel-mas-bajo-desde-2021-JI28135268",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-22T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "02c2d3e7-496a-4850-942c-ce0fb4d84d9c",
+    "permalink": "https://www.instagram.com/p/DhRWAHFjRWq/",
+    "fecha": "2026-12-23T01:13:11.283Z"
+  },
   "error": null,
   "creado": "2026-12-22T19:24:33.639Z",
-  "actualizado": "2026-12-22T19:27:07.210Z",
+  "actualizado": "2026-12-23T01:13:11.283Z",
   "plantilla": "escrita",
   "foto": null,
   "aprobacion": {
@@ -54,21 +58,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-22T19:27:07.210Z",
-        "actualizado": "2026-12-22T19:27:07.210Z",
-        "contenedorId": "02c2d3e7-496a-4850-942c-ce0fb4d84d9c",
-        "via": "blotato",
-        "hora": "2026-12-23T00:30:00.000Z",
-        "huella": "62bdcf2dd053ea3b",
-        "agendaId": "9019336",
-        "extracto": "Los panameños que buscan trabajo están pidiendo menos dinero que antes, justo cuando todo cuesta más. El salario que esp"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "02c2d3e7-496a-4850-942c-ce0fb4d84d9c",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhRWAHFjRWq/",
+        "fecha": "2026-12-23T01:13:11.283Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
