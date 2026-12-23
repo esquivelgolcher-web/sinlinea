@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-23T19:05:30.645Z",
-  "actualizado": "2026-12-23T19:05:30.645Z",
+  "actualizado": "2026-12-23T19:07:49.346Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-1405-sinlinea-la-estrella-d5f8.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-23T19:05:30.645Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-23T19:07:49.346Z",
+        "actualizado": "2026-12-23T19:07:49.346Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-24T00:30:00.000Z",
+        "huella": "f349e842e984c4d0",
+        "agendaId": null,
+        "extracto": "El Ministerio de Educación habilitó 90 sedes en todo el país para que estudiantes que quedaron con materias pendientes p"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
