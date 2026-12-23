@@ -43,7 +43,7 @@
   "publicacion": null,
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:18:32.669Z",
+  "actualizado": "2026-12-23T10:22:07.562Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-2385.jpg",
@@ -55,5 +55,28 @@
   "aprobacion": {
     "modo": "automatico",
     "fecha": "2026-12-23T10:18:32.669Z"
+  },
+  "destinos": {
+    "instagram": {
+      "texto": null,
+      "aprobado": null,
+      "estado": "pendiente",
+      "publicacion": null,
+      "error": null,
+      "intento": {
+        "n": 1,
+        "fase": "agendando",
+        "inicio": "2026-12-23T10:22:07.562Z",
+        "actualizado": "2026-12-23T10:22:07.562Z",
+        "contenedorId": null,
+        "via": "blotato",
+        "hora": "2026-12-23T14:30:00.000Z",
+        "huella": "a81ceb89d03c3c23",
+        "agendaId": null,
+        "extracto": "El costo de vida sigue golpeando el bolsillo de las familias panameñas. Aunque la economía crece a buen ritmo, casi la m"
+      },
+      "omitido": null,
+      "espera": null
+    }
   }
 }
