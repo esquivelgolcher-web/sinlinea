@@ -1,7 +1,7 @@
 {
   "id": "2026-12-23-0518-sinlinea-la-estrella-2a8b",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/vida-y-cultura/cultura/2026-un-ano-de-despedidas-para-la-cultura-panamena-estos-son-sus-protagonistas-HP28142858",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T17:00:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "6e5ae9a3-50de-46f0-ba39-745e2481702a",
+    "permalink": "https://www.instagram.com/p/DhTpsCenTwr/",
+    "fecha": "2026-12-24T01:46:17.970Z"
+  },
   "error": null,
   "creado": "2026-12-23T10:18:32.669Z",
-  "actualizado": "2026-12-23T10:22:07.562Z",
+  "actualizado": "2026-12-24T01:46:17.970Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-0518-sinlinea-la-estrella-2a8b.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T10:22:07.562Z",
-        "actualizado": "2026-12-23T10:22:07.562Z",
-        "contenedorId": "6e5ae9a3-50de-46f0-ba39-745e2481702a",
-        "via": "blotato",
-        "hora": "2026-12-23T22:00:00.000Z",
-        "huella": "ce1614e7498eaed5",
-        "agendaId": "9055141",
-        "extracto": "Este año el país dijo adiós a nombres como Agustín Clément, Griselda López y Bertha de Peláez, quienes dejaron huella en"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "6e5ae9a3-50de-46f0-ba39-745e2481702a",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhTpsCenTwr/",
+        "fecha": "2026-12-24T01:46:17.970Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
