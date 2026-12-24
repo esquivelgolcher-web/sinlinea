@@ -1,7 +1,7 @@
 {
   "id": "2026-12-23-1405-sinlinea-la-estrella-d5f8",
   "cuenta": "sinlinea",
-  "estado": "programado",
+  "estado": "publicado",
   "fuente": {
     "medio": "La Estrella de Panamá",
     "url": "https://www.laestrella.com.pa/panama/informacion-util/meduca-habilita-90-sedes-para-el-programa-de-recuperacion-academica-2026-DP28148038",
@@ -40,10 +40,14 @@
     "error": null
   },
   "programado": "2026-12-23T19:30:00-05:00",
-  "publicacion": null,
+  "publicacion": {
+    "idMedia": "c32c8144-d4ad-44b6-aa38-9f3b84691608",
+    "permalink": "https://www.instagram.com/p/DhT6zcTjs31/",
+    "fecha": "2026-12-24T01:46:17.970Z"
+  },
   "error": null,
   "creado": "2026-12-23T19:05:30.645Z",
-  "actualizado": "2026-12-23T19:07:49.346Z",
+  "actualizado": "2026-12-24T01:46:17.970Z",
   "plantilla": "escrita",
   "foto": {
     "ruta": "fotos/2026-12-23-1405-sinlinea-la-estrella-d5f8.jpg",
@@ -60,21 +64,15 @@
     "instagram": {
       "texto": null,
       "aprobado": null,
-      "estado": "pendiente",
-      "publicacion": null,
-      "error": null,
-      "intento": {
-        "n": 1,
-        "fase": "agendado",
-        "inicio": "2026-12-23T19:07:49.346Z",
-        "actualizado": "2026-12-23T19:07:49.346Z",
-        "contenedorId": "c32c8144-d4ad-44b6-aa38-9f3b84691608",
-        "via": "blotato",
-        "hora": "2026-12-24T00:30:00.000Z",
-        "huella": "f349e842e984c4d0",
-        "agendaId": "9079325",
-        "extracto": "El Ministerio de Educación habilitó 90 sedes en todo el país para que estudiantes que quedaron con materias pendientes p"
+      "estado": "publicado",
+      "publicacion": {
+        "id": "c32c8144-d4ad-44b6-aa38-9f3b84691608",
+        "idPublicacion": null,
+        "permalink": "https://www.instagram.com/p/DhT6zcTjs31/",
+        "fecha": "2026-12-24T01:46:17.970Z"
       },
+      "error": null,
+      "intento": null,
       "omitido": null,
       "espera": null,
       "nota": {
